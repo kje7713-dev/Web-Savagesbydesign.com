@@ -1,4 +1,6 @@
-# StoryDonkey beta signup
+# StoryDonkey beta signup (retired)
+
+**December 2026 launch:** The public beta form has been removed from the static StoryDonkey page and replaced by direct App Store download links. The legacy `#beta` anchor remains as a link to the download section. Existing interest records and the historical handler/test are retained; no leads are migrated or automatically subscribed. The `validate:signup` entry point now validates the direct-download launch contract. The original prelaunch approach is documented below for historical reference; it is no longer active on the public static page.
 
 ## Simpler email-only launch
 
