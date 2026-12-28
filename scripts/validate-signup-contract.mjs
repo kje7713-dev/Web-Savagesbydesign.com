@@ -24,12 +24,14 @@ for (const marker of ['10 introductory credits', 'Purchased credits do not expir
 if (!builtSupport.includes('/storydonkey/#download')) failures.push('built support missing download section link');
 const signupURL = 'https://preview.mailerlite.io/forms/2889899/208059738662897569/share';
 const builtPrivacy = await readFile('dist/storydonkey-privacy/index.html', 'utf8');
-for (const marker of ['href="' + signupURL + '"', 'FREE STORY STARTER', 'confirm your email address', 'Creating an app account does not subscribe you', 'href="/storydonkey-privacy/"']) {
+for (const marker of ['href="' + signupURL + '"', 'FREE STORY RECIPE STARTER KIT', 'three-page fillable', 'Get the free recipe kit', 'confirm your email address', 'Creating an app account does not subscribe you', 'href="/storydonkey-privacy/"']) {
   if (!builtLanding.includes(marker)) failures.push('built landing missing opt-in marker: ' + marker);
 }
 for (const marker of ['MailerLite', 'do not automatically subscribe you', 'unsubscribe link in each email']) {
   if (!builtPrivacy.includes(marker)) failures.push('built privacy missing signup disclosure: ' + marker);
 }
+const pdf = await readFile('dist/assets/storydonkey-story-starter.pdf');
+if (pdf.subarray(0, 5).toString() !== '%PDF-') failures.push('missing or invalid recipe kit PDF');
 if (failures.length) {
   console.error(failures.map(failure => '- ' + failure).join('\n'));
   process.exit(1);
