@@ -25,6 +25,9 @@ const routes = {
     ogDescription: 'An AI-assisted fiction workspace that carries structure, context, and continuity from idea to finished story.',
     ogImage: 'https://savagesbydesign.com/assets/storydonkey-hero.jpg',
   },
+  'ai-novel-writer-iphone': { title: "AI Novel Writer for iPhone and iPad | StoryDonkey", bodyClass: 'storydonkey-template storydonkey-guide-template', seoDescription: "Write fiction on iPhone or iPad with StoryDonkey. Build your characters, world and novel outline, draft chapters with AI, read and export EPUB.", ogDescription: "Write fiction on iPhone or iPad with StoryDonkey. Build your characters, world and novel outline, draft chapters with AI, read and export EPUB.", ogImage: 'https://savagesbydesign.com/assets/storydonkey-hero.jpg' },
+  'how-to-outline-a-novel-with-ai': { title: "How to Outline a Novel with AI | StoryDonkey", bodyClass: 'storydonkey-template storydonkey-guide-template', seoDescription: "Learn a practical AI novel outlining workflow: define a recipe, build the world, connect character decisions and plot events, then turn your plan into chapters.", ogDescription: "Learn a practical AI novel outlining workflow: define a recipe, build the world, connect character decisions and plot events, then turn your plan into chapters.", ogImage: 'https://savagesbydesign.com/assets/storydonkey-hero.jpg' },
+  'turn-story-into-an-audiobook': { title: "Turn Your Story into an Audiobook-Style Reading | StoryDonkey", bodyClass: 'storydonkey-template storydonkey-guide-template', seoDescription: "Learn how to listen to your own fiction with StoryDonkey\u2019s in-app AI narration on iPhone or iPad, and separately export your written book as an EPUB.", ogDescription: "Learn how to listen to your own fiction with StoryDonkey\u2019s in-app AI narration on iPhone or iPad, and separately export your written book as an EPUB.", ogImage: 'https://savagesbydesign.com/assets/storydonkey-hero.jpg' },
   'storydonkey-privacy': { title: 'StoryDonkey Privacy Policy', bodyClass: '' },
   'storydonkey-terms': { title: 'StoryDonkey Terms of Use', bodyClass: '' },
   'storydonkey-support': { title: 'StoryDonkey Support', bodyClass: '' },
@@ -57,6 +60,10 @@ for (const [route, metadata] of Object.entries(routes)) {
     .replaceAll('{{DEPLOYMENT_SHA}}', deploymentSha)
     .replaceAll('{{YEAR}}', String(year))
     .replaceAll('{{TITLE}}', metadata.title)
+    .replaceAll('{{SEO_TAGS}}', () => metadata.seoDescription
+      ? `<meta name="description" content="${metadata.seoDescription.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}">
+  <link rel="canonical" href="https://savagesbydesign.com/${route}/">`
+      : '')
     .replaceAll('{{OG_TITLE}}', metadata.ogTitle || metadata.title)
     .replaceAll('{{OG_DESCRIPTION}}', metadata.ogDescription || metadata.title)
     .replaceAll('{{OG_URL}}', `https://savagesbydesign.com/${route === 'index' ? '' : `${route}/`}`)
@@ -66,5 +73,13 @@ for (const [route, metadata] of Object.entries(routes)) {
   await mkdir(destination, { recursive: true });
   await writeFile(path.join(destination, 'index.html'), html);
 }
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...Object.keys(routes).map(route => `  <url><loc>https://savagesbydesign.com/${route === 'index' ? '' : `${route}/`}</loc></url>`),
+  '</urlset>',
+].join('\n') + '\n';
+await writeFile(path.join(distDir, 'sitemap.xml'), sitemap);
 
 console.log(`Built ${Object.keys(routes).length} routes into ${path.relative(repoRoot, distDir)}/ (deployment ${deploymentSha}).`);

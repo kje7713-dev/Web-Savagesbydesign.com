@@ -1,0 +1,185 @@
+// Browser regression test for the generated StoryDonkey guides.
+// Runs against a loopback-only server and the preinstalled Ubuntu runner Chrome.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const root = path.resolve('dist');
+const output = path.join(process.env.RUNNER_TEMP || tmpdir(), 'storydonkey-browser-layouts');
+await mkdir(output, { recursive: true });
+const profile = await mkdtemp(path.join(tmpdir(), 'sd-browser-'));
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const routes = [
+  ['ai-novel-writer-iphone', 'AI novel writer for iPhone and iPad'],
+  ['how-to-outline-a-novel-with-ai', 'How to outline a novel with AI'],
+  ['turn-story-into-an-audiobook', 'Turn your story into an audiobook-style listening experience'],
+];
+const server = createServer(async (req, res) => {
+  try {
+    let pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    if (pathname.endsWith('/')) pathname += 'index.html';
+    const local = path.resolve(root, '.' + pathname);
+    if (!local.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+    const data = await readFile(local);
+    res.writeHead(200, { 'Content-Type': contentTypes[path.extname(local)] || 'application/octet-stream' }).end(data);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+const base = 'http://127.0.0.1:' + server.address().port;
+const chrome = spawn(process.env.CHROME_BIN || 'google-chrome', [
+  '--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu',
+  '--disable-background-networking', '--remote-debugging-port=0',
+  '--user-data-dir=' + profile, 'about:blank',
+], { stdio: ['ignore', 'ignore', 'pipe'] });
+let chromeError = '';
+chrome.stderr.on('data', chunk => { chromeError = (chromeError + chunk).slice(-4000); });
+let launchError;
+chrome.on('error', error => { launchError = error; });
+let socket;
+let shuttingDown = false;
+const pending = new Map();
+let seq = 0;
+function send(method, params = {}) {
+  const id = ++seq;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(method + ' timed out')); }, 15000);
+    pending.set(id, { resolve, reject, timer });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+}
+async function evaluate(expression) {
+  const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  if (response.exceptionDetails) throw new Error(response.exceptionDetails.text || 'Page evaluation error');
+  return response.result.value;
+}
+async function until(predicate, label) {
+  for (let i = 0; i < 100; i++) {
+    try { if (await predicate()) return; }
+    catch (error) { if (!/Cannot find context|Execution context was destroyed|Inspected target navigated/i.test(String(error))) throw error; }
+    await delay(100);
+  }
+  throw new Error('Timed out: ' + label);
+}
+const measurements = [];
+try {
+  let port;
+  await until(async () => {
+    if (launchError) throw launchError;
+    if (chrome.exitCode !== null) throw new Error('Chrome exited: ' + chromeError);
+    try { port = +(await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; return port > 0; }
+    catch { return false; }
+  }, 'Chrome DevTools port');
+  const targetResponse = await fetch('http://127.0.0.1:' + port + '/json/new?about%3Ablank', { method: 'PUT' });
+  assert(targetResponse.ok, 'Could not create browser test page');
+  const target = await targetResponse.json();
+  socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener('open', resolve, { once: true });
+    socket.addEventListener('error', reject, { once: true });
+  });
+  socket.addEventListener('message', event => {
+    const message = JSON.parse(event.data);
+    const entry = pending.get(message.id);
+    if (!entry) return;
+    clearTimeout(entry.timer); pending.delete(message.id);
+    if (message.error) entry.reject(new Error(JSON.stringify(message.error)));
+    else entry.resolve(message.result);
+  });
+  socket.addEventListener('close', () => {
+    if (!shuttingDown) for (const entry of pending.values()) { clearTimeout(entry.timer); entry.reject(new Error('Chrome connection closed')); }
+  });
+  await send('Page.enable');
+  // Contrast between the actual computed foreground and nearest opaque background.
+  const contrastExpression = selector => "(()=>{const lum=rgb=>{const c=rgb.match(/\\d+(?:\\.\\d+)?/g).slice(0,3).map(v=>+v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};return [...document.querySelectorAll("+JSON.stringify(selector)+")].map(el=>{const foreground=getComputedStyle(el).color;let e=el,bg='rgb(255,255,255)';while(e){const c=getComputedStyle(e).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent'){bg=c;break}e=e.parentElement}const a=lum(foreground),b=lum(bg);return {label:el.textContent.trim().slice(0,60),foreground,background:bg,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}})})()";
+  function verifyContrast(items, route) {
+    assert(items.length > 0, route + ' contrast selectors not found');
+    assert(items.every(item => item.ratio >= 4.5), route + ' insufficient link contrast: ' + JSON.stringify(items.filter(item => item.ratio < 4.5)));
+  }
+
+  for (const [view, width, height, mobile] of [['desktop', 1440, 900, false], ['mobile', 390, 844, true]]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, mobile, deviceScaleFactor: 1, screenWidth: width, screenHeight: height });
+    for (const [route, heading] of routes) {
+      const url = base + '/' + route + '/';
+      const nav = await send('Page.navigate', { url });
+      assert(!nav.errorText, nav.errorText);
+      await until(async () => await evaluate("location.href === " + JSON.stringify(url) + " && document.readyState === 'complete'"), route + ' load');
+      const data = await evaluate(`(() => {
+        const bound = el => { const r = el.getBoundingClientRect(); return { x:r.x, right:r.right, y:r.y, bottom:r.bottom, width:r.width, height:r.height }; };
+        const check = [...document.querySelectorAll('.sd-guide-page h1,.sd-guide-page h2,.sd-guide-page p,.sd-guide-page li,.sd-guide-page a,.sd-guide-page figure')];
+        const outside = check.filter(el => { const r=el.getBoundingClientRect(); return r.width > 0 && (r.x < -1 || r.right > innerWidth + 1); }).map(el=>el.textContent.trim().slice(0,60));
+        const textOutside = [...document.querySelectorAll('.sd-guide-page h1,.sd-guide-page h2,.sd-guide-page p,.sd-guide-page li,.sd-guide-page a')].filter(el => {
+          const range=document.createRange(); range.selectNodeContents(el);
+          return [...range.getClientRects()].some(r=>r.width>0&&(r.x < -1 || r.right > innerWidth+1));
+        }).map(el=>el.textContent.trim().slice(0,60));
+        const hero = document.querySelector('.sd-guide-hero');
+        const primary = hero.querySelector('a.btn-primary');
+        const secondary = hero.querySelector('a.btn-ghost');
+        const img = hero.querySelector('img');
+        return { width:innerWidth, scrollWidth:document.documentElement.scrollWidth, heading:document.querySelector('h1').textContent.trim(),
+          outside, textOutside, primary:bound(primary), secondary:bound(secondary), primaryHref:primary.getAttribute('href'),
+          secondaryHref:secondary.getAttribute('href'), logoLoaded:img.complete && img.naturalWidth > 0,
+          mainWidth:document.querySelector('.sd-guide-content').getBoundingClientRect().width,
+          mainTop:document.querySelector('.sd-guide-content').getBoundingClientRect().top,
+          asideTop:document.querySelector('.sd-guide-aside').getBoundingClientRect().top,
+          footer:bound(document.querySelector('.sd-guide-cta')), canonical:document.querySelector('link[rel=canonical]').href };
+      })()`);
+      const contrast = await evaluate(contrastExpression('.sd-guide-hero .btn,.sd-guide-cta a,.site-footer a'));
+      measurements.push({ route, view, contrast, ...data });
+      console.log(JSON.stringify({ route, view, ...data }));
+      const shot = await send('Page.captureScreenshot', { format:'png', captureBeyondViewport:false, fromSurface:true });
+      await writeFile(path.join(output, route + '-' + view + '-hero.png'), Buffer.from(shot.data, 'base64'));
+      await evaluate("document.querySelector('.sd-guide-content').scrollIntoView({block:'start'}); true");
+      await delay(150);
+      const bodyShot = await send('Page.captureScreenshot', { format:'png', captureBeyondViewport:false, fromSurface:true });
+      await writeFile(path.join(output, route + '-' + view + '-body.png'), Buffer.from(bodyShot.data, 'base64'));
+      await evaluate("document.querySelector('.sd-guide-aside img').scrollIntoView({block:'center'}); true");
+      await until(async () => await evaluate("(()=>{const i=document.querySelector('.sd-guide-aside img');return i.complete&&i.naturalWidth>0})()"), route + ' app preview image');
+      await evaluate("document.querySelector('.sd-guide-cta').scrollIntoView({block:'start'}); true");
+      await delay(150);
+      const ctaShot = await send('Page.captureScreenshot', { format:'png', captureBeyondViewport:false, fromSurface:true });
+      await writeFile(path.join(output, route + '-' + view + '-cta.png'), Buffer.from(ctaShot.data, 'base64'));
+      await evaluate("scrollTo(0,document.documentElement.scrollHeight); true");
+      await delay(100);
+      const footerShot = await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+      await writeFile(path.join(output,route+'-'+view+'-footer.png'),Buffer.from(footerShot.data,'base64'));
+      verifyContrast(contrast, route);
+      assert.equal(data.width, width, route + ' ' + view + ' effective viewport');
+      assert.equal(data.heading, heading, route + ' H1');
+      assert(data.scrollWidth <= width + 1 && !data.outside.length && !data.textOutside.length, route + ' horizontal clipping: ' + JSON.stringify([data.outside, data.textOutside]));
+      assert(data.primary.height >= 44 && data.secondary.height >= 44, route + ' CTA touch target');
+      assert(data.primary.y >= 0 && data.primary.bottom <= height, route + ' primary CTA should be visible above fold');
+      assert.equal(data.primaryHref, 'https://apps.apple.com/us/app/id6761960007');
+      assert.equal(data.secondaryHref, '/storydonkey/#story-starter');
+      assert(data.logoLoaded, route + ' wordmark image');
+      assert(data.mainWidth >= (mobile ? 300 : 500), route + ' article width too narrow');
+      assert(mobile ? data.asideTop > data.mainTop : Math.abs(data.asideTop-data.mainTop) <= 1, route + ' responsive article layout');
+      assert.equal(data.canonical, 'https://savagesbydesign.com/' + route + '/');
+    }
+    const kitURL=base+'/storydonkey/#story-starter';
+    const kitNav=await send('Page.navigate',{url:kitURL});
+    assert(!kitNav.errorText,kitNav.errorText);
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(kitURL)+" && document.readyState === 'complete'"),'recipe starter');
+    await evaluate("document.getElementById('story-starter').scrollIntoView({block:'start'}); true");
+    await delay(150);
+    const kitContrast=await evaluate(contrastExpression('#story-starter a'));
+    verifyContrast(kitContrast,'story recipe signup');
+    measurements.push({route:'storydonkey/#story-starter',view,contrast:kitContrast});
+    const kitShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'story-recipe-starter-'+view+'.png'),Buffer.from(kitShot.data,'base64'));
+  }
+  console.log('Browser verified all 3 search guides at 390x844 and 1440x900.');
+} finally {
+  await writeFile(path.join(output, 'measurements.json'), JSON.stringify(measurements, null, 2));
+  shuttingDown = true;
+  if (socket) socket.close();
+  const exited = new Promise(resolve => chrome.once('close', resolve));
+  chrome.kill();
+  await Promise.race([exited, delay(2000)]);
+  server.closeAllConnections();
+  await new Promise(resolve => server.close(resolve));
+  await rm(profile, { recursive: true, force: true });
+}
