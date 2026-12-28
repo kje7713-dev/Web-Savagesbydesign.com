@@ -49,6 +49,10 @@ await cp(
 );
 await cp(path.join(repoRoot, 'sbd-brutalist', 'style.css'), path.join(distDir, 'assets', 'style.css'));
 await cp(path.join(repoRoot, 'public-root', 'app-ads.txt'), path.join(distDir, 'app-ads.txt'));
+// Explicit static root discovery files; keep them outside legacy FTP public-root.
+for (const filename of ['robots.txt', 'ca3a416aef600dd60e4ef6665b9a2dfa.txt']) {
+  await cp(path.join(repoRoot, 'site-src', filename), path.join(distDir, filename));
+}
 await cp(path.join(repoRoot, 'site-src', '.htaccess'), path.join(distDir, '.htaccess'));
 
 const header = await readFile(path.join(partials, 'header.html'), 'utf8');

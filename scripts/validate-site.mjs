@@ -76,6 +76,17 @@ for (const file of htmlFiles) {
   }
 }
 
+// The existing live site had no robots file; add sitemap discovery without crawl restrictions.
+const discoveryFiles = [
+  ['robots.txt', 'Sitemap: https://savagesbydesign.com/sitemap.xml\n'],
+  ['ca3a416aef600dd60e4ef6665b9a2dfa.txt', 'ca3a416aef600dd60e4ef6665b9a2dfa'],
+];
+for (const [filename, expected] of discoveryFiles) {
+  const file = path.join(distDir, filename);
+  if (!(await exists(file))) failures.push('missing /' + filename);
+  else if ((await readFile(file, 'utf8')) !== expected) failures.push('/' + filename + ' has unexpected bytes');
+}
+
 const searchRoutes = ["ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook"];
 const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
 for (const route of searchRoutes) {

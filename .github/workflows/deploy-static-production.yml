@@ -191,4 +191,19 @@ jobs:
             echo "Production sitemap failed verification"
             failures=$((failures + 1))
           fi
+          # Discovery files must match the deployed static output byte for byte.
+          check_discovery_file() {
+            filename="$1"
+            body="$temp_dir/$filename"
+            status="$(curl --silent --show-error --location --retry 2 --max-time 30 \
+              -o "$body" -w '%{http_code}' "https://savagesbydesign.com/$filename?static-cutover=$GITHUB_SHA")"
+            if [ "$status" = 200 ] && cmp -s "$body" "dist/$filename"; then
+              printf 'Discovery file /%s: HTTP 200, exact bytes verified\\n' "$filename"
+            else
+              printf 'Discovery file /%s: failed HTTP or byte verification\\n' "$filename" >&2
+              failures=$((failures + 1))
+            fi
+          }
+          check_discovery_file 'robots.txt'
+          check_discovery_file 'ca3a416aef600dd60e4ef6665b9a2dfa.txt'
           test "$failures" -eq 0
