@@ -49,6 +49,22 @@ jobs:
       - name: Build and validate static foundation
         run: npm run check
 
+      - name: Set up Node for browser verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify StoryDonkey desktop and mobile layouts in Chrome
+        run: node scripts/validate-storydonkey-browser.mjs
+
+      - name: Preserve StoryDonkey browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storydonkey-browser-layouts
+          path: ${{ runner.temp }}/storydonkey-browser-layouts/
+          if-no-files-found: warn
+
       - name: Test StoryDonkey beta signup
         run: node --test tests/storydonkey-beta-signup.test.mjs
 

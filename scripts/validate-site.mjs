@@ -17,6 +17,9 @@ const routes = {
   'user-guide': 'User Guide',
   'pizza-chicken-pop-support': 'Pizza Chicken Pop Support',
   storydonkey: 'StoryDonkey',
+  'ai-novel-writer-iphone': "AI novel writer for iPhone and iPad",
+  'how-to-outline-a-novel-with-ai': "How to outline a novel with AI",
+  'turn-story-into-an-audiobook': "Turn your story into an audiobook-style listening experience",
   'storydonkey-privacy': 'StoryDonkey Privacy Policy',
   'storydonkey-terms': 'StoryDonkey Terms of Use',
   'storydonkey-support': 'StoryDonkey Support',
@@ -73,6 +76,16 @@ for (const file of htmlFiles) {
   }
 }
 
+const searchRoutes = ["ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook"];
+const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
+for (const route of searchRoutes) {
+  const rendered = await readFile(path.join(distDir,route,'index.html'),'utf8');
+  const canonical = `https://savagesbydesign.com/${route}/`;
+  for (const expected of [`<link rel="canonical" href="${canonical}">`, 'name="description" content="', 'href="https://apps.apple.com/us/app/id6761960007"', 'href="/storydonkey/#story-starter"', '<h1>']) {
+    if (!rendered.includes(expected)) failures.push(`${route} missing ${expected}`);
+  }
+  if (!sitemap.includes(`<loc>${canonical}</loc>`)) failures.push(`sitemap missing ${route}`);
+}
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join('\n'));
   process.exit(1);

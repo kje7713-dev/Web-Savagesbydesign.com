@@ -170,4 +170,25 @@ jobs:
           check_route 'storydonkey-privacy' 'StoryDonkey Privacy Policy'
           check_route 'storydonkey-terms' 'StoryDonkey Terms of Use'
           check_route 'storydonkey-support' 'StoryDonkey Support'
+          check_route 'ai-novel-writer-iphone' 'AI novel writer for iPhone and iPad'
+          check_route 'how-to-outline-a-novel-with-ai' 'How to outline a novel with AI'
+          check_route 'turn-story-into-an-audiobook' 'Turn your story into an audiobook-style listening experience'
+          sitemap_body="$temp_dir/sitemap.xml"
+          sitemap_status="$(curl --silent --show-error --location --retry 2 --max-time 30 \
+            -o "$sitemap_body" -w '%{http_code}' "https://savagesbydesign.com/sitemap.xml?static-cutover=$GITHUB_SHA")"
+          if [ "$sitemap_status" != 200 ] || ! python3 - "$sitemap_body" <<'PYXML'
+          import sys
+          import xml.etree.ElementTree as ET
+          root = ET.parse(sys.argv[1]).getroot()
+          ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          assert root.tag == ns + "urlset"
+          locs = {n.text for n in root.iter(ns + "loc")}
+          for slug in ("ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook"):
+              assert "https://savagesbydesign.com/" + slug + "/" in locs, slug
+          print("Verified production sitemap and new guide URLs")
+          PYXML
+          then
+            echo "Production sitemap failed verification"
+            failures=$((failures + 1))
+          fi
           test "$failures" -eq 0
