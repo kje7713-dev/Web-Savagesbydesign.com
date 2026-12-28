@@ -22,8 +22,16 @@ for (const marker of ['10 introductory credits', 'Purchased credits do not expir
   if (!builtLanding.includes(marker)) failures.push('built landing missing: ' + marker);
 }
 if (!builtSupport.includes('/storydonkey/#download')) failures.push('built support missing download section link');
+const signupURL = 'https://preview.mailerlite.io/forms/2889899/208059738662897569/share';
+const builtPrivacy = await readFile('dist/storydonkey-privacy/index.html', 'utf8');
+for (const marker of ['href="' + signupURL + '"', 'FREE STORY STARTER', 'confirm your email address', 'Creating an app account does not subscribe you', 'href="/storydonkey-privacy/"']) {
+  if (!builtLanding.includes(marker)) failures.push('built landing missing opt-in marker: ' + marker);
+}
+for (const marker of ['MailerLite', 'do not automatically subscribe you', 'unsubscribe link in each email']) {
+  if (!builtPrivacy.includes(marker)) failures.push('built privacy missing signup disclosure: ' + marker);
+}
 if (failures.length) {
   console.error(failures.map(failure => '- ' + failure).join('\n'));
   process.exit(1);
 }
-console.log('Validated StoryDonkey direct-download launch contract and retired public beta signup.');
+console.log('Validated StoryDonkey direct-download launch and voluntary newsletter signup.');
