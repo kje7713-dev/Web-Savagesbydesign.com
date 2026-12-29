@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,7 +49,16 @@ await cp(
   path.join(repoRoot, 'sbd-brutalist', 'template-parts', 'icon_ios-marketing_1024x1024_1x.png'),
   path.join(distDir, 'assets', 'template-parts', 'icon_ios-marketing_1024x1024_1x.png'),
 );
-await cp(path.join(repoRoot, 'sbd-brutalist', 'style.css'), path.join(distDir, 'assets', 'style.css'));
+// Fingerprinted asset filenames are safe with Hostinger's seven-day CSS cache.
+// Keep the legacy path styled for already cached older HTML. New pages never use it.
+const sharedCSS = await readFile(path.join(repoRoot, 'sbd-brutalist', 'style.css'));
+const recipeCSS = await readFile(path.join(repoRoot, 'site-src', 'styles', 'storydonkey-recipes.css'));
+const fingerprint = bytes => createHash('sha256').update(bytes).digest('hex').slice(0,16);
+const styleName = 'style.' + fingerprint(sharedCSS) + '.css';
+const recipeStyleName = 'recipe-gallery.' + fingerprint(recipeCSS) + '.css';
+await writeFile(path.join(distDir, 'assets', styleName), sharedCSS);
+await writeFile(path.join(distDir, 'assets', recipeStyleName), recipeCSS);
+await writeFile(path.join(distDir, 'assets', 'style.css'), Buffer.concat([sharedCSS, Buffer.from('\n'), recipeCSS]));
 await cp(path.join(repoRoot, 'public-root', 'app-ads.txt'), path.join(distDir, 'app-ads.txt'));
 // Explicit static root discovery files; keep them outside legacy FTP public-root.
 for (const filename of ['robots.txt', 'ca3a416aef600dd60e4ef6665b9a2dfa.txt']) {
@@ -73,7 +83,11 @@ for (const [route, metadata] of Object.entries(routes)) {
     .replaceAll('{{OG_DESCRIPTION}}', metadata.ogDescription || metadata.title)
     .replaceAll('{{OG_URL}}', `https://savagesbydesign.com/${route === 'index' ? '' : `${route}/`}`)
     .replaceAll('{{OG_IMAGE}}', metadata.ogImage || 'https://savagesbydesign.com/assets/template-parts/icon_ios-marketing_1024x1024_1x.png')
-    .replaceAll('{{BODY_CLASS}}', metadata.bodyClass);
+    .replaceAll('{{BODY_CLASS}}', metadata.bodyClass)
+    .replaceAll('{{STYLE_URL}}', '/assets/' + styleName)
+    .replaceAll('{{PAGE_STYLES}}', route === 'storydonkey-recipes'
+      ? '<link rel="stylesheet" href="/assets/' + recipeStyleName + '">'
+      : '');
   const destination = route === 'index' ? distDir : path.join(distDir, route);
   await mkdir(destination, { recursive: true });
   await writeFile(path.join(destination, 'index.html'), html);
