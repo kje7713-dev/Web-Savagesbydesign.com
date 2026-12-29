@@ -34,3 +34,14 @@
 .sd-recipe-cover h3{font-weight:700;overflow-wrap:anywhere}
 .sd-recipe-card .sd-recipe-copy{-webkit-appearance:none;appearance:none;touch-action:manipulation}
 .sd-recipe-cover i{pointer-events:none}
+
+/* Archetype covers are abstract and color-coded; no character or setting is implied. */
+.sd-recipe-quest{background-color:#15232e;background-image:linear-gradient(124deg,#15232e,#234f62)}
+.sd-recipe-homecoming{background-color:#34422e;background-image:linear-gradient(124deg,#34422e,#516c43)}
+.sd-recipe-forbidden-love{background-color:#432e45;background-image:linear-gradient(124deg,#432e45,#76423d)}
+.sd-recipe-revenge{background-color:#442822;background-image:linear-gradient(124deg,#442822,#793c2b)}
+.sd-recipe-investigation{background-color:#282b3e;background-image:linear-gradient(124deg,#282b3e,#4b536e)}
+.sd-recipe-rise-fall{background-color:#38291b;background-image:linear-gradient(124deg,#38291b,#63472c)}
+.sd-recipe-card-body .sd-recipe-shape{font-size:13px;font-weight:700;color:#453c31;margin-top:auto}
+.sd-recipe-card-body .sd-recipe-copy{margin-top:0}
+@media(min-width:861px){.sd-recipe-cover{min-height:160px}}

@@ -182,8 +182,8 @@ try {
     assert(!galleryNav.errorText,galleryNav.errorText);
     await until(async()=>await evaluate("location.href === "+JSON.stringify(galleryURL)+" && document.readyState === 'complete' && [...document.querySelectorAll('[data-copy-recipe]')].every(b=>!b.disabled)"),'gallery load');
     const gallery=await evaluate(`(()=>{const buttons=[...document.querySelectorAll('[data-copy-recipe]')];return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,buttons:buttons.map(b=>({height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width})),cards:[...document.querySelectorAll('.sd-recipe-card')].map(c=>({x:c.getBoundingClientRect().x,y:c.getBoundingClientRect().y,right:c.getBoundingClientRect().right})),canonical:document.querySelector('link[rel=canonical]').href};})()`);
-    assert(gallery.width===width&&gallery.scrollWidth<=width+1&&gallery.buttons.length===3&&gallery.buttons.every(x=>x.height>=44));
-    assert(gallery.cards.every(x=>x.x>=-1&&x.right<=width+1));
+    assert(gallery.width===width&&gallery.scrollWidth<=width+1&&gallery.buttons.length===6&&gallery.buttons.every(x=>x.height>=44));
+    assert(gallery.cards.length===6&&gallery.cards.every(x=>x.x>=-1&&x.right<=width+1));assert(gallery.cards[3].y>gallery.cards[0].y);
     assert(mobile?gallery.cards[1].y>gallery.cards[0].y:Math.abs(gallery.cards[1].y-gallery.cards[0].y)<1);
     assert.equal(gallery.canonical,'https://savagesbydesign.com/storydonkey-recipes/');
     const styleProof=await evaluate(`(()=>{const titles=[...document.querySelectorAll('.sd-recipe-card h3')];return {sheets:[...document.styleSheets].map(s=>new URL(s.href).pathname),grid:getComputedStyle(document.querySelector('.sd-recipe-grid')).display,card:getComputedStyle(document.querySelector('.sd-recipe-card')).borderTopWidth,headings:titles.map(h=>h.textContent),labels:[...document.querySelectorAll('.sd-recipe-cover>p')].map(p=>({display:getComputedStyle(p).display,margin:getComputedStyle(p).marginBottom})),cover:getComputedStyle(document.querySelector('.sd-recipe-cover')).backgroundColor,titleColor:getComputedStyle(titles[0]).color};})()`);
@@ -192,8 +192,8 @@ try {
     assert(styleProof.sheets.some(x=>/^\/assets\/recipe-gallery\.[0-9a-f]{16}\.css$/.test(x)));
     assert(!requested.slice(requestStart).includes('/assets/style.css'),'gallery requested stale unversioned CSS');
     assert.equal(styleProof.grid,'grid');assert.equal(styleProof.card,'2px');
-    assert.equal(styleProof.headings.length,3);
-    assert.equal(new Set(styleProof.headings).size,3);
+    assert.equal(styleProof.headings.length,6);
+    assert.equal(new Set(styleProof.headings).size,6);
     assert(styleProof.labels.every(x=>x.display==='block'&&parseFloat(x.margin)>=10));
     assert.equal(styleProof.cover,'rgb(21, 35, 46)');
     assert.equal(styleProof.titleColor,'rgb(255, 255, 255)');
@@ -204,6 +204,10 @@ try {
     await delay(150);
     const galleryShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-gallery-'+view+'-cards.png'),Buffer.from(galleryShot.data,'base64'));
+    await evaluate("document.querySelectorAll('.sd-recipe-card')[3].scrollIntoView({block:'start'});true");
+    await delay(150);
+    const secondRow=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-gallery-'+view+'-second-row.png'),Buffer.from(secondRow.data,'base64'));
     // Browser permission API allows testing the genuine Clipboard API on loopback.
     await send('Browser.grantPermissions',{origin:base,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
     const click=async selector=>{
@@ -212,16 +216,16 @@ try {
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
     };
     const copied=[];
-    for(const key of ['forecast','winter','receipts','forecast']){
+    for(const key of ['quest','homecoming','forbidden-love','revenge','investigation','rise-fall','quest']){
       await click('[data-copy-recipe="'+key+'"]');
       await until(async()=>await evaluate("document.querySelector('[data-copy-recipe="+key+"]').textContent.startsWith('Copied!')"),'clipboard success');
       copied.push(JSON.parse(await evaluate("navigator.clipboard.readText()")));
-      assert.equal(copied.at(-1).schema,'cathedralos.project_schema');
+      assert.equal(copied.at(-1).schema,'cathedralos.project_schema');assert.equal(copied.at(-1).storyArcs.length,1);assert.equal(copied.at(-1).outlines.length,0);
     }
-    assert.notEqual(copied[0].characters[0].id,copied[3].characters[0].id);
-    assert.equal(copied[0].project.name,copied[3].project.name);
+    assert.notEqual(copied[0].characters[0].id,copied[6].characters[0].id);
+    assert.equal(copied[0].project.name,copied[6].project.name);assert.notEqual(copied[0].storyArcs[0].id,copied[6].storyArcs[0].id);assert.notEqual(copied[0].storyArcs[0].beats[0].id,copied[6].storyArcs[0].beats[0].id);
     await evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(Error('blocked'))}});true");
-    await click('[data-copy-recipe="winter"]');
+    await click('[data-copy-recipe="homecoming"]');
     await until(async()=>await evaluate("!document.querySelector('[data-recipe-fallback]').hidden"),'manual copy fallback');
     const fallback=await evaluate("(()=>{const t=document.querySelector('#recipe-json');return {value:t.value,start:t.selectionStart,end:t.selectionEnd,active:document.activeElement===t}})()");
     assert(fallback.active && fallback.start===0&&fallback.end===fallback.value.length);

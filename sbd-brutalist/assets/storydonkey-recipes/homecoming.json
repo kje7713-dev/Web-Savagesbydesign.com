@@ -1,0 +1,563 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "The Homecoming",
+    "summary": "A person returns to a place or community once called home, only to find that both the place and the person have changed.",
+    "notes": "Editable narrative archetype. Role names are intentional and can be renamed. Choose your setting, genre, character details, audience, intensity and ending; all starter inputs and story shape are editable.",
+    "tags": [
+      "classic narrative pattern",
+      "starter recipe",
+      "the homecoming"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Editable starting point: teen and adult readers; adjust reading level, rating, intimacy and tone to fit your own story."
+  },
+  "setting": {
+    "summary": "A place of former belonging with people who remember the protagonist differently. Adapt to any era, culture, household, institution or community.",
+    "domains": [
+      "Former home",
+      "Present home or refuge",
+      "Gathering place",
+      "Public place of decision"
+    ],
+    "constraints": [
+      "Establish consistent rules for the chosen world.",
+      "Actions and discoveries change what people can do next.",
+      "Keep the time, place, genre and concrete institutions open to author choice."
+    ],
+    "themes": [
+      "What defines home?",
+      "Can a return restore what was lost?"
+    ],
+    "season": "",
+    "worldRules": [
+      "Characters have separate goals and unequal knowledge or access.",
+      "Consequences persist after a consequential choice.",
+      "Choose setting-specific limits and resources rather than relying on sudden convenient solutions."
+    ],
+    "historicalPressure": "A past decision or change in circumstances shapes the present conflict.",
+    "politicalForces": "Competing interests or institutions may limit choices; customize the relevant system.",
+    "socialOrder": "Relationships, status, and expectations influence access and loyalties.",
+    "environmentalPressure": "Use the chosen environment to create genuine opportunities and limits.",
+    "technologyLevel": "Author chooses period and technology; keep rules internally consistent.",
+    "mythicFrame": "The Homecoming",
+    "instructionBias": "Ground conflict in concrete action and setting-specific detail, not exposition.",
+    "religiousPressure": "",
+    "economicPressure": "Resources, time, opportunities or obligations are not unlimited.",
+    "taboos": [],
+    "institutions": [],
+    "dominantValues": [
+      "Memory versus belonging",
+      "Continuity versus change"
+    ],
+    "hiddenTruths": [
+      "An important assumption can prove incomplete; author determines the actual truth."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Returner",
+      "roles": [
+        "Returner"
+      ],
+      "goals": [
+        "Recover a connection or settle unfinished business"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Knowledge of the former community"
+      ],
+      "failurePatterns": [
+        "Assumes memory and present reality agree"
+      ],
+      "fears": [
+        "Fears rejection or having to become their former self"
+      ],
+      "flaws": [
+        "Assumes memory and present reality agree"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Recover a connection or settle unfinished business; assumes memory and present reality agree."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Knowledge of the former community"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Assumes memory and present reality agree"
+      ],
+      "identityConflicts": [
+        "Recover a connection or settle unfinished business versus fears rejection or having to become their former self"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Recover a connection or settle unfinished business",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Recover a connection or settle unfinished business",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Person Who Stayed",
+      "roles": [
+        "Person Who Stayed"
+      ],
+      "goals": [
+        "Protect the life and relationships built in the absence"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Current local standing"
+      ],
+      "failurePatterns": [
+        "Keeps an old grievance alive"
+      ],
+      "fears": [
+        "Fears that the return will undo hard-earned stability"
+      ],
+      "flaws": [
+        "Keeps an old grievance alive"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Protect the life and relationships built in the absence; keeps an old grievance alive."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Current local standing"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Keeps an old grievance alive"
+      ],
+      "identityConflicts": [
+        "Protect the life and relationships built in the absence versus fears that the return will undo hard-earned stability"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Protect the life and relationships built in the absence",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Protect the life and relationships built in the absence",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Newcomer or Mediator",
+      "roles": [
+        "Newcomer or Mediator"
+      ],
+      "goals": [
+        "Defend their own place in the changed community"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Present-day knowledge"
+      ],
+      "failurePatterns": [
+        "Avoids conflict until it becomes unavoidable"
+      ],
+      "fears": [
+        "Fears being displaced by an old claim"
+      ],
+      "flaws": [
+        "Avoids conflict until it becomes unavoidable"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Defend their own place in the changed community; avoids conflict until it becomes unavoidable."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Present-day knowledge"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Avoids conflict until it becomes unavoidable"
+      ],
+      "identityConflicts": [
+        "Defend their own place in the changed community versus fears being displaced by an old claim"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Defend their own place in the changed community",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Defend their own place in the changed community",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "The Homecoming - Starting Disruption",
+      "situation": "An obligation, opportunity or unexpected event brings the returner back.",
+      "stakes": "A valued bond, identity or inheritance may be lost.",
+      "twist": "What the returner remembers may not match what those who stayed experienced.",
+      "urgency": "The return cannot be postponed without losing a meaningful chance.",
+      "threat": "Old alliances and new responsibilities collide.",
+      "opportunity": "A changed relationship offers a basis for reconciliation or a different future.",
+      "complication": "A person who stayed wants something incompatible with the returner.",
+      "clock": "The return cannot be postponed without losing a meaningful chance.",
+      "triggerEvent": "An obligation, opportunity or unexpected event brings the returner back.",
+      "initialImbalance": "The main characters cannot all obtain what they want under the existing conditions.",
+      "falseResolution": "An apparent answer or compromise changes the situation but leaves a decisive conflict unresolved.",
+      "reversalPotential": "What the returner remembers may not match what those who stayed experienced.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "Consequential and Open",
+      "note": "Make the central outcome tangible; leave its emotional meaning to the writer's direction.",
+      "emotionalResidue": "Satisfaction, tension or bittersweet uncertainty as the chosen genre warrants.",
+      "endingTexture": "Changed options or relationships shown through an action or image.",
+      "desiredAmbiguityLevel": "Resolve the central conflict while leaving selected consequences open.",
+      "readerQuestionLeftOpen": "What defines home?",
+      "lastImageFeeling": "A familiar motif acquires a new meaning.",
+      "readerReaction": "Feel the force of the decisive choice.",
+      "emotionalProfile": [
+        "Consequential",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Concrete change",
+        "Earned outcome"
+      ],
+      "avoid": [
+        "Prescribed moral lesson",
+        "Replayed climax",
+        "Unmotivated reversal"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "a2",
+      "label": "Unsettling or Triumphant",
+      "note": "Optional alternate aftertaste; edit and select it to suit the story.",
+      "emotionalResidue": "A strong sense of victory, loss, wonder or unease; author chooses.",
+      "endingTexture": "A memorable consequence alters the characters' future.",
+      "desiredAmbiguityLevel": "Author chooses clear closure or meaningful ambiguity.",
+      "readerQuestionLeftOpen": "Can a return restore what was lost?",
+      "lastImageFeeling": "A last image that evokes the cost or value of the central decision.",
+      "readerReaction": "Feel the chosen emotional payoff without being told what to believe.",
+      "emotionalProfile": [
+        "Bold",
+        "Variable"
+      ],
+      "endingCharacteristics": [
+        "Genre-faithful",
+        "Memorable"
+      ],
+      "avoid": [
+        "Forced redemption",
+        "Unresolved central choice"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Former bond",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "estranged ally",
+      "tension": "The Returner seeks recognition or a place to belong; the Person Who Stayed insists on the life built in their absence.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears rejection or having to become their former self; Fears that the return will undo hard-earned stability.",
+      "desire": "Recover a connection or settle unfinished business; Protect the life and relationships built in the absence.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Returner seeks recognition or a place to belong; the Person Who Stayed insists on the life built in their absence.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A claim on the past could become a loss in the present.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "Competing belonging",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "rival",
+      "tension": "The Returner and Newcomer or Mediator may both want a valued place, role or connection.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears rejection or having to become their former self; Fears being displaced by an old claim.",
+      "desire": "Recover a connection or settle unfinished business; Defend their own place in the changed community.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Returner and Newcomer or Mediator may both want a valued place, role or connection.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "Their goals could coexist or become mutually exclusive depending on what changes.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r3",
+      "name": "Present-day bond",
+      "sourceCharacterID": "c2",
+      "targetCharacterID": "c3",
+      "relationshipType": "ally",
+      "tension": "The Person Who Stayed and Newcomer or Mediator have a shared current situation that may be disrupted by the return.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears that the return will undo hard-earned stability; Fears being displaced by an old claim.",
+      "desire": "Protect the life and relationships built in the absence; Defend their own place in the changed community.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Person Who Stayed and Newcomer or Mediator have a shared current situation that may be disrupted by the return.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A choice about the Returner could change the basis of this bond.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "What defines home?",
+      "coreTension": "Memory versus belonging",
+      "valueConflict": "Memory versus belonging",
+      "moralFaultLine": "Memory versus belonging",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "Can a return restore what was lost?",
+      "coreTension": "Continuity versus change",
+      "valueConflict": "Continuity versus change",
+      "moralFaultLine": "Continuity versus change",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Doorway",
+      "category": "image",
+      "meaning": "A changing boundary between inside and outside",
+      "examples": [
+        "A familiar entrance",
+        "An invitation refused"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Shared possession",
+      "category": "object",
+      "meaning": "Conflicting meanings of the past",
+      "examples": [
+        "A kept object",
+        "A lost or altered object"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Familiar sound",
+      "category": "sound",
+      "meaning": "Memory confronting the present",
+      "examples": [
+        "A remembered sound",
+        "Silence where it used to be"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [
+    {
+      "id": "arc1",
+      "localProjectID": "arc-local",
+      "templateID": "A0000001-0000-0000-0000-000000000005",
+      "beats": [
+        {
+          "id": "b1",
+          "position": 0,
+          "role": "you",
+          "label": "You",
+          "details": "Establish the returner and the unresolved connection to an earlier life."
+        },
+        {
+          "id": "b2",
+          "position": 1,
+          "role": "need",
+          "label": "Need",
+          "details": "A need or obligation makes the return necessary."
+        },
+        {
+          "id": "b3",
+          "position": 2,
+          "role": "go",
+          "label": "Go",
+          "details": "Enter the familiar place under newly unfamiliar rules."
+        },
+        {
+          "id": "b4",
+          "position": 3,
+          "role": "search",
+          "label": "Search",
+          "details": "Test old relationships and discover what has changed."
+        },
+        {
+          "id": "b5",
+          "position": 4,
+          "role": "find",
+          "label": "Find",
+          "details": "Find the truth or connection sought, but with a changed meaning."
+        },
+        {
+          "id": "b6",
+          "position": 5,
+          "role": "take",
+          "label": "Take",
+          "details": "Pay a concrete price for confronting the past or protecting the present."
+        },
+        {
+          "id": "b7",
+          "position": 6,
+          "role": "return",
+          "label": "Return",
+          "details": "Face the old life from a position changed by previous decisions."
+        },
+        {
+          "id": "b8",
+          "position": 7,
+          "role": "change",
+          "label": "Change",
+          "details": "Show the resulting relationship to home without requiring reconciliation."
+        }
+      ]
+    }
+  ],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "recipe-local",
+      "name": "The Homecoming - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Ready-to-edit story recipe and Story Circle shape; no pre-generated outline or manuscript. The author can change the shape or select the alternative aftertaste.",
+      "instructionBias": "Generate original plot events from the chosen setting and independent character goals. Give each movement a distinct cause, choice, consequence, and later payoff. Preserve the central archetype without copying a named work or prescribing the ending.",
+      "storyNonNegotiables": [
+        "Keep the central tension visible: Fit into the old life, challenge its expectations, or make a new definition of home.",
+        "Give the three roles independent goals and agency; allow changes made by the author.",
+        "A consequential decision must change the situation; avoid repeating the climax."
+      ],
+      "creativeDirection": {
+        "genre": "Family saga, drama, historical fiction",
+        "canonicalFictionalFacts": "A place of former belonging with people who remember the protagonist differently. Adapt to any era, culture, household, institution or community.",
+        "tone": "Choose tone, pacing, and intensity to match the intended audience and genre.",
+        "originality": "high"
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}

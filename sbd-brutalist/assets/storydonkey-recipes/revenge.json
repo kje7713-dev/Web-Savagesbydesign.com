@@ -1,0 +1,563 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "Revenge and Reckoning",
+    "summary": "A past wrong creates a chance for the protagonist to seek redress, but each move affects people and obligations beyond the original grievance.",
+    "notes": "Editable narrative archetype. Role names are intentional and can be renamed. Choose your setting, genre, character details, audience, intensity and ending; all starter inputs and story shape are editable.",
+    "tags": [
+      "classic narrative pattern",
+      "starter recipe",
+      "revenge and reckoning"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Editable starting point: teen and adult readers; adjust reading level, rating, intimacy and tone to fit your own story."
+  },
+  "setting": {
+    "summary": "A community, family, workplace, institution or social order where a past wrong has left unresolved consequences and unequal power.",
+    "domains": [
+      "Place associated with the wrong",
+      "A sphere of influence",
+      "Place of refuge",
+      "Public or private arena of reckoning"
+    ],
+    "constraints": [
+      "Establish consistent rules for the chosen world.",
+      "Actions and discoveries change what people can do next.",
+      "Keep the time, place, genre and concrete institutions open to author choice."
+    ],
+    "themes": [
+      "Where does justice end and revenge begin?",
+      "What can a person demand from the past?"
+    ],
+    "season": "",
+    "worldRules": [
+      "Characters have separate goals and unequal knowledge or access.",
+      "Consequences persist after a consequential choice.",
+      "Choose setting-specific limits and resources rather than relying on sudden convenient solutions."
+    ],
+    "historicalPressure": "A past decision or change in circumstances shapes the present conflict.",
+    "politicalForces": "Competing interests or institutions may limit choices; customize the relevant system.",
+    "socialOrder": "Relationships, status, and expectations influence access and loyalties.",
+    "environmentalPressure": "Use the chosen environment to create genuine opportunities and limits.",
+    "technologyLevel": "Author chooses period and technology; keep rules internally consistent.",
+    "mythicFrame": "Revenge and Reckoning",
+    "instructionBias": "Ground conflict in concrete action and setting-specific detail, not exposition.",
+    "religiousPressure": "",
+    "economicPressure": "Resources, time, opportunities or obligations are not unlimited.",
+    "taboos": [],
+    "institutions": [],
+    "dominantValues": [
+      "Redress versus retribution",
+      "Memory versus control of the future"
+    ],
+    "hiddenTruths": [
+      "An important assumption can prove incomplete; author determines the actual truth."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Avenger",
+      "roles": [
+        "Avenger"
+      ],
+      "goals": [
+        "Seek redress for a wrong or loss"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "A claim, evidence or personal resolve"
+      ],
+      "failurePatterns": [
+        "Treats a single explanation as certainty"
+      ],
+      "fears": [
+        "Fears the harm will be forgotten or repeated"
+      ],
+      "flaws": [
+        "Treats a single explanation as certainty"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Seek redress for a wrong or loss; treats a single explanation as certainty."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "A claim, evidence or personal resolve"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Treats a single explanation as certainty"
+      ],
+      "identityConflicts": [
+        "Seek redress for a wrong or loss versus fears the harm will be forgotten or repeated"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Seek redress for a wrong or loss",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Seek redress for a wrong or loss",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Confidant",
+      "roles": [
+        "Confidant"
+      ],
+      "goals": [
+        "Protect an independent future while supporting or challenging the avenger"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "A trusted relationship or alternative route"
+      ],
+      "failurePatterns": [
+        "Withholds doubts when loyalty is tested"
+      ],
+      "fears": [
+        "Fears being drawn into consequences not of their choosing"
+      ],
+      "flaws": [
+        "Withholds doubts when loyalty is tested"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Protect an independent future while supporting or challenging the avenger; withholds doubts when loyalty is tested."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "A trusted relationship or alternative route"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Withholds doubts when loyalty is tested"
+      ],
+      "identityConflicts": [
+        "Protect an independent future while supporting or challenging the avenger versus fears being drawn into consequences not of their choosing"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Protect an independent future while supporting or challenging the avenger",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Protect an independent future while supporting or challenging the avenger",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Target or Rival",
+      "roles": [
+        "Target or Rival"
+      ],
+      "goals": [
+        "Protect their position or contest the accusation"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Influence, knowledge or allies"
+      ],
+      "failurePatterns": [
+        "Mistakes control over the story for control over its consequences"
+      ],
+      "fears": [
+        "Fears losing status, security or a valued bond"
+      ],
+      "flaws": [
+        "Mistakes control over the story for control over its consequences"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Protect their position or contest the accusation; mistakes control over the story for control over its consequences."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Influence, knowledge or allies"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Mistakes control over the story for control over its consequences"
+      ],
+      "identityConflicts": [
+        "Protect their position or contest the accusation versus fears losing status, security or a valued bond"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Protect their position or contest the accusation",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Protect their position or contest the accusation",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "Revenge and Reckoning - Starting Disruption",
+      "situation": "New evidence, access or a changed balance of power makes old redress possible.",
+      "stakes": "A failure or misdirected pursuit can cost something beyond the original loss.",
+      "twist": "The wrong may have consequences or participants the avenger did not understand.",
+      "urgency": "A window for action narrows as an alternative resolution approaches.",
+      "threat": "Resistance escalates as the pursuit changes the lives of others.",
+      "opportunity": "A different route to redress becomes possible.",
+      "complication": "The confidant has reasons to challenge the avenger's own certainty.",
+      "clock": "A window for action narrows as an alternative resolution approaches.",
+      "triggerEvent": "New evidence, access or a changed balance of power makes old redress possible.",
+      "initialImbalance": "The main characters cannot all obtain what they want under the existing conditions.",
+      "falseResolution": "An apparent answer or compromise changes the situation but leaves a decisive conflict unresolved.",
+      "reversalPotential": "The wrong may have consequences or participants the avenger did not understand.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "Consequential and Open",
+      "note": "Make the central outcome tangible; leave its emotional meaning to the writer's direction.",
+      "emotionalResidue": "Satisfaction, tension or bittersweet uncertainty as the chosen genre warrants.",
+      "endingTexture": "Changed options or relationships shown through an action or image.",
+      "desiredAmbiguityLevel": "Resolve the central conflict while leaving selected consequences open.",
+      "readerQuestionLeftOpen": "Where does justice end and revenge begin?",
+      "lastImageFeeling": "A familiar motif acquires a new meaning.",
+      "readerReaction": "Feel the force of the decisive choice.",
+      "emotionalProfile": [
+        "Consequential",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Concrete change",
+        "Earned outcome"
+      ],
+      "avoid": [
+        "Prescribed moral lesson",
+        "Replayed climax",
+        "Unmotivated reversal"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "a2",
+      "label": "Unsettling or Triumphant",
+      "note": "Optional alternate aftertaste; edit and select it to suit the story.",
+      "emotionalResidue": "A strong sense of victory, loss, wonder or unease; author chooses.",
+      "endingTexture": "A memorable consequence alters the characters' future.",
+      "desiredAmbiguityLevel": "Author chooses clear closure or meaningful ambiguity.",
+      "readerQuestionLeftOpen": "What can a person demand from the past?",
+      "lastImageFeeling": "A last image that evokes the cost or value of the central decision.",
+      "readerReaction": "Feel the chosen emotional payoff without being told what to believe.",
+      "emotionalProfile": [
+        "Bold",
+        "Variable"
+      ],
+      "endingCharacteristics": [
+        "Genre-faithful",
+        "Memorable"
+      ],
+      "avoid": [
+        "Forced redemption",
+        "Unresolved central choice"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Loyalty under strain",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "The Confidant wants to support the Avenger but has an independent future to protect.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears the harm will be forgotten or repeated; Fears being drawn into consequences not of their choosing.",
+      "desire": "Seek redress for a wrong or loss; Protect an independent future while supporting or challenging the avenger.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Confidant wants to support the Avenger but has an independent future to protect.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A consequential act could split loyalty from approval.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "The unresolved wrong",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "adversary",
+      "tension": "The Avenger attributes a past wrong to the Target or Rival; the latter contests the claim or protects their position.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears the harm will be forgotten or repeated; Fears losing status, security or a valued bond.",
+      "desire": "Seek redress for a wrong or loss; Protect their position or contest the accusation.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Avenger attributes a past wrong to the Target or Rival; the latter contests the claim or protects their position.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "New context may change the demand for redress without erasing the harm.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r3",
+      "name": "Competing accounts",
+      "sourceCharacterID": "c2",
+      "targetCharacterID": "c3",
+      "relationshipType": "rival",
+      "tension": "The Confidant and Target or Rival may possess conflicting knowledge or competing interests.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears being drawn into consequences not of their choosing; Fears losing status, security or a valued bond.",
+      "desire": "Protect an independent future while supporting or challenging the avenger; Protect their position or contest the accusation.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Confidant and Target or Rival may possess conflicting knowledge or competing interests.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "An unexpected disclosure or bargain could alter both alignments.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "Where does justice end and revenge begin?",
+      "coreTension": "Redress versus retribution",
+      "valueConflict": "Redress versus retribution",
+      "moralFaultLine": "Redress versus retribution",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "What can a person demand from the past?",
+      "coreTension": "Memory versus control of the future",
+      "valueConflict": "Memory versus control of the future",
+      "moralFaultLine": "Memory versus control of the future",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Unsettled account",
+      "category": "object",
+      "meaning": "The desire to balance a loss",
+      "examples": [
+        "A record reopened",
+        "A debt reframed"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Mirror",
+      "category": "image",
+      "meaning": "Changing resemblance between opponents",
+      "examples": [
+        "An unexpected parallel",
+        "A reflected gesture"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Scar",
+      "category": "image",
+      "meaning": "A visible or invisible consequence",
+      "examples": [
+        "A lasting mark",
+        "A wound remembered differently"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [
+    {
+      "id": "arc1",
+      "localProjectID": "arc-local",
+      "templateID": "A0000001-0000-0000-0000-000000000001",
+      "beats": [
+        {
+          "id": "b1",
+          "position": 0,
+          "role": "setup",
+          "label": "Setup",
+          "details": "Show the unresolved wrong and the present stakes beyond it."
+        },
+        {
+          "id": "b2",
+          "position": 1,
+          "role": "inciting_incident",
+          "label": "Inciting Incident",
+          "details": "A changed circumstance makes pursuit possible or necessary."
+        },
+        {
+          "id": "b3",
+          "position": 2,
+          "role": "first_plot_point",
+          "label": "First Plot Point",
+          "details": "A first consequential act commits the protagonist to redress."
+        },
+        {
+          "id": "b4",
+          "position": 3,
+          "role": "rising_action",
+          "label": "Rising Action",
+          "details": "Each new move creates distinct resistance, allies, and collateral costs."
+        },
+        {
+          "id": "b5",
+          "position": 4,
+          "role": "midpoint",
+          "label": "Midpoint",
+          "details": "Evidence or consequence changes the meaning of the grievance."
+        },
+        {
+          "id": "b6",
+          "position": 5,
+          "role": "crisis",
+          "label": "Crisis",
+          "details": "The original strategy collides with an independent obligation."
+        },
+        {
+          "id": "b7",
+          "position": 6,
+          "role": "climax",
+          "label": "Climax",
+          "details": "A decisive act settles, abandons or transforms the pursuit."
+        },
+        {
+          "id": "b8",
+          "position": 7,
+          "role": "resolution",
+          "label": "Resolution",
+          "details": "Show concrete consequences without prescribing forgiveness, punishment or redemption."
+        }
+      ]
+    }
+  ],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "recipe-local",
+      "name": "Revenge and Reckoning - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Ready-to-edit story recipe and Three-Act shape; no pre-generated outline or manuscript. The author can change the shape or select the alternative aftertaste.",
+      "instructionBias": "Generate original plot events from the chosen setting and independent character goals. Give each movement a distinct cause, choice, consequence, and later payoff. Preserve the central archetype without copying a named work or prescribing the ending.",
+      "storyNonNegotiables": [
+        "Keep the central tension visible: Continue pursuing redress, accept a different form of resolution, or embrace the consequences of going further.",
+        "Give the three roles independent goals and agency; allow changes made by the author.",
+        "A consequential decision must change the situation; avoid repeating the climax."
+      ],
+      "creativeDirection": {
+        "genre": "Thriller, tragedy, drama, historical fiction",
+        "canonicalFictionalFacts": "A community, family, workplace, institution or social order where a past wrong has left unresolved consequences and unequal power.",
+        "tone": "Choose tone, pacing, and intensity to match the intended audience and genre.",
+        "originality": "high"
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}

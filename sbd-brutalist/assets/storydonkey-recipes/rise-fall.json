@@ -1,0 +1,563 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "Rise and Fall",
+    "summary": "A person pursues an opportunity to change their circumstances, gaining influence while choices and new dependencies reshape the cost of success.",
+    "notes": "Editable narrative archetype. Role names are intentional and can be renamed. Choose your setting, genre, character details, audience, intensity and ending; all starter inputs and story shape are editable.",
+    "tags": [
+      "classic narrative pattern",
+      "starter recipe",
+      "rise and fall"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Editable starting point: teen and adult readers; adjust reading level, rating, intimacy and tone to fit your own story."
+  },
+  "setting": {
+    "summary": "A social arena with opportunities, competition, visible status and scarce resources. It can be a family, institution, artistic world, enterprise or governing body.",
+    "domains": [
+      "Starting position",
+      "Arena of advancement",
+      "Private circle",
+      "Place of consequence"
+    ],
+    "constraints": [
+      "Establish consistent rules for the chosen world.",
+      "Actions and discoveries change what people can do next.",
+      "Keep the time, place, genre and concrete institutions open to author choice."
+    ],
+    "themes": [
+      "What is enough?",
+      "What does power expose?"
+    ],
+    "season": "",
+    "worldRules": [
+      "Characters have separate goals and unequal knowledge or access.",
+      "Consequences persist after a consequential choice.",
+      "Choose setting-specific limits and resources rather than relying on sudden convenient solutions."
+    ],
+    "historicalPressure": "A past decision or change in circumstances shapes the present conflict.",
+    "politicalForces": "Competing interests or institutions may limit choices; customize the relevant system.",
+    "socialOrder": "Relationships, status, and expectations influence access and loyalties.",
+    "environmentalPressure": "Use the chosen environment to create genuine opportunities and limits.",
+    "technologyLevel": "Author chooses period and technology; keep rules internally consistent.",
+    "mythicFrame": "Rise and Fall",
+    "instructionBias": "Ground conflict in concrete action and setting-specific detail, not exposition.",
+    "religiousPressure": "",
+    "economicPressure": "Resources, time, opportunities or obligations are not unlimited.",
+    "taboos": [],
+    "institutions": [],
+    "dominantValues": [
+      "Ambition versus limits",
+      "Identity versus status"
+    ],
+    "hiddenTruths": [
+      "An important assumption can prove incomplete; author determines the actual truth."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Aspirant",
+      "roles": [
+        "Aspirant"
+      ],
+      "goals": [
+        "Gain status, influence, freedom or recognition"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "A skill, chance or personal connection"
+      ],
+      "failurePatterns": [
+        "Confuses a measure of success with the whole of life"
+      ],
+      "fears": [
+        "Fears returning to powerlessness or obscurity"
+      ],
+      "flaws": [
+        "Confuses a measure of success with the whole of life"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Gain status, influence, freedom or recognition; confuses a measure of success with the whole of life."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "A skill, chance or personal connection"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Confuses a measure of success with the whole of life"
+      ],
+      "identityConflicts": [
+        "Gain status, influence, freedom or recognition versus fears returning to powerlessness or obscurity"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Gain status, influence, freedom or recognition",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Gain status, influence, freedom or recognition",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Trusted Associate",
+      "roles": [
+        "Trusted Associate"
+      ],
+      "goals": [
+        "Build an independent future alongside the aspirant"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Access or support outside the aspirant's control"
+      ],
+      "failurePatterns": [
+        "Accommodates changes until their own goal is threatened"
+      ],
+      "fears": [
+        "Fears being used or discarded"
+      ],
+      "flaws": [
+        "Accommodates changes until their own goal is threatened"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Build an independent future alongside the aspirant; accommodates changes until their own goal is threatened."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Access or support outside the aspirant's control"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Accommodates changes until their own goal is threatened"
+      ],
+      "identityConflicts": [
+        "Build an independent future alongside the aspirant versus fears being used or discarded"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Build an independent future alongside the aspirant",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Build an independent future alongside the aspirant",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Competitor or Patron",
+      "roles": [
+        "Competitor or Patron"
+      ],
+      "goals": [
+        "Advance or preserve their own standing"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Influence and competing opportunities"
+      ],
+      "failurePatterns": [
+        "Overestimates their ability to control the aspirant"
+      ],
+      "fears": [
+        "Fears being displaced or losing an investment"
+      ],
+      "flaws": [
+        "Overestimates their ability to control the aspirant"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Advance or preserve their own standing; overestimates their ability to control the aspirant."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Influence and competing opportunities"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Overestimates their ability to control the aspirant"
+      ],
+      "identityConflicts": [
+        "Advance or preserve their own standing versus fears being displaced or losing an investment"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Advance or preserve their own standing",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Advance or preserve their own standing",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "Rise and Fall - Starting Disruption",
+      "situation": "A rare opportunity lets the aspirant exceed the limits of their current life.",
+      "stakes": "Success or failure can permanently alter important relationships and security.",
+      "twist": "The opportunity brings dependencies that change the definition of success.",
+      "urgency": "A competing claimant or dwindling window makes delay costly.",
+      "threat": "Decisions made to advance create new rivals, debts or constraints.",
+      "opportunity": "A more powerful position opens options the aspirant once could not imagine.",
+      "complication": "A close associate has a separate goal that will not always support the rise.",
+      "clock": "A competing claimant or dwindling window makes delay costly.",
+      "triggerEvent": "A rare opportunity lets the aspirant exceed the limits of their current life.",
+      "initialImbalance": "The main characters cannot all obtain what they want under the existing conditions.",
+      "falseResolution": "An apparent answer or compromise changes the situation but leaves a decisive conflict unresolved.",
+      "reversalPotential": "The opportunity brings dependencies that change the definition of success.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "Consequential and Open",
+      "note": "Make the central outcome tangible; leave its emotional meaning to the writer's direction.",
+      "emotionalResidue": "Satisfaction, tension or bittersweet uncertainty as the chosen genre warrants.",
+      "endingTexture": "Changed options or relationships shown through an action or image.",
+      "desiredAmbiguityLevel": "Resolve the central conflict while leaving selected consequences open.",
+      "readerQuestionLeftOpen": "What is enough?",
+      "lastImageFeeling": "A familiar motif acquires a new meaning.",
+      "readerReaction": "Feel the force of the decisive choice.",
+      "emotionalProfile": [
+        "Consequential",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Concrete change",
+        "Earned outcome"
+      ],
+      "avoid": [
+        "Prescribed moral lesson",
+        "Replayed climax",
+        "Unmotivated reversal"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "a2",
+      "label": "Unsettling or Triumphant",
+      "note": "Optional alternate aftertaste; edit and select it to suit the story.",
+      "emotionalResidue": "A strong sense of victory, loss, wonder or unease; author chooses.",
+      "endingTexture": "A memorable consequence alters the characters' future.",
+      "desiredAmbiguityLevel": "Author chooses clear closure or meaningful ambiguity.",
+      "readerQuestionLeftOpen": "What does power expose?",
+      "lastImageFeeling": "A last image that evokes the cost or value of the central decision.",
+      "readerReaction": "Feel the chosen emotional payoff without being told what to believe.",
+      "emotionalProfile": [
+        "Bold",
+        "Variable"
+      ],
+      "endingCharacteristics": [
+        "Genre-faithful",
+        "Memorable"
+      ],
+      "avoid": [
+        "Forced redemption",
+        "Unresolved central choice"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Advancement and loyalty",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "The Aspirant needs support, while the Trusted Associate needs a future that is not contingent on the Aspirant alone.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears returning to powerlessness or obscurity; Fears being used or discarded.",
+      "desire": "Gain status, influence, freedom or recognition; Build an independent future alongside the aspirant.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Aspirant needs support, while the Trusted Associate needs a future that is not contingent on the Aspirant alone.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A choice about advancement could redefine what their alliance costs.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "Contested status",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "rival",
+      "tension": "The Aspirant and Competitor or Patron seek overlapping influence, recognition or resources.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears returning to powerlessness or obscurity; Fears being displaced or losing an investment.",
+      "desire": "Gain status, influence, freedom or recognition; Advance or preserve their own standing.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Aspirant and Competitor or Patron seek overlapping influence, recognition or resources.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A shift in power could turn sponsorship into rivalry or rivalry into cooperation.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r3",
+      "name": "Independent allegiance",
+      "sourceCharacterID": "c2",
+      "targetCharacterID": "c3",
+      "relationshipType": "conflict",
+      "tension": "The Trusted Associate may have options outside the Aspirant's control that the Competitor or Patron can influence.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears being used or discarded; Fears being displaced or losing an investment.",
+      "desire": "Build an independent future alongside the aspirant; Advance or preserve their own standing.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Trusted Associate may have options outside the Aspirant's control that the Competitor or Patron can influence.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A bargain or refusal could reshape all three positions.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "What is enough?",
+      "coreTension": "Ambition versus limits",
+      "valueConflict": "Ambition versus limits",
+      "moralFaultLine": "Ambition versus limits",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "What does power expose?",
+      "coreTension": "Identity versus status",
+      "valueConflict": "Identity versus status",
+      "moralFaultLine": "Identity versus status",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Position or seat",
+      "category": "image",
+      "meaning": "Changing proximity to authority",
+      "examples": [
+        "A place once out of reach",
+        "A seat no longer secure"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Token of advancement",
+      "category": "object",
+      "meaning": "Public measures of progress",
+      "examples": [
+        "An invitation or credential",
+        "A symbol losing its value"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Audience",
+      "category": "sound",
+      "meaning": "Recognition and its instability",
+      "examples": [
+        "Praise",
+        "A changed reception"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [
+    {
+      "id": "arc1",
+      "localProjectID": "arc-local",
+      "templateID": "A0000001-0000-0000-0000-000000000001",
+      "beats": [
+        {
+          "id": "b1",
+          "position": 0,
+          "role": "setup",
+          "label": "Setup",
+          "details": "Show the starting limits and the desirable opportunity."
+        },
+        {
+          "id": "b2",
+          "position": 1,
+          "role": "inciting_incident",
+          "label": "Inciting Incident",
+          "details": "A new opening destabilizes the aspirant's old circumstances."
+        },
+        {
+          "id": "b3",
+          "position": 2,
+          "role": "first_plot_point",
+          "label": "First Plot Point",
+          "details": "A consequential commitment initiates real advancement."
+        },
+        {
+          "id": "b4",
+          "position": 3,
+          "role": "rising_action",
+          "label": "Rising Action",
+          "details": "Varied gains, bargains and independent challengers change the balance of power."
+        },
+        {
+          "id": "b5",
+          "position": 4,
+          "role": "midpoint",
+          "label": "Midpoint",
+          "details": "A victory or reversal reveals dependencies built into success."
+        },
+        {
+          "id": "b6",
+          "position": 5,
+          "role": "crisis",
+          "label": "Crisis",
+          "details": "Accumulated choices break an established strategy or important alliance."
+        },
+        {
+          "id": "b7",
+          "position": 6,
+          "role": "climax",
+          "label": "Climax",
+          "details": "A decisive act determines what is kept, gained or lost."
+        },
+        {
+          "id": "b8",
+          "position": 7,
+          "role": "resolution",
+          "label": "Resolution",
+          "details": "Show the transformed circumstances and price of the pursuit, without forcing defeat or redemption."
+        }
+      ]
+    }
+  ],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "recipe-local",
+      "name": "Rise and Fall - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Ready-to-edit story recipe and Three-Act shape; no pre-generated outline or manuscript. The author can change the shape or select the alternative aftertaste.",
+      "instructionBias": "Generate original plot events from the chosen setting and independent character goals. Give each movement a distinct cause, choice, consequence, and later payoff. Preserve the central archetype without copying a named work or prescribing the ending.",
+      "storyNonNegotiables": [
+        "Keep the central tension visible: Protect what has been gained, change the terms of ambition, or risk losing it in pursuit of more.",
+        "Give the three roles independent goals and agency; allow changes made by the author.",
+        "A consequential decision must change the situation; avoid repeating the climax."
+      ],
+      "creativeDirection": {
+        "genre": "Tragedy, satire, historical fiction, drama",
+        "canonicalFictionalFacts": "A social arena with opportunities, competition, visible status and scarce resources. It can be a family, institution, artistic world, enterprise or governing body.",
+        "tone": "Choose tone, pacing, and intensity to match the intended audience and genre.",
+        "originality": "high"
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}

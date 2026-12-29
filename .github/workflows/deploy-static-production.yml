@@ -167,7 +167,7 @@ jobs:
           check_route 'user-guide' 'User Guide'
           check_route 'pizza-chicken-pop-support' 'Pizza Chicken Pop Support'
           check_route 'storydonkey' 'StoryDonkey'
-          check_route 'storydonkey-recipes' 'FREE STORY RECIPE GALLERY'
+          check_route 'storydonkey-recipes' 'Six timeless plots. Endless directions.'
           check_route 'storydonkey-privacy' 'StoryDonkey Privacy Policy'
           check_route 'storydonkey-terms' 'StoryDonkey Terms of Use'
           check_route 'storydonkey-support' 'StoryDonkey Support'
@@ -187,6 +187,22 @@ jobs:
             fi
           done < <(grep -oE '/assets/(style|recipe-gallery)\.[0-9a-f]{16}\.css' "$temp_dir/storydonkey-recipes.body" | sort -u)
           [ "$(grep -oE '/assets/(style|recipe-gallery)\.[0-9a-f]{16}\.css' "$temp_dir/storydonkey-recipes.body" | sort -u | wc -l)" -eq 2 ] || failures=$((failures + 1))
+          # New public module and all six recipe assets are immutable versioned paths.
+          for asset in archetypes-v1.js quest.json homecoming.json forbidden-love.json revenge.json investigation.json rise-fall.json; do
+            url="/assets/storydonkey-recipes/$asset"
+            file="$temp_dir/$asset"
+            status="$(curl --silent --show-error --location --retry 2 --max-time 30 -o "$file" -w '%{http_code}' "https://savagesbydesign.com$url")"
+            if [ "$status" = 200 ] && cmp -s "$file" "dist$url"; then
+              printf 'Recipe asset %s: 200 exact bytes\n' "$url"
+            else
+              printf 'Recipe asset %s: failed production byte check\n' "$url" >&2
+              failures=$((failures + 1))
+            fi
+          done
+          grep -Fq '/assets/storydonkey-recipes/archetypes-v1.js' "$temp_dir/storydonkey-recipes.body" || failures=$((failures + 1))
+          for title in 'The Quest' 'The Homecoming' 'Forbidden Love' 'Revenge and Reckoning' 'The Investigation' 'Rise and Fall'; do
+            grep -Fq "<h3>$title</h3>" "$temp_dir/storydonkey-recipes.body" || failures=$((failures + 1))
+          done
           sitemap_body="$temp_dir/sitemap.xml"
           sitemap_status="$(curl --silent --show-error --location --retry 2 --max-time 30 \
             -o "$sitemap_body" -w '%{http_code}' "https://savagesbydesign.com/sitemap.xml?static-cutover=$GITHUB_SHA")"

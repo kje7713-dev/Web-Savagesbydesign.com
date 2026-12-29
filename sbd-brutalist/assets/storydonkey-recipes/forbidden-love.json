@@ -1,0 +1,563 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "Forbidden Love",
+    "summary": "Two people develop a meaningful bond that conflicts with the demands of their circumstances, loyalties or society.",
+    "notes": "Editable narrative archetype. Role names are intentional and can be renamed. Choose your setting, genre, character details, audience, intensity and ending; all starter inputs and story shape are editable.",
+    "tags": [
+      "classic narrative pattern",
+      "starter recipe",
+      "forbidden love"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Editable starting point: teen and adult readers; adjust reading level, rating, intimacy and tone to fit your own story."
+  },
+  "setting": {
+    "summary": "Two people inhabit connected but divided social worlds. Choose an era, community and barrier arising from expectations, loyalties, distance, law or duty; both romantic participants are consenting adults.",
+    "domains": [
+      "Shared meeting place",
+      "Separate social worlds",
+      "Private refuge",
+      "Public place of consequence"
+    ],
+    "constraints": [
+      "Establish consistent rules for the chosen world.",
+      "Actions and discoveries change what people can do next.",
+      "Keep the time, place, genre and concrete institutions open to author choice."
+    ],
+    "themes": [
+      "What can desire ask of duty?",
+      "Can love coexist with autonomy?"
+    ],
+    "season": "",
+    "worldRules": [
+      "Characters have separate goals and unequal knowledge or access.",
+      "Consequences persist after a consequential choice.",
+      "Choose setting-specific limits and resources rather than relying on sudden convenient solutions."
+    ],
+    "historicalPressure": "A past decision or change in circumstances shapes the present conflict.",
+    "politicalForces": "Competing interests or institutions may limit choices; customize the relevant system.",
+    "socialOrder": "Relationships, status, and expectations influence access and loyalties.",
+    "environmentalPressure": "Use the chosen environment to create genuine opportunities and limits.",
+    "technologyLevel": "Author chooses period and technology; keep rules internally consistent.",
+    "mythicFrame": "Forbidden Love",
+    "instructionBias": "Ground conflict in concrete action and setting-specific detail, not exposition.",
+    "religiousPressure": "",
+    "economicPressure": "Resources, time, opportunities or obligations are not unlimited.",
+    "taboos": [],
+    "institutions": [],
+    "dominantValues": [
+      "Attachment versus obligation",
+      "Commitment versus independence"
+    ],
+    "hiddenTruths": [
+      "An important assumption can prove incomplete; author determines the actual truth."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "First Partner",
+      "roles": [
+        "First Partner"
+      ],
+      "goals": [
+        "Pursue a meaningful relationship while protecting an independent goal"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "A valued role or commitment"
+      ],
+      "failurePatterns": [
+        "Conceals difficult trade-offs to avoid conflict"
+      ],
+      "fears": [
+        "Fears surrendering autonomy or losing the bond"
+      ],
+      "flaws": [
+        "Conceals difficult trade-offs to avoid conflict"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Pursue a meaningful relationship while protecting an independent goal; conceals difficult trade-offs to avoid conflict."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "A valued role or commitment"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Conceals difficult trade-offs to avoid conflict"
+      ],
+      "identityConflicts": [
+        "Pursue a meaningful relationship while protecting an independent goal versus fears surrendering autonomy or losing the bond"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Pursue a meaningful relationship while protecting an independent goal",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Pursue a meaningful relationship while protecting an independent goal",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Second Partner",
+      "roles": [
+        "Second Partner"
+      ],
+      "goals": [
+        "Define a future on their own terms, including whether to pursue the bond"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Independent support or opportunity"
+      ],
+      "failurePatterns": [
+        "Delays a decision to protect another commitment"
+      ],
+      "fears": [
+        "Fears being treated as a sacrifice or secret"
+      ],
+      "flaws": [
+        "Delays a decision to protect another commitment"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Define a future on their own terms, including whether to pursue the bond; delays a decision to protect another commitment."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Independent support or opportunity"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Delays a decision to protect another commitment"
+      ],
+      "identityConflicts": [
+        "Define a future on their own terms, including whether to pursue the bond versus fears being treated as a sacrifice or secret"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Define a future on their own terms, including whether to pursue the bond",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Define a future on their own terms, including whether to pursue the bond",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Pressure Bearer",
+      "roles": [
+        "Pressure Bearer"
+      ],
+      "goals": [
+        "Defend an obligation, relationship, institution or existing promise"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Influence or a legitimate claim"
+      ],
+      "failurePatterns": [
+        "Equates compliance with loyalty"
+      ],
+      "fears": [
+        "Fears the bond will disrupt something they value"
+      ],
+      "flaws": [
+        "Equates compliance with loyalty"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Defend an obligation, relationship, institution or existing promise; equates compliance with loyalty."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Influence or a legitimate claim"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Equates compliance with loyalty"
+      ],
+      "identityConflicts": [
+        "Defend an obligation, relationship, institution or existing promise versus fears the bond will disrupt something they value"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Defend an obligation, relationship, institution or existing promise",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Defend an obligation, relationship, institution or existing promise",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "Forbidden Love - Starting Disruption",
+      "situation": "An encounter or renewed connection creates a bond whose implications cannot stay private forever.",
+      "stakes": "Both partners risk a meaningful relationship or independent goal.",
+      "twist": "The apparent barrier may conceal a more complicated conflict of loyalties.",
+      "urgency": "A pending decision or changing circumstance makes delay consequential.",
+      "threat": "External constraints and the partners' own differences complicate the bond.",
+      "opportunity": "An unexpected opening offers a choice that neither previously had.",
+      "complication": "Each partner has a separate obligation that cannot simply vanish.",
+      "clock": "A pending decision or changing circumstance makes delay consequential.",
+      "triggerEvent": "An encounter or renewed connection creates a bond whose implications cannot stay private forever.",
+      "initialImbalance": "The main characters cannot all obtain what they want under the existing conditions.",
+      "falseResolution": "An apparent answer or compromise changes the situation but leaves a decisive conflict unresolved.",
+      "reversalPotential": "The apparent barrier may conceal a more complicated conflict of loyalties.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "Consequential and Open",
+      "note": "Make the central outcome tangible; leave its emotional meaning to the writer's direction.",
+      "emotionalResidue": "Satisfaction, tension or bittersweet uncertainty as the chosen genre warrants.",
+      "endingTexture": "Changed options or relationships shown through an action or image.",
+      "desiredAmbiguityLevel": "Resolve the central conflict while leaving selected consequences open.",
+      "readerQuestionLeftOpen": "What can desire ask of duty?",
+      "lastImageFeeling": "A familiar motif acquires a new meaning.",
+      "readerReaction": "Feel the force of the decisive choice.",
+      "emotionalProfile": [
+        "Consequential",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Concrete change",
+        "Earned outcome"
+      ],
+      "avoid": [
+        "Prescribed moral lesson",
+        "Replayed climax",
+        "Unmotivated reversal"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "a2",
+      "label": "Unsettling or Triumphant",
+      "note": "Optional alternate aftertaste; edit and select it to suit the story.",
+      "emotionalResidue": "A strong sense of victory, loss, wonder or unease; author chooses.",
+      "endingTexture": "A memorable consequence alters the characters' future.",
+      "desiredAmbiguityLevel": "Author chooses clear closure or meaningful ambiguity.",
+      "readerQuestionLeftOpen": "Can love coexist with autonomy?",
+      "lastImageFeeling": "A last image that evokes the cost or value of the central decision.",
+      "readerReaction": "Feel the chosen emotional payoff without being told what to believe.",
+      "emotionalProfile": [
+        "Bold",
+        "Variable"
+      ],
+      "endingCharacteristics": [
+        "Genre-faithful",
+        "Memorable"
+      ],
+      "avoid": [
+        "Forced redemption",
+        "Unresolved central choice"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Crossed obligations",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "romantic",
+      "tension": "Both partners want a meaningful connection but must decide the terms separately; neither person is merely an obstacle or reward.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears surrendering autonomy or losing the bond; Fears being treated as a sacrifice or secret.",
+      "desire": "Pursue a meaningful relationship while protecting an independent goal; Define a future on their own terms, including whether to pursue the bond.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "Both partners want a meaningful connection but must decide the terms separately; neither person is merely an obstacle or reward.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A private commitment could conflict with a public promise or independent opportunity.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "First competing loyalty",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "obligation",
+      "tension": "The First Partner has an existing responsibility to the Pressure Bearer or what they represent.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears surrendering autonomy or losing the bond; Fears the bond will disrupt something they value.",
+      "desire": "Pursue a meaningful relationship while protecting an independent goal; Defend an obligation, relationship, institution or existing promise.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The First Partner has an existing responsibility to the Pressure Bearer or what they represent.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A demand for loyalty may force a new decision.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r3",
+      "name": "Second competing loyalty",
+      "sourceCharacterID": "c2",
+      "targetCharacterID": "c3",
+      "relationshipType": "conflict",
+      "tension": "The Second Partner has their own relationship to the pressure, even if it differs from the First Partner.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears being treated as a sacrifice or secret; Fears the bond will disrupt something they value.",
+      "desire": "Define a future on their own terms, including whether to pursue the bond; Defend an obligation, relationship, institution or existing promise.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Second Partner has their own relationship to the pressure, even if it differs from the First Partner.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "An opportunity to negotiate or refuse the pressure changes both choices.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "What can desire ask of duty?",
+      "coreTension": "Attachment versus obligation",
+      "valueConflict": "Attachment versus obligation",
+      "moralFaultLine": "Attachment versus obligation",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "Can love coexist with autonomy?",
+      "coreTension": "Commitment versus independence",
+      "valueConflict": "Commitment versus independence",
+      "moralFaultLine": "Commitment versus independence",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Dividing line",
+      "category": "image",
+      "meaning": "The barrier between separate worlds",
+      "examples": [
+        "A boundary crossed",
+        "A place where both worlds meet"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Message",
+      "category": "object",
+      "meaning": "Meaning altered by silence or disclosure",
+      "examples": [
+        "An unsent message",
+        "A message read differently"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Shared ritual",
+      "category": "image",
+      "meaning": "A bond and its changing meaning",
+      "examples": [
+        "A recurring meeting",
+        "A ritual interrupted"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [
+    {
+      "id": "arc1",
+      "localProjectID": "arc-local",
+      "templateID": "A0000001-0000-0000-0000-000000000001",
+      "beats": [
+        {
+          "id": "b1",
+          "position": 0,
+          "role": "setup",
+          "label": "Setup",
+          "details": "Establish both independent lives and their separate desires."
+        },
+        {
+          "id": "b2",
+          "position": 1,
+          "role": "inciting_incident",
+          "label": "Inciting Incident",
+          "details": "An encounter disrupts the balance between desire and obligation."
+        },
+        {
+          "id": "b3",
+          "position": 2,
+          "role": "first_plot_point",
+          "label": "First Plot Point",
+          "details": "A consequential choice makes the connection matter beyond attraction."
+        },
+        {
+          "id": "b4",
+          "position": 3,
+          "role": "rising_action",
+          "label": "Rising Action",
+          "details": "Develop mutual agency, competing loyalties and varied consequences."
+        },
+        {
+          "id": "b5",
+          "position": 4,
+          "role": "midpoint",
+          "label": "Midpoint",
+          "details": "A revelation or decision changes what the bond would require."
+        },
+        {
+          "id": "b6",
+          "position": 5,
+          "role": "crisis",
+          "label": "Crisis",
+          "details": "The established way of maintaining both lives no longer works."
+        },
+        {
+          "id": "b7",
+          "position": 6,
+          "role": "climax",
+          "label": "Climax",
+          "details": "Both partners must make their own decisive choices."
+        },
+        {
+          "id": "b8",
+          "position": 7,
+          "role": "resolution",
+          "label": "Resolution",
+          "details": "Show the consequences for the bond and their lives; leave the outcome open."
+        }
+      ]
+    }
+  ],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "recipe-local",
+      "name": "Forbidden Love - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Ready-to-edit story recipe and Three-Act shape; no pre-generated outline or manuscript. The author can change the shape or select the alternative aftertaste.",
+      "instructionBias": "Generate original plot events from the chosen setting and independent character goals. Give each movement a distinct cause, choice, consequence, and later payoff. Preserve the central archetype without copying a named work or prescribing the ending.",
+      "storyNonNegotiables": [
+        "Keep the central tension visible: Protect the bond, honor competing obligations, or redefine the terms of both.",
+        "Give the three roles independent goals and agency; allow changes made by the author.",
+        "A consequential decision must change the situation; avoid repeating the climax."
+      ],
+      "creativeDirection": {
+        "genre": "Romance, drama, fantasy, historical fiction",
+        "canonicalFictionalFacts": "Two people inhabit connected but divided social worlds. Choose an era, community and barrier arising from expectations, loyalties, distance, law or duty; both romantic participants are consenting adults.",
+        "tone": "Choose tone, pacing, and intensity to match the intended audience and genre.",
+        "originality": "high"
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}

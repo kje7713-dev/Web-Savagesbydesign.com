@@ -1,0 +1,591 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "The Quest",
+    "summary": "An opportunity or urgent need sends a protagonist toward a difficult goal; each step changes what success would cost.",
+    "notes": "Editable narrative archetype. Role names are intentional and can be renamed. Choose your setting, genre, character details, audience, intensity and ending; all starter inputs and story shape are editable.",
+    "tags": [
+      "classic narrative pattern",
+      "starter recipe",
+      "the quest"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Editable starting point: teen and adult readers; adjust reading level, rating, intimacy and tone to fit your own story."
+  },
+  "setting": {
+    "summary": "A familiar home and a wider unfamiliar world connected by an uncertain route. The destination may be physical, social, or personal.",
+    "domains": [
+      "Home",
+      "Unfamiliar territory",
+      "A place of testing",
+      "Destination"
+    ],
+    "constraints": [
+      "Establish consistent rules for the chosen world.",
+      "Actions and discoveries change what people can do next.",
+      "Keep the time, place, genre and concrete institutions open to author choice."
+    ],
+    "themes": [
+      "What is worth pursuing?",
+      "What makes a journey worthwhile?"
+    ],
+    "season": "",
+    "worldRules": [
+      "Characters have separate goals and unequal knowledge or access.",
+      "Consequences persist after a consequential choice.",
+      "Choose setting-specific limits and resources rather than relying on sudden convenient solutions."
+    ],
+    "historicalPressure": "A past decision or change in circumstances shapes the present conflict.",
+    "politicalForces": "Competing interests or institutions may limit choices; customize the relevant system.",
+    "socialOrder": "Relationships, status, and expectations influence access and loyalties.",
+    "environmentalPressure": "Use the chosen environment to create genuine opportunities and limits.",
+    "technologyLevel": "Author chooses period and technology; keep rules internally consistent.",
+    "mythicFrame": "The Quest",
+    "instructionBias": "Ground conflict in concrete action and setting-specific detail, not exposition.",
+    "religiousPressure": "",
+    "economicPressure": "Resources, time, opportunities or obligations are not unlimited.",
+    "taboos": [],
+    "institutions": [],
+    "dominantValues": [
+      "Desire versus responsibility",
+      "Achievement versus transformation"
+    ],
+    "hiddenTruths": [
+      "An important assumption can prove incomplete; author determines the actual truth."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Protagonist",
+      "roles": [
+        "Protagonist"
+      ],
+      "goals": [
+        "Reach the goal before the opportunity closes"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "An existing commitment"
+      ],
+      "failurePatterns": [
+        "Treats perseverance as proof of worth"
+      ],
+      "fears": [
+        "Fears returning empty-handed"
+      ],
+      "flaws": [
+        "Treats perseverance as proof of worth"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Reach the goal before the opportunity closes; treats perseverance as proof of worth."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "An existing commitment"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Treats perseverance as proof of worth"
+      ],
+      "identityConflicts": [
+        "Reach the goal before the opportunity closes versus fears returning empty-handed"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Reach the goal before the opportunity closes",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Reach the goal before the opportunity closes",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Companion",
+      "roles": [
+        "Companion"
+      ],
+      "goals": [
+        "Find a reason of their own to join the journey"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "A useful skill or connection"
+      ],
+      "failurePatterns": [
+        "Withholds help when trust is uncertain"
+      ],
+      "fears": [
+        "Fears being expendable"
+      ],
+      "flaws": [
+        "Withholds help when trust is uncertain"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Find a reason of their own to join the journey; withholds help when trust is uncertain."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "A useful skill or connection"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Withholds help when trust is uncertain"
+      ],
+      "identityConflicts": [
+        "Find a reason of their own to join the journey versus fears being expendable"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Find a reason of their own to join the journey",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Find a reason of their own to join the journey",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Opposing Force",
+      "roles": [
+        "Opposing Force"
+      ],
+      "goals": [
+        "Prevent or redirect the pursuit to protect a conflicting goal"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Control over a route or resource"
+      ],
+      "failurePatterns": [
+        "Underestimates the cost of resistance"
+      ],
+      "fears": [
+        "Fears losing something the quest threatens"
+      ],
+      "flaws": [
+        "Underestimates the cost of resistance"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Prevent or redirect the pursuit to protect a conflicting goal; underestimates the cost of resistance."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Control over a route or resource"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Underestimates the cost of resistance"
+      ],
+      "identityConflicts": [
+        "Prevent or redirect the pursuit to protect a conflicting goal versus fears losing something the quest threatens"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Prevent or redirect the pursuit to protect a conflicting goal",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Prevent or redirect the pursuit to protect a conflicting goal",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "The Quest - Starting Disruption",
+      "situation": "A need becomes impossible to ignore and a path opens toward a difficult goal.",
+      "stakes": "Failure puts a valued person, opportunity or way of life at risk.",
+      "twist": "The apparent prize may not solve the need that launched the quest.",
+      "urgency": "Access to the path is limited by a deadline or competing claimant.",
+      "threat": "An opponent or difficult terrain makes direct pursuit costly.",
+      "opportunity": "An alliance or unexpected resource may change the available route.",
+      "complication": "The companion has a goal that conflicts with the fastest path.",
+      "clock": "Access to the path is limited by a deadline or competing claimant.",
+      "triggerEvent": "A need becomes impossible to ignore and a path opens toward a difficult goal.",
+      "initialImbalance": "The main characters cannot all obtain what they want under the existing conditions.",
+      "falseResolution": "An apparent answer or compromise changes the situation but leaves a decisive conflict unresolved.",
+      "reversalPotential": "The apparent prize may not solve the need that launched the quest.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "Consequential and Open",
+      "note": "Make the central outcome tangible; leave its emotional meaning to the writer's direction.",
+      "emotionalResidue": "Satisfaction, tension or bittersweet uncertainty as the chosen genre warrants.",
+      "endingTexture": "Changed options or relationships shown through an action or image.",
+      "desiredAmbiguityLevel": "Resolve the central conflict while leaving selected consequences open.",
+      "readerQuestionLeftOpen": "What is worth pursuing?",
+      "lastImageFeeling": "A familiar motif acquires a new meaning.",
+      "readerReaction": "Feel the force of the decisive choice.",
+      "emotionalProfile": [
+        "Consequential",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Concrete change",
+        "Earned outcome"
+      ],
+      "avoid": [
+        "Prescribed moral lesson",
+        "Replayed climax",
+        "Unmotivated reversal"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "a2",
+      "label": "Unsettling or Triumphant",
+      "note": "Optional alternate aftertaste; edit and select it to suit the story.",
+      "emotionalResidue": "A strong sense of victory, loss, wonder or unease; author chooses.",
+      "endingTexture": "A memorable consequence alters the characters' future.",
+      "desiredAmbiguityLevel": "Author chooses clear closure or meaningful ambiguity.",
+      "readerQuestionLeftOpen": "What makes a journey worthwhile?",
+      "lastImageFeeling": "A last image that evokes the cost or value of the central decision.",
+      "readerReaction": "Feel the chosen emotional payoff without being told what to believe.",
+      "emotionalProfile": [
+        "Bold",
+        "Variable"
+      ],
+      "endingCharacteristics": [
+        "Genre-faithful",
+        "Memorable"
+      ],
+      "avoid": [
+        "Forced redemption",
+        "Unresolved central choice"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Travel partners",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "The Protagonist needs the Companion to navigate an obstacle; the Companion needs the journey to serve a separate aim.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears returning empty-handed; Fears being expendable.",
+      "desire": "Reach the goal before the opportunity closes; Find a reason of their own to join the journey.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Protagonist needs the Companion to navigate an obstacle; the Companion needs the journey to serve a separate aim.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "One person may choose the prize over the partnership.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "Pursuer and obstacle",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "adversary",
+      "tension": "The Protagonist seeks access or possession that the Opposing Force has reasons to prevent.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears returning empty-handed; Fears losing something the quest threatens.",
+      "desire": "Reach the goal before the opportunity closes; Prevent or redirect the pursuit to protect a conflicting goal.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Protagonist seeks access or possession that the Opposing Force has reasons to prevent.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A bargain could exchange access for a cost the Protagonist did not anticipate.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r3",
+      "name": "Contested allegiance",
+      "sourceCharacterID": "c2",
+      "targetCharacterID": "c3",
+      "relationshipType": "rival",
+      "tension": "The Companion has interests the Opposing Force could satisfy more readily than the Protagonist.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears being expendable; Fears losing something the quest threatens.",
+      "desire": "Find a reason of their own to join the journey; Prevent or redirect the pursuit to protect a conflicting goal.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Companion has interests the Opposing Force could satisfy more readily than the Protagonist.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "The Companion may reject either side or negotiate a different route.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "What is worth pursuing?",
+      "coreTension": "Desire versus responsibility",
+      "valueConflict": "Desire versus responsibility",
+      "moralFaultLine": "Desire versus responsibility",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "What makes a journey worthwhile?",
+      "coreTension": "Achievement versus transformation",
+      "valueConflict": "Achievement versus transformation",
+      "moralFaultLine": "Achievement versus transformation",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Threshold",
+      "category": "image",
+      "meaning": "Commitment to the unfamiliar",
+      "examples": [
+        "An opened door",
+        "A crossed boundary"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Carried object",
+      "category": "object",
+      "meaning": "Memory or obligation carried into new circumstances",
+      "examples": [
+        "An everyday keepsake",
+        "An object with changing value"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Returning path",
+      "category": "image",
+      "meaning": "A changed relationship to home",
+      "examples": [
+        "A familiar place seen differently",
+        "A path no longer available"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [
+    {
+      "id": "arc1",
+      "localProjectID": "arc-local",
+      "templateID": "A0000001-0000-0000-0000-000000000002",
+      "beats": [
+        {
+          "id": "b1",
+          "position": 0,
+          "role": "ordinary_world",
+          "label": "Ordinary World",
+          "details": "Show the familiar life and the goal that cannot be reached within it."
+        },
+        {
+          "id": "b2",
+          "position": 1,
+          "role": "call_to_adventure",
+          "label": "Call to Adventure",
+          "details": "A disruption opens an uncertain route toward the goal."
+        },
+        {
+          "id": "b3",
+          "position": 2,
+          "role": "refusal_of_call",
+          "label": "Refusal of the Call",
+          "details": "Hesitation has a concrete cost or closes an alternative."
+        },
+        {
+          "id": "b4",
+          "position": 3,
+          "role": "meeting_mentor",
+          "label": "Meeting the Mentor",
+          "details": "An encounter offers knowledge or help with strings attached."
+        },
+        {
+          "id": "b5",
+          "position": 4,
+          "role": "crossing_threshold",
+          "label": "Crossing the Threshold",
+          "details": "The protagonist commits and loses a safe fallback."
+        },
+        {
+          "id": "b6",
+          "position": 5,
+          "role": "tests_allies_enemies",
+          "label": "Tests, Allies, Enemies",
+          "details": "Distinct trials and independently motivated companions change the route."
+        },
+        {
+          "id": "b7",
+          "position": 6,
+          "role": "approach_inmost_cave",
+          "label": "Approach to the Inmost Cave",
+          "details": "A discovery alters what the destination or prize means."
+        },
+        {
+          "id": "b8",
+          "position": 7,
+          "role": "ordeal",
+          "label": "Ordeal",
+          "details": "A decisive ordeal makes the starting strategy insufficient."
+        },
+        {
+          "id": "b9",
+          "position": 8,
+          "role": "reward",
+          "label": "Reward",
+          "details": "Progress reveals a price or tempting alternative."
+        },
+        {
+          "id": "b10",
+          "position": 9,
+          "role": "road_back",
+          "label": "The Road Back",
+          "details": "Consequences follow as the goal comes within reach or changes."
+        },
+        {
+          "id": "b11",
+          "position": 10,
+          "role": "resurrection",
+          "label": "Resurrection",
+          "details": "A final irreversible choice resolves the central pursuit."
+        },
+        {
+          "id": "b12",
+          "position": 11,
+          "role": "return_with_elixir",
+          "label": "Return with the Elixir",
+          "details": "Show what the journey changed, whether or not the protagonist returns."
+        }
+      ]
+    }
+  ],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "recipe-local",
+      "name": "The Quest - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Ready-to-edit story recipe and Hero's Journey shape; no pre-generated outline or manuscript. The author can change the shape or select the alternative aftertaste.",
+      "instructionBias": "Generate original plot events from the chosen setting and independent character goals. Give each movement a distinct cause, choice, consequence, and later payoff. Preserve the central archetype without copying a named work or prescribing the ending.",
+      "storyNonNegotiables": [
+        "Keep the central tension visible: Pursue the goal at any cost, or change course when the cost becomes personal.",
+        "Give the three roles independent goals and agency; allow changes made by the author.",
+        "A consequential decision must change the situation; avoid repeating the climax."
+      ],
+      "creativeDirection": {
+        "genre": "Adventure, fantasy, sci-fi, drama",
+        "canonicalFictionalFacts": "A familiar home and a wider unfamiliar world connected by an uncertain route. The destination may be physical, social, or personal.",
+        "tone": "Choose tone, pacing, and intensity to match the intended audience and genre.",
+        "originality": "high"
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}
