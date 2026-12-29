@@ -6,6 +6,7 @@
     <h1>Start with a story.<br><span>Make it yours.</span></h1>
     <p class="subhead">Bring your own AI to get started. StoryDonkey takes it from there. Choose one of six classic story patterns, ready to import and customize, or prepare your own story recipe with the AI tool you prefer.</p>
     <div class="cta"><a class="btn btn-primary" href="#recipes">Explore free recipes</a><a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6761960007">Download StoryDonkey</a></div>
+    <p class="sd-recipe-tutorial-jump"><a href="#how-to-import">Watch: How to Import a Story Recipe (38 seconds)</a></p>
     <p class="sd-guide-note">Free starter recipes. No account or purchase needed to copy. StoryDonkey is available on iPhone and iPad; in-app AI features use credits.</p>
   </div>
 </section>
@@ -43,13 +44,32 @@
   <div data-recipe-fallback hidden class="sd-recipe-fallback"><label for="recipe-json">Your fresh import-ready recipe JSON</label><textarea id="recipe-json" readonly rows="9" spellcheck="false"></textarea><button type="button" class="sd-recipe-copy" style="min-height:48px">Select all JSON</button><p>Use your device's Copy command, then paste into StoryDonkey.</p></div>
   <noscript><p>Enable JavaScript to generate a unique, safe-to-import recipe copy.</p></noscript>
 </section>
-<section class="wrap sd-recipe-instructions">
-  <p class="kicker">COPY · IMPORT · BUILD</p>
-  <h2>From recipe to your own book.</h2>
-  <ol class="sd-recipe-steps"><li><b>Copy the recipe JSON.</b> Tap a recipe's button above. Each copy gets fresh IDs, so repeated imports start independently.</li><li><b>Open StoryDonkey.</b> Open My Stories, tap the ellipsis menu, choose Import Project, paste the JSON, tap Validate, review the preview and tap Import Project. Review your imported Story and Build tabs. The recipe and Story Shape are included; edit them or select your recipe if prompted, then choose Make the Outline when ready.</li><li><b>Make it yours.</b> Change characters, settings, stakes or creative direction, build your story shape and outline, draft sections, read or listen in the app, and export EPUB.</li></ol>
-  <p class="sd-recipe-detail">A recipe is not an app activation or direct project link. Copy and paste the JSON into the app. AI-assisted planning, drafting and other generation features are subject to normal in-app credit usage. New accounts receive 10 introductory credits; additional credit packs are one-time purchases with no subscription.</p>
+<section class="wrap sd-recipe-instructions" id="how-to-import" aria-labelledby="import-title">
+  <p class="kicker">COPY · IMPORT · EDIT</p>
+  <h2 id="import-title">How to Import a Story Recipe</h2>
+  <div class="sd-recipe-tutorial">
+    <figure class="sd-recipe-tutorial-video">
+      <video controls playsinline preload="none" width="1080" height="1920" poster="/assets/storydonkey-recipes/recipe-import-tutorial-poster.a1f6ca61d7d47e79b.jpg" aria-label="How to Import a Story Recipe, 38-second silent captioned tutorial" aria-describedby="import-video-caption">
+        <source src="/assets/storydonkey-recipes/recipe-import-tutorial.3bdbf24781c0667a.mp4" type="video/mp4">
+        Your browser does not support video. Read the steps beside this video.
+      </video>
+      <figcaption id="import-video-caption">38-second tutorial · Silent with on-screen captions. <a href="/assets/storydonkey-recipes/recipe-import-tutorial.3bdbf24781c0667a.mp4">Open video (MP4)</a>.</figcaption>
+    </figure>
+    <div class="sd-recipe-tutorial-steps">
+      <h3>Import a free recipe in four steps</h3>
+      <ol class="sd-recipe-steps">
+        <li><b>Choose a recipe.</b> Browse one of the six timeless plots above. Tap Copy recipe JSON. Each copy gets fresh IDs.</li>
+        <li><b>Open the importer.</b> In StoryDonkey, open My Stories, tap the ellipsis menu, choose Import Project, and paste the JSON.</li>
+        <li><b>Review and import.</b> Tap Validate, review the preview, then tap Import Project.</li>
+        <li><b>Make it yours.</b> Open the imported project and edit the recipe, characters, setting or Story Shape. When ready, use Build to create the outline.</li>
+      </ol>
+      <p class="sd-recipe-detail">Copying and importing a recipe is free. AI-assisted outlining and other in-app generation use standard credits.</p>
+      <div class="sd-recipe-tutorial-actions"><a href="#recipes">Browse the six recipes</a><a href="https://apps.apple.com/us/app/id6761960007">Download StoryDonkey</a></div>
+    </div>
+  </div>
+  <p>A recipe is not an app activation or direct project link. Copy and paste the JSON into the app. New accounts receive 10 introductory credits; additional credit packs are one-time purchases with no subscription.</p>
   <h2>Prefer to build your own recipe with another AI?</h2>
-  <p>In My Stories, tap the ellipsis menu and choose Copy LLM Prompt or Export Example Schema. Use that content with your preferred AI to prepare an original recipe. Ask for strict ASCII recipe JSON only, with no story outline or prose. Ask for unique fresh UUIDs for the characters and other entities, matching all reference IDs, and omit existing project or recipe identities. Review that JSON before pasting it into StoryDonkey. Then use the app's own planning and writing workflow to create your book.</p>
+  <p>In My Stories, tap the ellipsis menu and choose Copy LLM Prompt or Export Example Schema. Use that content with your preferred AI to prepare an original recipe. Ask for strict ASCII recipe JSON only, with no story outline or prose. Ask for unique fresh UUIDs for the characters and other entities, matching all reference IDs, and omit existing project or recipe identities. Review that JSON before pasting it into StoryDonkey. The external AI prepares the recipe only; import and edit it in StoryDonkey, then use the app's Build workflow when you are ready.</p>
   <p>Keep your premise original. Don't ask an AI to reproduce existing characters, settings or stories. The gallery itself makes no AI requests.</p>
 </section>
 <section class="sd-guide-cta"><div class="wrap"><p class="kicker">READY TO WRITE?</p><h2>Your story starts here.</h2><p>Download StoryDonkey, or get the free fillable Story Recipe Starter Kit to plan a story from scratch.</p><div class="cta"><a class="btn btn-primary" href="https://apps.apple.com/us/app/id6761960007">Download on the App Store</a><a class="btn btn-ghost" href="/storydonkey/#story-starter">Get the free recipe kit</a></div><nav class="sd-guide-related" aria-label="More StoryDonkey resources"><a href="/storydonkey/">StoryDonkey</a><a href="/how-to-outline-a-novel-with-ai/">How to outline a novel with AI</a></nav></div></section>
