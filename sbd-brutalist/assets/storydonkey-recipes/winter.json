@@ -1,0 +1,491 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "The Hem of an Unspent Winter",
+    "summary": "In Marravet, tailors stitch measured hours of winter into travel garments. Seamstress Vessa Ormell discovers a worn coat containing a season never spent. When the town needs cold to preserve its spring seed stores, she must decide whether to unpick the coat and release a winter promised to a stranger who never returned.",
+    "notes": "Original StoryDonkey starter recipe. Adapt this premise, people, world and ending direction freely. No outline or prose is pre-generated.",
+    "tags": [
+      "secondary-world fantasy",
+      "original fiction",
+      "starter recipe"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Teen and adult readers; emotionally complex tension without explicit sexual material or graphic violence."
+  },
+  "setting": {
+    "summary": "Marravet is a sheltered mountain valley where weather is bound into wool hems by patient handwork. A coat releases stored weather when worn or unstitched. The craft cannot create weather: every borrowed hour was gathered elsewhere.",
+    "domains": [
+      "Seam hall",
+      "Seed vaults",
+      "Empty return road",
+      "Communal dyehouse"
+    ],
+    "constraints": [
+      "Weather cannot be made from nothing.",
+      "Only long hand-stitched hems bind weather.",
+      "Unworn garments slowly weaken.",
+      "Unpicking releases all weather in that seam."
+    ],
+    "themes": [
+      "Can an old promise survive a new need?",
+      "Who owns a season?"
+    ],
+    "season": "An early spring thaw",
+    "worldRules": [
+      "Weather cannot be made from nothing.",
+      "Only long hand-stitched hems bind weather.",
+      "Unworn garments slowly weaken.",
+      "Unpicking releases all weather in that seam."
+    ],
+    "historicalPressure": "Tailors once carried weather freely between valleys.",
+    "politicalForces": "The seam guild controls winter allotments.",
+    "socialOrder": "Families share coats after journeys; records are communal promises.",
+    "environmentalPressure": "Seed vaults warm too early.",
+    "technologyLevel": "Handcraft, mule roads, weather-binding wool.",
+    "mythicFrame": "A debt sewn into cloth survives its maker.",
+    "instructionBias": "Reveal rules through physical details and irreversible decisions, not exposition.",
+    "religiousPressure": "Weather is a guest rather than a possession.",
+    "economicPressure": "A stored cold hour can preserve food or buy safe travel.",
+    "taboos": [
+      "Never unpick a stranger's return hem without witnesses."
+    ],
+    "institutions": [
+      "Marravet Seam Hall",
+      "Seed Commons"
+    ],
+    "dominantValues": [
+      "Honor return promises",
+      "Share weather",
+      "Keep the seed"
+    ],
+    "hiddenTruths": [
+      "The coat was gathered for an absent traveler.",
+      "Its maker hid the coat from the guild to protect a promise."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Vessa Ormell",
+      "roles": [
+        "Seamstress",
+        "Protagonist"
+      ],
+      "goals": [
+        "Save the seed without stealing a traveler's return"
+      ],
+      "preferences": [
+        "Precise descriptions followed by blunt questions."
+      ],
+      "resources": [
+        "A red spool"
+      ],
+      "failurePatterns": [
+        "Hides mistakes by working alone."
+      ],
+      "fears": [
+        "Losing the chance to save the seed without stealing a traveler's return"
+      ],
+      "flaws": [
+        "Hides mistakes by working alone."
+      ],
+      "secrets": [
+        "She once sold weather assigned to another apprentice."
+      ],
+      "wounds": [
+        "She once sold weather assigned to another apprentice."
+      ],
+      "contradictions": [
+        "Save the seed without stealing a traveler's return, yet hides mistakes by working alone."
+      ],
+      "needs": [
+        "Invite witnesses into difficult decisions."
+      ],
+      "obsessions": [
+        "A red spool"
+      ],
+      "attachments": [
+        "A red spool"
+      ],
+      "notes": "She once sold weather assigned to another apprentice.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Hides mistakes by working alone."
+      ],
+      "identityConflicts": [
+        "Seamstress versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "She once sold weather assigned to another apprentice."
+      ],
+      "virtues": [
+        "Invite witnesses into difficult decisions."
+      ],
+      "publicMask": "Precise descriptions followed by blunt questions.",
+      "privateLogic": "She once sold weather assigned to another apprentice.",
+      "speechStyle": "Precise descriptions followed by blunt questions.",
+      "arcStart": "Hides mistakes by working alone.",
+      "arcEnd": "Invite witnesses into difficult decisions.",
+      "coreLie": "Hides mistakes by working alone.",
+      "coreTruth": "Invite witnesses into difficult decisions.",
+      "reputation": "Seamstress",
+      "status": "Save the seed without stealing a traveler's return",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Harel Dithe",
+      "roles": [
+        "Seed keeper",
+        "Ally"
+      ],
+      "goals": [
+        "Keep spring crops viable"
+      ],
+      "preferences": [
+        "Earthy language and dry humor."
+      ],
+      "resources": [
+        "A wooden seed measure"
+      ],
+      "failurePatterns": [
+        "Treats promises as secondary to food."
+      ],
+      "fears": [
+        "Losing the chance to keep spring crops viable"
+      ],
+      "flaws": [
+        "Treats promises as secondary to food."
+      ],
+      "secrets": [
+        "He accepted unrecorded cold last summer."
+      ],
+      "wounds": [
+        "He accepted unrecorded cold last summer."
+      ],
+      "contradictions": [
+        "Keep spring crops viable, yet treats promises as secondary to food."
+      ],
+      "needs": [
+        "Allow someone else to define what is owed."
+      ],
+      "obsessions": [
+        "A wooden seed measure"
+      ],
+      "attachments": [
+        "A wooden seed measure"
+      ],
+      "notes": "He accepted unrecorded cold last summer.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Treats promises as secondary to food."
+      ],
+      "identityConflicts": [
+        "Seed keeper versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "He accepted unrecorded cold last summer."
+      ],
+      "virtues": [
+        "Allow someone else to define what is owed."
+      ],
+      "publicMask": "Earthy language and dry humor.",
+      "privateLogic": "He accepted unrecorded cold last summer.",
+      "speechStyle": "Earthy language and dry humor.",
+      "arcStart": "Treats promises as secondary to food.",
+      "arcEnd": "Allow someone else to define what is owed.",
+      "coreLie": "Treats promises as secondary to food.",
+      "coreTruth": "Allow someone else to define what is owed.",
+      "reputation": "Seed keeper",
+      "status": "Keep spring crops viable",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Oseth Varnel",
+      "roles": [
+        "Retired tailor",
+        "Rival"
+      ],
+      "goals": [
+        "Preserve the missing traveler's coat"
+      ],
+      "preferences": [
+        "Slow speech and specific craft terms."
+      ],
+      "resources": [
+        "A worn thimble"
+      ],
+      "failurePatterns": [
+        "Will not speak plainly about the past."
+      ],
+      "fears": [
+        "Losing the chance to preserve the missing traveler's coat"
+      ],
+      "flaws": [
+        "Will not speak plainly about the past."
+      ],
+      "secrets": [
+        "The traveler is his estranged sibling."
+      ],
+      "wounds": [
+        "The traveler is his estranged sibling."
+      ],
+      "contradictions": [
+        "Preserve the missing traveler's coat, yet will not speak plainly about the past."
+      ],
+      "needs": [
+        "Trust the town with the truth."
+      ],
+      "obsessions": [
+        "A worn thimble"
+      ],
+      "attachments": [
+        "A worn thimble"
+      ],
+      "notes": "The traveler is his estranged sibling.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Will not speak plainly about the past."
+      ],
+      "identityConflicts": [
+        "Retired tailor versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "The traveler is his estranged sibling."
+      ],
+      "virtues": [
+        "Trust the town with the truth."
+      ],
+      "publicMask": "Slow speech and specific craft terms.",
+      "privateLogic": "The traveler is his estranged sibling.",
+      "speechStyle": "Slow speech and specific craft terms.",
+      "arcStart": "Will not speak plainly about the past.",
+      "arcEnd": "Trust the town with the truth.",
+      "coreLie": "Will not speak plainly about the past.",
+      "coreTruth": "Trust the town with the truth.",
+      "reputation": "Retired tailor",
+      "status": "Preserve the missing traveler's coat",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "The Hem That Stayed Cold",
+      "situation": "A coat arrives for repair as the seed vaults warm.",
+      "stakes": "Unpicking the coat would break a return promise.",
+      "twist": "The guild never recorded this stored winter.",
+      "urgency": "The seed keeper expects the last safe day to end at sunset.",
+      "threat": "Confiscation could waste the coat and doom the seed.",
+      "opportunity": "Vessa can gather witnesses and negotiate a new use.",
+      "complication": "Oseth recognizes the stitches but will not explain why.",
+      "clock": "Until sunset.",
+      "triggerEvent": "Winter slips through a pinhole in the coat.",
+      "initialImbalance": "Vessa treats the coat as damaged property.",
+      "falseResolution": "The guild promises a replacement allotment that does not exist.",
+      "reversalPotential": "The seeds survive only if the town reinterprets an old obligation.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "The Weight of a Promise",
+      "note": "End with a tangible result, not consequence-free magic.",
+      "emotionalResidue": "Grief, warmth, earned wonder.",
+      "endingTexture": "A wool garment marks a new obligation.",
+      "desiredAmbiguityLevel": "The traveler may remain absent; resolve the promise.",
+      "readerQuestionLeftOpen": "Can a promise change its form without breaking?",
+      "lastImageFeeling": "Red thread through a repaired cuff.",
+      "readerReaction": "Quiet wonder at an honest choice.",
+      "emotionalProfile": [
+        "Wondrous",
+        "Bittersweet"
+      ],
+      "endingCharacteristics": [
+        "Physical consequence",
+        "Changed relationship"
+      ],
+      "avoid": [
+        "Unlimited magic",
+        "Chosen hero prophecy",
+        "Easy restoration"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Winter for the Living",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "Vessa wants witnesses; Harel wants cold now.",
+      "loyalty": "Both sustain homes through skill.",
+      "fear": "Opening the seam without Vessa.",
+      "desire": "Vessa wants witnesses; Harel wants cold now.",
+      "dependency": "Both sustain homes through skill.",
+      "history": "Harel owes unrecorded cold.",
+      "powerBalance": "Vessa wants witnesses; Harel wants cold now.",
+      "resentment": "Opening the seam without Vessa.",
+      "misunderstanding": "Harel owes unrecorded cold.",
+      "unspokenTruth": "Harel owes unrecorded cold.",
+      "whatEachWantsFromTheOther": "Both sustain homes through skill.",
+      "whatWouldBreakIt": "Opening the seam without Vessa.",
+      "whatWouldTransformIt": "A rescue whose cost is publicly acknowledged.",
+      "notes": "Let concrete choices alter the balance of power.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "The Unreturned Coat",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "rival",
+      "tension": "Oseth insists the garment belongs to the traveler.",
+      "loyalty": "Both respect the craft.",
+      "fear": "Treating a stranger as already dead.",
+      "desire": "Oseth insists the garment belongs to the traveler.",
+      "dependency": "Both respect the craft.",
+      "history": "He made the coat for his sibling.",
+      "powerBalance": "Oseth insists the garment belongs to the traveler.",
+      "resentment": "Treating a stranger as already dead.",
+      "misunderstanding": "He made the coat for his sibling.",
+      "unspokenTruth": "He made the coat for his sibling.",
+      "whatEachWantsFromTheOther": "Both respect the craft.",
+      "whatWouldBreakIt": "Treating a stranger as already dead.",
+      "whatWouldTransformIt": "A new promise that honors the old one.",
+      "notes": "Let concrete choices alter the balance of power.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "Can an old promise survive a new need?",
+      "coreTension": "Duty to the absent versus duty to the living.",
+      "valueConflict": "Duty to the absent versus duty to the living.",
+      "moralFaultLine": "Duty to the absent versus duty to the living.",
+      "endingTruth": "A new promise can preserve the meaning of an old one.",
+      "notes": "Explore through choices, not a speech.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "Who owns a season?",
+      "coreTension": "Private craft versus common survival.",
+      "valueConflict": "Private craft versus common survival.",
+      "moralFaultLine": "Private craft versus common survival.",
+      "endingTruth": "Possession does not end an obligation.",
+      "notes": "Explore through choices, not a speech.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Red Thread",
+      "category": "object",
+      "meaning": "A promise can be visible without being permanent.",
+      "examples": [
+        "A single stitch",
+        "A contrasting repair"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Seed Measure",
+      "category": "object",
+      "meaning": "The future has physical weight.",
+      "examples": [
+        "A full cup",
+        "A handful shared"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Breath in Wool",
+      "category": "image",
+      "meaning": "Stored weather reveals human presence.",
+      "examples": [
+        "Frost on a hem",
+        "A warm palm on cloth"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "winter-recipe",
+      "name": "The Hem of an Unspent Winter - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Select the starting recipe, then build a distinct story shape or short story. No pre-generated outline.",
+      "instructionBias": "Write secondary-world fantasy through distinctive scenes, purposeful conflict, and causal decisions. Do not imitate existing works or repeat climaxes.",
+      "storyNonNegotiables": [
+        "Weather is finite and comes from somewhere.",
+        "Every use affects someone with a claim.",
+        "No prophecy solves the conflict.",
+        "End with a consequential choice and a physical remainder."
+      ],
+      "creativeDirection": {
+        "genre": "secondary-world fantasy",
+        "canonicalFictionalFacts": "Marravet is a sheltered mountain valley where weather is bound into wool hems by patient handwork. A coat releases stored weather when worn or unstitched. The craft cannot create weather: every borrowed hour was gathered elsewhere."
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}

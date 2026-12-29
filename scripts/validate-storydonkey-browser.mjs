@@ -12,7 +12,7 @@ const root = path.resolve('dist');
 const output = path.join(process.env.RUNNER_TEMP || tmpdir(), 'storydonkey-browser-layouts');
 await mkdir(output, { recursive: true });
 const profile = await mkdtemp(path.join(tmpdir(), 'sd-browser-'));
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const contentTypes = { '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 const routes = [
   ['ai-novel-writer-iphone', 'AI novel writer for iPhone and iPad'],
   ['how-to-outline-a-novel-with-ai', 'How to outline a novel with AI'],
@@ -159,6 +159,48 @@ try {
       assert(mobile ? data.asideTop > data.mainTop : Math.abs(data.asideTop-data.mainTop) <= 1, route + ' responsive article layout');
       assert.equal(data.canonical, 'https://savagesbydesign.com/' + route + '/');
     }
+    // Exercise the exact gallery copy entry point in both viewports.
+    const galleryURL=base+'/storydonkey-recipes/';
+    const galleryNav=await send('Page.navigate',{url:galleryURL});
+    assert(!galleryNav.errorText,galleryNav.errorText);
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(galleryURL)+" && document.readyState === 'complete' && [...document.querySelectorAll('[data-copy-recipe]')].every(b=>!b.disabled)"),'gallery load');
+    const gallery=await evaluate(`(()=>{const buttons=[...document.querySelectorAll('[data-copy-recipe]')];return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,buttons:buttons.map(b=>({height:b.getBoundingClientRect().height,width:b.getBoundingClientRect().width})),cards:[...document.querySelectorAll('.sd-recipe-card')].map(c=>({x:c.getBoundingClientRect().x,y:c.getBoundingClientRect().y,right:c.getBoundingClientRect().right})),canonical:document.querySelector('link[rel=canonical]').href};})()`);
+    assert(gallery.width===width&&gallery.scrollWidth<=width+1&&gallery.buttons.length===3&&gallery.buttons.every(x=>x.height>=44));
+    assert(gallery.cards.every(x=>x.x>=-1&&x.right<=width+1));
+    assert(mobile?gallery.cards[1].y>gallery.cards[0].y:Math.abs(gallery.cards[1].y-gallery.cards[0].y)<1);
+    assert.equal(gallery.canonical,'https://savagesbydesign.com/storydonkey-recipes/');
+    const heroShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-gallery-'+view+'-hero.png'),Buffer.from(heroShot.data,'base64'));
+    await evaluate("document.querySelector('#recipes').scrollIntoView({block:'start'});true");
+    await delay(150);
+    const galleryShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-gallery-'+view+'-cards.png'),Buffer.from(galleryShot.data,'base64'));
+    // Browser permission API allows testing the genuine Clipboard API on loopback.
+    await send('Browser.grantPermissions',{origin:base,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
+    const click=async selector=>{
+      const xy=await evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()");
+      await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
+      await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
+    };
+    const copied=[];
+    for(const key of ['forecast','winter','receipts','forecast']){
+      await click('[data-copy-recipe="'+key+'"]');
+      await until(async()=>await evaluate("document.querySelector('[data-copy-recipe="+key+"]').textContent.startsWith('Copied!')"),'clipboard success');
+      copied.push(JSON.parse(await evaluate("navigator.clipboard.readText()")));
+      assert.equal(copied.at(-1).schema,'cathedralos.project_schema');
+    }
+    assert.notEqual(copied[0].characters[0].id,copied[3].characters[0].id);
+    assert.equal(copied[0].project.name,copied[3].project.name);
+    await evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(Error('blocked'))}});true");
+    await click('[data-copy-recipe="winter"]');
+    await until(async()=>await evaluate("!document.querySelector('[data-recipe-fallback]').hidden"),'manual copy fallback');
+    const fallback=await evaluate("(()=>{const t=document.querySelector('#recipe-json');return {value:t.value,start:t.selectionStart,end:t.selectionEnd,active:document.activeElement===t}})()");
+    assert(fallback.active && fallback.start===0&&fallback.end===fallback.value.length);
+    const manual=JSON.parse(fallback.value);assert.equal(manual.project.name,copied[1].project.name);assert.notEqual(manual.characters[0].id,copied[1].characters[0].id);
+    await evaluate("document.querySelector('[data-recipe-fallback]').scrollIntoView({block:'start'});true");
+    const fallbackShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-gallery-'+view+'-fallback.png'),Buffer.from(fallbackShot.data,'base64'));
+    measurements.push({route:'storydonkey-recipes',view,clipboard:true,manualFallback:true,...gallery});
     const kitURL=base+'/storydonkey/#story-starter';
     const kitNav=await send('Page.navigate',{url:kitURL});
     assert(!kitNav.errorText,kitNav.errorText);
@@ -171,7 +213,7 @@ try {
     const kitShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'story-recipe-starter-'+view+'.png'),Buffer.from(kitShot.data,'base64'));
   }
-  console.log('Browser verified all 3 search guides at 390x844 and 1440x900.');
+  console.log('Browser verified 3 search guides and the recipe gallery at 390x844 and 1440x900.');
 } finally {
   await writeFile(path.join(output, 'measurements.json'), JSON.stringify(measurements, null, 2));
   shuttingDown = true;

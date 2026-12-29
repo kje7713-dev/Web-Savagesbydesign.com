@@ -20,6 +20,7 @@ const routes = {
   'ai-novel-writer-iphone': "AI novel writer for iPhone and iPad",
   'how-to-outline-a-novel-with-ai': "How to outline a novel with AI",
   'turn-story-into-an-audiobook': "Turn your story into an audiobook-style listening experience",
+  'storydonkey-recipes': 'Free Story Recipe Gallery',
   'storydonkey-privacy': 'StoryDonkey Privacy Policy',
   'storydonkey-terms': 'StoryDonkey Terms of Use',
   'storydonkey-support': 'StoryDonkey Support',
@@ -87,7 +88,7 @@ for (const [filename, expected] of discoveryFiles) {
   else if ((await readFile(file, 'utf8')) !== expected) failures.push('/' + filename + ' has unexpected bytes');
 }
 
-const searchRoutes = ["ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook"];
+const searchRoutes = ["ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook", "storydonkey-recipes"];
 const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
 for (const route of searchRoutes) {
   const rendered = await readFile(path.join(distDir,route,'index.html'),'utf8');

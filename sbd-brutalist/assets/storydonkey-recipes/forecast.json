@@ -1,0 +1,490 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "A Forecast for Missing Rooms",
+    "summary": "Neris Dault calibrates a city's indoor weather sensors. The network predicts rain inside rooms that do not appear on any building plan. They are occupied apartments erased from the city's address grid. As a heat emergency approaches, Neris must choose between exposing the false map and keeping the cooling system working for the households the city has made invisible.",
+    "notes": "Original StoryDonkey starter recipe. Adapt this premise, people, world and ending direction freely. No outline or prose is pre-generated.",
+    "tags": [
+      "science fiction thriller",
+      "original fiction",
+      "starter recipe"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Teen and adult readers; emotionally complex tension without explicit sexual material or graphic violence."
+  },
+  "setting": {
+    "summary": "In Vennick, inexpensive wall sensors trade room temperature readings for cooling allocations. The public forecast looks precise because unregistered spaces are excluded. Hidden rooms are physically ordinary, but their heat accumulates in the model as an impossible storm.",
+    "domains": [
+      "Sensor depot",
+      "Unregistered corridors",
+      "Cooling exchangers",
+      "Public forecast wall"
+    ],
+    "constraints": [
+      "Every sensor reading comes from a real room.",
+      "Cooling can be redistributed but not created for free.",
+      "Deleting a room from the map does not remove occupants.",
+      "No forecast reveals the future with certainty."
+    ],
+    "themes": [
+      "Who deserves to be counted?",
+      "What risk is worth sharing?"
+    ],
+    "season": "A record heat week",
+    "worldRules": [
+      "Every sensor reading comes from a real room.",
+      "Cooling can be redistributed but not created for free.",
+      "Deleting a room from the map does not remove occupants.",
+      "No forecast reveals the future with certainty."
+    ],
+    "historicalPressure": "Redevelopment merged many addresses without rehousing residents.",
+    "politicalForces": "The cooling authority is rewarded for meeting district averages.",
+    "socialOrder": "Registered tenants receive automatic cooling; others rely on local repairs.",
+    "environmentalPressure": "The grid approaches peak demand.",
+    "technologyLevel": "Near-future sensor grids and ordinary urban infrastructure.",
+    "mythicFrame": "The map mistaken for the territory.",
+    "instructionBias": "Reveal rules through physical details and irreversible decisions, not exposition.",
+    "religiousPressure": "Residents trust measured heat more than reassurance.",
+    "economicPressure": "Cooling is rationed by registered occupancy.",
+    "taboos": [
+      "Do not report a neighbor as unregistered."
+    ],
+    "institutions": [
+      "Vennick Cooling Cooperative",
+      "Address Board"
+    ],
+    "dominantValues": [
+      "Protect neighbors",
+      "Demand honest numbers"
+    ],
+    "hiddenTruths": [
+      "The network is accurately reporting excluded spaces.",
+      "Iona has been balancing the hidden load manually."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Neris Dault",
+      "roles": [
+        "Sensor calibrator",
+        "Protagonist"
+      ],
+      "goals": [
+        "Keep the hidden residents alive"
+      ],
+      "preferences": [
+        "Brief, practical questions."
+      ],
+      "resources": [
+        "A pocket thermometer"
+      ],
+      "failurePatterns": [
+        "Treats technical errors as personal failures."
+      ],
+      "fears": [
+        "Losing the chance to keep the hidden residents alive"
+      ],
+      "flaws": [
+        "Treats technical errors as personal failures."
+      ],
+      "secrets": [
+        "She approved an earlier calibration that suppressed anomalies."
+      ],
+      "wounds": [
+        "She approved an earlier calibration that suppressed anomalies."
+      ],
+      "contradictions": [
+        "Keep the hidden residents alive, yet treats technical errors as personal failures."
+      ],
+      "needs": [
+        "Listen to residents before optimizing the system."
+      ],
+      "obsessions": [
+        "A pocket thermometer"
+      ],
+      "attachments": [
+        "A pocket thermometer"
+      ],
+      "notes": "She approved an earlier calibration that suppressed anomalies.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Treats technical errors as personal failures."
+      ],
+      "identityConflicts": [
+        "Sensor calibrator versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "She approved an earlier calibration that suppressed anomalies."
+      ],
+      "virtues": [
+        "Listen to residents before optimizing the system."
+      ],
+      "publicMask": "Brief, practical questions.",
+      "privateLogic": "She approved an earlier calibration that suppressed anomalies.",
+      "speechStyle": "Brief, practical questions.",
+      "arcStart": "Treats technical errors as personal failures.",
+      "arcEnd": "Listen to residents before optimizing the system.",
+      "coreLie": "Treats technical errors as personal failures.",
+      "coreTruth": "Listen to residents before optimizing the system.",
+      "reputation": "Sensor calibrator",
+      "status": "Keep the hidden residents alive",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Iona Pell",
+      "roles": [
+        "Caretaker",
+        "Reluctant ally"
+      ],
+      "goals": [
+        "Protect residents without exposing addresses"
+      ],
+      "preferences": [
+        "Warm but specific."
+      ],
+      "resources": [
+        "A ring of old keys"
+      ],
+      "failurePatterns": [
+        "Refuses help until options disappear."
+      ],
+      "fears": [
+        "Losing the chance to protect residents without exposing addresses"
+      ],
+      "flaws": [
+        "Refuses help until options disappear."
+      ],
+      "secrets": [
+        "She has maintained a private cooling list for years."
+      ],
+      "wounds": [
+        "She has maintained a private cooling list for years."
+      ],
+      "contradictions": [
+        "Protect residents without exposing addresses, yet refuses help until options disappear."
+      ],
+      "needs": [
+        "Share limited evidence on her own terms."
+      ],
+      "obsessions": [
+        "A ring of old keys"
+      ],
+      "attachments": [
+        "A ring of old keys"
+      ],
+      "notes": "She has maintained a private cooling list for years.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Refuses help until options disappear."
+      ],
+      "identityConflicts": [
+        "Caretaker versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "She has maintained a private cooling list for years."
+      ],
+      "virtues": [
+        "Share limited evidence on her own terms."
+      ],
+      "publicMask": "Warm but specific.",
+      "privateLogic": "She has maintained a private cooling list for years.",
+      "speechStyle": "Warm but specific.",
+      "arcStart": "Refuses help until options disappear.",
+      "arcEnd": "Share limited evidence on her own terms.",
+      "coreLie": "Refuses help until options disappear.",
+      "coreTruth": "Share limited evidence on her own terms.",
+      "reputation": "Caretaker",
+      "status": "Protect residents without exposing addresses",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Tovin Brell",
+      "roles": [
+        "Dispatch supervisor",
+        "Antagonistic ally"
+      ],
+      "goals": [
+        "Keep the grid operating"
+      ],
+      "preferences": [
+        "Formal sentences that shorten under stress."
+      ],
+      "resources": [
+        "A marked control schedule"
+      ],
+      "failurePatterns": [
+        "Confuses stability with justice."
+      ],
+      "fears": [
+        "Losing the chance to keep the grid operating"
+      ],
+      "flaws": [
+        "Confuses stability with justice."
+      ],
+      "secrets": [
+        "He knows the forecasts undercount occupancy."
+      ],
+      "wounds": [
+        "He knows the forecasts undercount occupancy."
+      ],
+      "contradictions": [
+        "Keep the grid operating, yet confuses stability with justice."
+      ],
+      "needs": [
+        "Accept a public cost to protect real people."
+      ],
+      "obsessions": [
+        "A marked control schedule"
+      ],
+      "attachments": [
+        "A marked control schedule"
+      ],
+      "notes": "He knows the forecasts undercount occupancy.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Confuses stability with justice."
+      ],
+      "identityConflicts": [
+        "Dispatch supervisor versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "He knows the forecasts undercount occupancy."
+      ],
+      "virtues": [
+        "Accept a public cost to protect real people."
+      ],
+      "publicMask": "Formal sentences that shorten under stress.",
+      "privateLogic": "He knows the forecasts undercount occupancy.",
+      "speechStyle": "Formal sentences that shorten under stress.",
+      "arcStart": "Confuses stability with justice.",
+      "arcEnd": "Accept a public cost to protect real people.",
+      "coreLie": "Confuses stability with justice.",
+      "coreTruth": "Accept a public cost to protect real people.",
+      "reputation": "Dispatch supervisor",
+      "status": "Keep the grid operating",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "Rain on the Forecast Wall",
+      "situation": "Neris sees rain predicted inside a corridor under clear skies.",
+      "stakes": "A false forecast hides a cooling shortage.",
+      "twist": "The rooms are occupied and their heat is real.",
+      "urgency": "The evening peak is hours away.",
+      "threat": "A bad correction could cut cooling to those it should protect.",
+      "opportunity": "A cooperative repair can expose the error without publishing names.",
+      "complication": "Her supervisor needs silence to keep a fragile grid stable.",
+      "clock": "Before evening peak demand.",
+      "triggerEvent": "A sensor in an unlisted apartment reaches an alarming temperature.",
+      "initialImbalance": "Neris trusts the city map more than the residents.",
+      "falseResolution": "A clean recalibration drops impossible readings.",
+      "reversalPotential": "The correction reveals that the address grid, not the sensors, is wrong.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "A Measurable Mercy",
+      "note": "Resolve the central choice in a concrete consequence.",
+      "emotionalResidue": "Uneasy relief and responsibility.",
+      "endingTexture": "An ordinary thermometer proves someone was counted.",
+      "desiredAmbiguityLevel": "Central outcome clear; politics uncertain.",
+      "readerQuestionLeftOpen": "What is a system for if accuracy depends on excluding people?",
+      "lastImageFeeling": "A window open to a cooler morning.",
+      "readerReaction": "Hope earned by a real trade-off.",
+      "emotionalProfile": [
+        "Tense",
+        "Tender"
+      ],
+      "endingCharacteristics": [
+        "Consequential choice",
+        "Concrete change"
+      ],
+      "avoid": [
+        "Magic repair",
+        "Faceless victims",
+        "A lecture"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "A Map and Its Witness",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "Neris needs readings; Iona fears an address report.",
+      "loyalty": "Both hold different evidence and care for the residents.",
+      "fear": "Publishing a name without consent.",
+      "desire": "Neris needs readings; Iona fears an address report.",
+      "dependency": "Both hold different evidence and care for the residents.",
+      "history": "Iona knows which rooms actually exist.",
+      "powerBalance": "Neris needs readings; Iona fears an address report.",
+      "resentment": "Publishing a name without consent.",
+      "misunderstanding": "Iona knows which rooms actually exist.",
+      "unspokenTruth": "Iona knows which rooms actually exist.",
+      "whatEachWantsFromTheOther": "Both hold different evidence and care for the residents.",
+      "whatWouldBreakIt": "Publishing a name without consent.",
+      "whatWouldTransformIt": "A disclosure that protects personal identities.",
+      "notes": "Let concrete choices alter the balance of power.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "The Cooling Deadline",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "adversary",
+      "tension": "Tovin wants the anomaly suppressed.",
+      "loyalty": "They share responsibility for safe repairs.",
+      "fear": "Letting an unregistered room overheat.",
+      "desire": "Tovin wants the anomaly suppressed.",
+      "dependency": "They share responsibility for safe repairs.",
+      "history": "He signed the exclusion rule.",
+      "powerBalance": "Tovin wants the anomaly suppressed.",
+      "resentment": "Letting an unregistered room overheat.",
+      "misunderstanding": "He signed the exclusion rule.",
+      "unspokenTruth": "He signed the exclusion rule.",
+      "whatEachWantsFromTheOther": "They share responsibility for safe repairs.",
+      "whatWouldBreakIt": "Letting an unregistered room overheat.",
+      "whatWouldTransformIt": "Publicly acknowledging the impossible allocation.",
+      "notes": "Let concrete choices alter the balance of power.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "Who deserves to be counted?",
+      "coreTension": "Administrative accuracy versus lived truth.",
+      "valueConflict": "Administrative accuracy versus lived truth.",
+      "moralFaultLine": "Administrative accuracy versus lived truth.",
+      "endingTruth": "A measurement cannot replace responsibility.",
+      "notes": "Explore through choices, not a speech.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "What risk is worth sharing?",
+      "coreTension": "Public evidence versus personal safety.",
+      "valueConflict": "Public evidence versus personal safety.",
+      "moralFaultLine": "Public evidence versus personal safety.",
+      "endingTruth": "Trust requires limits as well as courage.",
+      "notes": "Explore through choices, not a speech.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Pocket Thermometer",
+      "category": "object",
+      "meaning": "Human experience precedes the official reading.",
+      "examples": [
+        "A warm case in a cool office",
+        "An honest measurement in a hidden room"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Rain Symbol",
+      "category": "image",
+      "meaning": "A precise map can conceal a broken premise.",
+      "examples": [
+        "Rain printed over a corridor",
+        "A square filled by hand"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Fan Bearings",
+      "category": "sound",
+      "meaning": "Invisible work keeps a fragile system alive.",
+      "examples": [
+        "A slowing fan",
+        "A hum at dawn"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "forecast-recipe",
+      "name": "A Forecast for Missing Rooms - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Select the starting recipe, then build a distinct story shape or short story. No pre-generated outline.",
+      "instructionBias": "Write science fiction thriller through distinctive scenes, purposeful conflict, and causal decisions. Do not imitate existing works or repeat climaxes.",
+      "storyNonNegotiables": [
+        "The hidden rooms are real occupied spaces, not parallel worlds.",
+        "Every action changes a finite allocation.",
+        "Protect characters as individuals, not symbols.",
+        "Resolve the urgent choice without erasing its cost."
+      ],
+      "creativeDirection": {
+        "genre": "science fiction thriller",
+        "canonicalFictionalFacts": "In Vennick, inexpensive wall sensors trade room temperature readings for cooling allocations. The public forecast looks precise because unregistered spaces are excluded. Hidden rooms are physically ordinary, but their heat accumulates in the model as an impossible storm."
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}
