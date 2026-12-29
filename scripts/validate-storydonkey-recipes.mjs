@@ -255,7 +255,7 @@ function validate(raw,key){
 const galleryHTML=await readFile(new URL('../dist/storydonkey-recipes/index.html',import.meta.url),'utf8');
 assert(galleryHTML.includes('/assets/storydonkey-recipes/archetypes-v1.js'));
 const tutorialFiles = [
- ['recipe-import-tutorial.5c09ce14f4cb7f43.mp4','5c09ce14f4cb7f43a4ef0609bb99ac7ef3f3973907d33e6abec12a3021c7348c',3534739],
+ ['recipe-import-tutorial.3bdbf24781c0667a.mp4','3bdbf24781c0667ad0c2397e89fa7bfa115eabb175466fc00487194b0ba5617d',4424218],
  ['recipe-import-tutorial-poster.a1f6ca61d7d47e79b.jpg','a1f6ca61d7d47e79b7bbebb3fb9f890e033ab194cab4976299c5a302eeaaf7c4',64734]
 ];
 for(const [filename,sha256,size] of tutorialFiles){

@@ -188,7 +188,7 @@ jobs:
           done < <(grep -oE '/assets/(style|recipe-gallery)\.[0-9a-f]{16}\.css' "$temp_dir/storydonkey-recipes.body" | sort -u)
           [ "$(grep -oE '/assets/(style|recipe-gallery)\.[0-9a-f]{16}\.css' "$temp_dir/storydonkey-recipes.body" | sort -u | wc -l)" -eq 2 ] || failures=$((failures + 1))
           # New public module and all six recipe assets are immutable versioned paths.
-          for asset in archetypes-v1.js quest.json homecoming.json forbidden-love.json revenge.json investigation.json rise-fall.json recipe-import-tutorial.5c09ce14f4cb7f43.mp4 recipe-import-tutorial-poster.a1f6ca61d7d47e79b.jpg; do
+          for asset in archetypes-v1.js quest.json homecoming.json forbidden-love.json revenge.json investigation.json rise-fall.json recipe-import-tutorial.3bdbf24781c0667a.mp4 recipe-import-tutorial-poster.a1f6ca61d7d47e79b.jpg; do
             url="/assets/storydonkey-recipes/$asset"
             file="$temp_dir/$asset"
             status="$(curl --silent --show-error --location --retry 2 --max-time 30 -o "$file" -w '%{http_code}' "https://savagesbydesign.com$url")"
@@ -205,8 +205,8 @@ jobs:
           done
           grep -Fq 'How to Import a Story Recipe' "$temp_dir/storydonkey-recipes.body" || failures=$((failures + 1))
           tutorial_range="$temp_dir/tutorial.range"
-          tutorial_status="$(curl --silent --show-error --location --retry 2 --max-time 30 --range 0-1023 -o "$tutorial_range" -w '%{http_code} %{content_type}' 'https://savagesbydesign.com/assets/storydonkey-recipes/recipe-import-tutorial.5c09ce14f4cb7f43.mp4')"
-          if [ "$tutorial_status" = '206 video/mp4' ] && [ "$(wc -c < "$tutorial_range")" -eq 1024 ] && cmp -n 1024 "$tutorial_range" dist/assets/storydonkey-recipes/recipe-import-tutorial.5c09ce14f4cb7f43.mp4; then
+          tutorial_status="$(curl --silent --show-error --location --retry 2 --max-time 30 --range 0-1023 -o "$tutorial_range" -w '%{http_code} %{content_type}' 'https://savagesbydesign.com/assets/storydonkey-recipes/recipe-import-tutorial.3bdbf24781c0667a.mp4')"
+          if [ "$tutorial_status" = '206 video/mp4' ] && [ "$(wc -c < "$tutorial_range")" -eq 1024 ] && cmp -n 1024 "$tutorial_range" dist/assets/storydonkey-recipes/recipe-import-tutorial.3bdbf24781c0667a.mp4; then
             echo 'Tutorial MP4 MIME and seekable range verified'
           else
             echo 'Tutorial MP4 failed MIME/range verification' >&2

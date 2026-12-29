@@ -223,10 +223,10 @@ try {
       await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
     };
-    const tutorialVideoPath='/assets/storydonkey-recipes/recipe-import-tutorial.5c09ce14f4cb7f43.mp4';
+    const tutorialVideoPath='/assets/storydonkey-recipes/recipe-import-tutorial.3bdbf24781c0667a.mp4';
     const rangeResponse=await fetch(base+tutorialVideoPath,{headers:{Range:'bytes=0-1023'}});
     assert.equal(rangeResponse.status,206);assert.equal(rangeResponse.headers.get('content-type'),'video/mp4');
-    assert.equal(rangeResponse.headers.get('content-range'),'bytes 0-1023/3534739');
+    assert.equal(rangeResponse.headers.get('content-range'),'bytes 0-1023/4424218');
     assert.equal((await rangeResponse.arrayBuffer()).byteLength,1024);
     await click('a[href="#how-to-import"]');
     await until(async()=>await evaluate("location.hash==='#how-to-import'"),'tutorial jump from gallery hero');
@@ -245,7 +245,7 @@ try {
     await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:videoXY.x,y:videoXY.y,button:'left',clickCount:1});
     await until(async()=>await evaluate("(()=>{const v=document.querySelector('#how-to-import video');return !v.paused&&v.currentTime>0&&v.readyState>=2})()"),'native tutorial playback');
     const playback=await evaluate("(()=>{const v=document.querySelector('#how-to-import video');return {width:v.videoWidth,height:v.videoHeight,duration:v.duration,currentTime:v.currentTime,error:v.error}})()");
-    assert.equal(playback.width,1080);assert.equal(playback.height,1920);assert(playback.duration>38&&playback.duration<39&&!playback.error);
+    assert.equal(playback.width,1080);assert.equal(playback.height,1920);assert(Math.abs(playback.duration-37.733333)<0.05&&!playback.error);
     const playingShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-import-tutorial-'+view+'-playing.png'),Buffer.from(playingShot.data,'base64'));
     await evaluate("document.querySelector('#how-to-import video').pause();true");
