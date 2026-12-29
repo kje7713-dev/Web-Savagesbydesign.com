@@ -276,6 +276,9 @@ blockquote cite, blockquote em{ color:var(--muted); }
   padding:16px;
 }
 .card h2{ border-top:none; padding-top:0; margin-top:0; }
+.storydonkey-home-card{ padding:clamp(16px,4vw,28px); margin-bottom:30px; }
+.storydonkey-home-card .btn{ display:inline-flex; align-items:center; min-height:46px; max-width:100%; }
+.storydonkey-home-card .btn:focus-visible{ outline:3px solid var(--fg); outline-offset:4px; }
 
 /* Images */
 img{ max-width:100%; height:auto; display:block; }

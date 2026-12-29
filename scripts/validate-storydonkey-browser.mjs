@@ -325,6 +325,30 @@ try {
     await writeFile(path.join(output,'recipe-to-book-'+view+'-steps.png'),Buffer.from(walkStepsShot.data,'base64'));
     measurements.push({route:'storydonkey#recipe-to-book',view,walkthrough,playback:walkthroughPlayback,range206:true,contrast:walkthroughContrast,outlineJump:true,heroJump:true});
 
+    // The public homepage and shared footer now provide direct discoverability.
+    const homeURL=base+'/';
+    await send('Page.navigate',{url:homeURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(homeURL)+" && document.readyState === 'complete'"),'homepage product discovery');
+    await evaluate("document.querySelector('.storydonkey-home-card').scrollIntoView({block:'center',behavior:'instant'});true");
+    const homeCard=await evaluate(`(()=>{const c=document.querySelector('.storydonkey-home-card'),a=c.querySelector('a'),cr=c.getBoundingClientRect(),ar=a.getBoundingClientRect(),heading=c.querySelector('h2');return {heading:heading.textContent.trim(),href:a.getAttribute('href'),card:{x:cr.x,right:cr.right},link:{x:ar.x,right:ar.right,height:ar.height},footerHref:document.querySelector('.site-footer a[href="/storydonkey/"]').getAttribute('href'),textClipped:[...c.querySelectorAll('p,h2,a')].some(el=>{const r=document.createRange();r.selectNodeContents(el);return [...r.getClientRects()].some(b=>b.width>0&&(b.x<0||b.right>innerWidth+1));})};})()`);
+    assert.equal(homeCard.heading,'StoryDonkey');
+    assert.equal(homeCard.href,'/storydonkey/');assert.equal(homeCard.footerHref,'/storydonkey/');
+    assert(homeCard.card.x>=0&&homeCard.card.right<=width+1&&homeCard.link.x>=0&&homeCard.link.right<=width+1&&homeCard.link.height>=44&&!homeCard.textClipped,'homepage product CTA layout/touch size');
+    const homeContrast=await evaluate(contrastExpression('.storydonkey-home-card a,.site-footer a[href="/storydonkey/"]'));
+    verifyContrast(homeContrast,'homepage StoryDonkey links');
+    const homeShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-home-card-'+view+'.png'),Buffer.from(homeShot.data,'base64'));
+    await click('.storydonkey-home-card a');
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(landingURL)+" && document.readyState === 'complete'"),'homepage CTA opens StoryDonkey');
+    const meta=await evaluate("(()=>({canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),description:[...document.querySelectorAll('meta[name=description]')].map(x=>x.content)}))()");
+    assert.deepEqual(meta.canonical,['https://savagesbydesign.com/storydonkey/']);
+    assert.equal(meta.description.length,1);assert(meta.description[0].includes('iPhone and iPad')&&meta.description[0].includes('export EPUB'));
+    await send('Page.navigate',{url:homeURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(homeURL)+" && document.readyState === 'complete'"),'homepage footer discovery');
+    await click('.site-footer a[href="/storydonkey/"]');
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(landingURL)+" && document.readyState === 'complete'"),'footer link opens StoryDonkey');
+    measurements.push({route:'homepage -> storydonkey',view,homeCard,meta,contrast:homeContrast,homeClick:true,footerClick:true});
+
     const kitURL=base+'/storydonkey/#story-starter';
     const kitNav=await send('Page.navigate',{url:kitURL});
     assert(!kitNav.errorText,kitNav.errorText);
