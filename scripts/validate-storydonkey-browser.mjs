@@ -18,9 +18,21 @@ const routes = [
   ['how-to-outline-a-novel-with-ai', 'How to outline a novel with AI'],
   ['turn-story-into-an-audiobook', 'Turn your story into an audiobook-style listening experience'],
 ];
+const requested = [];
 const server = createServer(async (req, res) => {
   try {
     let pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    requested.push(pathname);
+    // Recreate the exact mobile cache issue: a long-lived OLD shared stylesheet
+    // with no recipe selectors, loaded before navigating to the new HTML.
+    if(pathname==='/__stale-style-seed'){
+      res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end('<!doctype html><html><head><link rel="stylesheet" href="/assets/style.css"></head><body>Old shared stylesheet seed</body></html>');return;
+    }
+    if(pathname==='/assets/style.css'){
+      const legacy = (await readFile(path.join(root,'assets','style.css'),'utf8')).split('/* StoryDonkey original recipe gallery */')[0];
+      assert(!legacy.includes('.sd-recipe-grid'));
+      res.writeHead(200, {'Content-Type':'text/css; charset=utf-8','Cache-Control':'public, max-age=604800'}).end(legacy);return;
+    }
     if (pathname.endsWith('/')) pathname += 'index.html';
     const local = path.resolve(root, '.' + pathname);
     if (!local.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
@@ -160,6 +172,11 @@ try {
       assert.equal(data.canonical, 'https://savagesbydesign.com/' + route + '/');
     }
     // Exercise the exact gallery copy entry point in both viewports.
+    const seedURL=base+'/__stale-style-seed';
+    await send('Page.navigate',{url:seedURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(seedURL)+" && document.readyState === 'complete'"),'cache old shared stylesheet');
+    assert(await evaluate("document.styleSheets[0].href.endsWith('/assets/style.css')"),'old stylesheet seeded');
+    const requestStart=requested.length;
     const galleryURL=base+'/storydonkey-recipes/';
     const galleryNav=await send('Page.navigate',{url:galleryURL});
     assert(!galleryNav.errorText,galleryNav.errorText);
@@ -169,6 +186,18 @@ try {
     assert(gallery.cards.every(x=>x.x>=-1&&x.right<=width+1));
     assert(mobile?gallery.cards[1].y>gallery.cards[0].y:Math.abs(gallery.cards[1].y-gallery.cards[0].y)<1);
     assert.equal(gallery.canonical,'https://savagesbydesign.com/storydonkey-recipes/');
+    const styleProof=await evaluate(`(()=>{const titles=[...document.querySelectorAll('.sd-recipe-card h3')];return {sheets:[...document.styleSheets].map(s=>new URL(s.href).pathname),grid:getComputedStyle(document.querySelector('.sd-recipe-grid')).display,card:getComputedStyle(document.querySelector('.sd-recipe-card')).borderTopWidth,headings:titles.map(h=>h.textContent),labels:[...document.querySelectorAll('.sd-recipe-cover>p')].map(p=>({display:getComputedStyle(p).display,margin:getComputedStyle(p).marginBottom})),cover:getComputedStyle(document.querySelector('.sd-recipe-cover')).backgroundColor,titleColor:getComputedStyle(titles[0]).color};})()`);
+    assert.equal(styleProof.sheets.length,2);
+    assert(styleProof.sheets.some(x=>/^\/assets\/style\.[0-9a-f]{16}\.css$/.test(x)));
+    assert(styleProof.sheets.some(x=>/^\/assets\/recipe-gallery\.[0-9a-f]{16}\.css$/.test(x)));
+    assert(!requested.slice(requestStart).includes('/assets/style.css'),'gallery requested stale unversioned CSS');
+    assert.equal(styleProof.grid,'grid');assert.equal(styleProof.card,'2px');
+    assert.equal(styleProof.headings.length,3);
+    assert.equal(new Set(styleProof.headings).size,3);
+    assert(styleProof.labels.every(x=>x.display==='block'&&parseFloat(x.margin)>=10));
+    assert.equal(styleProof.cover,'rgb(21, 35, 46)');
+    assert.equal(styleProof.titleColor,'rgb(255, 255, 255)');
+
     const heroShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-gallery-'+view+'-hero.png'),Buffer.from(heroShot.data,'base64'));
     await evaluate("document.querySelector('#recipes').scrollIntoView({block:'start'});true");
@@ -200,7 +229,15 @@ try {
     await evaluate("document.querySelector('[data-recipe-fallback]').scrollIntoView({block:'start'});true");
     const fallbackShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-gallery-'+view+'-fallback.png'),Buffer.from(fallbackShot.data,'base64'));
-    measurements.push({route:'storydonkey-recipes',view,clipboard:true,manualFallback:true,...gallery});
+    // With external CSS unavailable, native heading and paragraph blocks
+    // remain separate and every copy control retains a 48px minimum.
+    const noCSS=await evaluate(`(()=>{for(const sheet of document.styleSheets)sheet.disabled=true;const cards=[...document.querySelectorAll('.sd-recipe-card')];return cards.map(c=>({headingCount:c.querySelectorAll('h3').length,labelDisplay:getComputedStyle(c.querySelector('header p')).display,headingDisplay:getComputedStyle(c.querySelector('header h3')).display,buttonHeight:c.querySelector('button').getBoundingClientRect().height}));})()`);
+    assert(noCSS.every(c=>c.headingCount===1&&c.labelDisplay==='block'&&c.headingDisplay==='block'&&c.buttonHeight>=48));
+    await evaluate("document.querySelector('#recipes').scrollIntoView({block:'start'});true");
+    const noCSSShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-gallery-'+view+'-no-css.png'),Buffer.from(noCSSShot.data,'base64'));
+    measurements.push({route:'storydonkey-recipes',view,clipboard:true,manualFallback:true,staleCache:styleProof,noCSS,...gallery});
+
     const kitURL=base+'/storydonkey/#story-starter';
     const kitNav=await send('Page.navigate',{url:kitURL});
     assert(!kitNav.errorText,kitNav.errorText);

@@ -1,5 +1,6 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +36,17 @@ for (const [route, expected] of Object.entries(routes)) {
     continue;
   }
   const html = await readFile(file, 'utf8');
+  const styles = [...html.matchAll(/<link rel="stylesheet" href="(\/assets\/[^"]+)">/g)].map(match => match[1]);
+  const expectedStyles = route === 'storydonkey-recipes' ? ['style','recipe-gallery'] : ['style'];
+  if (styles.length !== expectedStyles.length) failures.push(route + ' unexpected stylesheets');
+  for (const [i, style] of styles.entries()) {
+    const match = /^\/assets\/(style|recipe-gallery)\.([0-9a-f]{16})\.css$/.exec(style);
+    if (!match || match[1] !== expectedStyles[i]) { failures.push(route + ' unversioned or unexpected CSS ' + style); continue; }
+    try {
+      const actual = createHash('sha256').update(await readFile(path.join(distDir, style.slice(1)))).digest('hex').slice(0,16);
+      if (actual !== match[2]) failures.push(route + ' wrong stylesheet fingerprint ' + style);
+    } catch { failures.push(route + ' missing stylesheet ' + style); }
+  }
   if (!html.includes(expected)) failures.push(`/${route || ''}/ missing expected text: ${expected}`);
   if (!html.includes('name="sbd-deployment" content="') || html.includes('content=""')) {
     failures.push(`/${route || ''}/ missing deployment marker`);
