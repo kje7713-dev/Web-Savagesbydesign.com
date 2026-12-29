@@ -238,8 +238,9 @@ try {
     await evaluate("document.querySelector('#how-to-import').scrollIntoView({block:'start'});true");await delay(150);
     const tutorialShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-import-tutorial-'+view+'.png'),Buffer.from(tutorialShot.data,'base64'));
-    // The native video element must play from a real pointer interaction, not autoplay.
-    const videoXY=await evaluate("(()=>{const v=document.querySelector('#how-to-import video');v.scrollIntoView({block:'center'});const r=v.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+    // Click the native player’s visible lower-left Play button (not its poster).
+    const videoXY=await evaluate("(()=>{const v=document.querySelector('#how-to-import video');v.scrollIntoView({block:'center'});const r=v.getBoundingClientRect();return {x:r.x+27,y:r.bottom-51}})()");
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:videoXY.x,y:videoXY.y});
     await send('Input.dispatchMouseEvent',{type:'mousePressed',x:videoXY.x,y:videoXY.y,button:'left',clickCount:1});
     await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:videoXY.x,y:videoXY.y,button:'left',clickCount:1});
     await until(async()=>await evaluate("(()=>{const v=document.querySelector('#how-to-import video');return !v.paused&&v.currentTime>0&&v.readyState>=2})()"),'native tutorial playback');
