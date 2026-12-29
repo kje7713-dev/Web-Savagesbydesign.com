@@ -167,6 +167,7 @@ jobs:
           check_route 'user-guide' 'User Guide'
           check_route 'pizza-chicken-pop-support' 'Pizza Chicken Pop Support'
           check_route 'storydonkey' 'StoryDonkey'
+          check_route 'storydonkey-recipes' 'FREE STORY RECIPE GALLERY'
           check_route 'storydonkey-privacy' 'StoryDonkey Privacy Policy'
           check_route 'storydonkey-terms' 'StoryDonkey Terms of Use'
           check_route 'storydonkey-support' 'StoryDonkey Support'
@@ -183,7 +184,7 @@ jobs:
           ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
           assert root.tag == ns + "urlset"
           locs = {n.text for n in root.iter(ns + "loc")}
-          for slug in ("ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook"):
+          for slug in ("ai-novel-writer-iphone", "how-to-outline-a-novel-with-ai", "turn-story-into-an-audiobook", "storydonkey-recipes"):
               assert "https://savagesbydesign.com/" + slug + "/" in locs, slug
           print("Verified production sitemap and new guide URLs")
           PYXML

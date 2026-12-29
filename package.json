@@ -6,6 +6,6 @@
     "build": "node scripts/build-site.mjs",
     "validate": "node scripts/validate-site.mjs",
     "validate:signup": "node scripts/validate-signup-contract.mjs",
-    "check": "npm run build && npm run validate && npm run validate:signup"
+    "check": "npm run build && npm run validate && npm run validate:signup && node scripts/validate-storydonkey-recipes.mjs"
   }
 }

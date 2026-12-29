@@ -1,0 +1,490 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "The Unclaimed Window Receipts",
+    "summary": "Window repairer Luz Vennel receives unpaid invoices from a demolished storefront. The dates are recent, and a signature belongs to her estranged brother. The building's last tenants kept receipts for deliveries the landlord said never happened. A public hearing is her one chance to establish the truth before records are discarded.",
+    "notes": "Original StoryDonkey starter recipe. Adapt this premise, people, world and ending direction freely. No outline or prose is pre-generated.",
+    "tags": [
+      "mystery thriller",
+      "original fiction",
+      "starter recipe"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Teen and adult readers; emotionally complex tension without explicit sexual material or graphic violence."
+  },
+  "setting": {
+    "summary": "Darrow Quay is an inland market town where redevelopment has hollowed out a row of family workshops. Receipts, old window frames and delivery slips survive in different hands. Nothing supernatural occurs: the mystery is what ordinary people concealed.",
+    "domains": [
+      "Window bench",
+      "Closed workshop row",
+      "Meeting room",
+      "Salvage shed"
+    ],
+    "constraints": [
+      "Every clue has a plausible origin and owner.",
+      "Receipts record real work, not an omniscient villain's code.",
+      "Witnesses can be mistaken without malice.",
+      "The central truth must follow from visible evidence."
+    ],
+    "themes": [
+      "What does a receipt prove?",
+      "What does loyalty cost?"
+    ],
+    "season": "A damp late spring",
+    "worldRules": [
+      "Every clue has a plausible origin and owner.",
+      "Receipts record real work, not an omniscient villain's code.",
+      "Witnesses can be mistaken without malice.",
+      "The central truth must follow from visible evidence."
+    ],
+    "historicalPressure": "A disputed restoration contract preceded demolition.",
+    "politicalForces": "The committee wants the closure treated as complete.",
+    "socialOrder": "Tradespeople share favors but rarely discuss unpaid accounts.",
+    "environmentalPressure": "The last old frames are about to be cleared.",
+    "technologyLevel": "Ordinary phones, handwritten receipts and public records.",
+    "mythicFrame": "Public memory persists in mundane objects.",
+    "instructionBias": "Reveal rules through physical details and irreversible decisions, not exposition.",
+    "religiousPressure": "Neighbors distrust sensational accusations.",
+    "economicPressure": "Unpaid invoices threaten livelihoods.",
+    "taboos": [
+      "Never accuse a worker using an unsigned slip."
+    ],
+    "institutions": [
+      "Darrow Quay Trades Circle",
+      "Redevelopment Board"
+    ],
+    "dominantValues": [
+      "Pay for honest work",
+      "Preserve accurate records"
+    ],
+    "hiddenTruths": [
+      "Recent signatures record deliveries omitted from a compensation claim.",
+      "Luz's brother kept copies to protect his apprenticeship."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Luz Vennel",
+      "roles": [
+        "Window repairer",
+        "Protagonist"
+      ],
+      "goals": [
+        "Learn why her brother signed the invoices"
+      ],
+      "preferences": [
+        "Plain direct speech and dry humor."
+      ],
+      "resources": [
+        "A glazing gauge"
+      ],
+      "failurePatterns": [
+        "Assumes silence means guilt."
+      ],
+      "fears": [
+        "Losing the chance to learn why her brother signed the invoices"
+      ],
+      "flaws": [
+        "Assumes silence means guilt."
+      ],
+      "secrets": [
+        "She stopped answering his calls after a family dispute."
+      ],
+      "wounds": [
+        "She stopped answering his calls after a family dispute."
+      ],
+      "contradictions": [
+        "Learn why her brother signed the invoices, yet assumes silence means guilt."
+      ],
+      "needs": [
+        "Ask difficult questions without needing absolution."
+      ],
+      "obsessions": [
+        "A glazing gauge"
+      ],
+      "attachments": [
+        "A glazing gauge"
+      ],
+      "notes": "She stopped answering his calls after a family dispute.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Assumes silence means guilt."
+      ],
+      "identityConflicts": [
+        "Window repairer versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "She stopped answering his calls after a family dispute."
+      ],
+      "virtues": [
+        "Ask difficult questions without needing absolution."
+      ],
+      "publicMask": "Plain direct speech and dry humor.",
+      "privateLogic": "She stopped answering his calls after a family dispute.",
+      "speechStyle": "Plain direct speech and dry humor.",
+      "arcStart": "Assumes silence means guilt.",
+      "arcEnd": "Ask difficult questions without needing absolution.",
+      "coreLie": "Assumes silence means guilt.",
+      "coreTruth": "Ask difficult questions without needing absolution.",
+      "reputation": "Window repairer",
+      "status": "Learn why her brother signed the invoices",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Merrit Calken",
+      "roles": [
+        "Former tenant",
+        "Witness"
+      ],
+      "goals": [
+        "Make sure the workshop's work is remembered"
+      ],
+      "preferences": [
+        "Names smells and tools before dates."
+      ],
+      "resources": [
+        "A shoebox of slips"
+      ],
+      "failurePatterns": [
+        "Misremembers dates under pressure."
+      ],
+      "fears": [
+        "Losing the chance to make sure the workshop's work is remembered"
+      ],
+      "flaws": [
+        "Misremembers dates under pressure."
+      ],
+      "secrets": [
+        "She traded receipts for favors when cash ran out."
+      ],
+      "wounds": [
+        "She traded receipts for favors when cash ran out."
+      ],
+      "contradictions": [
+        "Make sure the workshop's work is remembered, yet misremembers dates under pressure."
+      ],
+      "needs": [
+        "Give honest testimony even if it complicates her claim."
+      ],
+      "obsessions": [
+        "A shoebox of slips"
+      ],
+      "attachments": [
+        "A shoebox of slips"
+      ],
+      "notes": "She traded receipts for favors when cash ran out.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Misremembers dates under pressure."
+      ],
+      "identityConflicts": [
+        "Former tenant versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "She traded receipts for favors when cash ran out."
+      ],
+      "virtues": [
+        "Give honest testimony even if it complicates her claim."
+      ],
+      "publicMask": "Names smells and tools before dates.",
+      "privateLogic": "She traded receipts for favors when cash ran out.",
+      "speechStyle": "Names smells and tools before dates.",
+      "arcStart": "Misremembers dates under pressure.",
+      "arcEnd": "Give honest testimony even if it complicates her claim.",
+      "coreLie": "Misremembers dates under pressure.",
+      "coreTruth": "Give honest testimony even if it complicates her claim.",
+      "reputation": "Former tenant",
+      "status": "Make sure the workshop's work is remembered",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Den Orlitt",
+      "roles": [
+        "Salvage buyer",
+        "Complicated rival"
+      ],
+      "goals": [
+        "Finish a lawful clearance without reopening disputes"
+      ],
+      "preferences": [
+        "Carefully qualified sentences."
+      ],
+      "resources": [
+        "A marked inventory tag"
+      ],
+      "failurePatterns": [
+        "Avoids decisions that risk contracts."
+      ],
+      "fears": [
+        "Losing the chance to finish a lawful clearance without reopening disputes"
+      ],
+      "flaws": [
+        "Avoids decisions that risk contracts."
+      ],
+      "secrets": [
+        "He knows some frames came from workshops still doing repairs."
+      ],
+      "wounds": [
+        "He knows some frames came from workshops still doing repairs."
+      ],
+      "contradictions": [
+        "Finish a lawful clearance without reopening disputes, yet avoids decisions that risk contracts."
+      ],
+      "needs": [
+        "Protect evidence instead of reputation."
+      ],
+      "obsessions": [
+        "A marked inventory tag"
+      ],
+      "attachments": [
+        "A marked inventory tag"
+      ],
+      "notes": "He knows some frames came from workshops still doing repairs.",
+      "instructionBias": "Give this character an independent goal that changes the story.",
+      "selfDeceptions": [
+        "Avoids decisions that risk contracts."
+      ],
+      "identityConflicts": [
+        "Salvage buyer versus private loyalty"
+      ],
+      "moralLines": [
+        "Will not knowingly abandon someone who relies on them."
+      ],
+      "breakingPoints": [
+        "He knows some frames came from workshops still doing repairs."
+      ],
+      "virtues": [
+        "Protect evidence instead of reputation."
+      ],
+      "publicMask": "Carefully qualified sentences.",
+      "privateLogic": "He knows some frames came from workshops still doing repairs.",
+      "speechStyle": "Carefully qualified sentences.",
+      "arcStart": "Avoids decisions that risk contracts.",
+      "arcEnd": "Protect evidence instead of reputation.",
+      "coreLie": "Avoids decisions that risk contracts.",
+      "coreTruth": "Protect evidence instead of reputation.",
+      "reputation": "Salvage buyer",
+      "status": "Finish a lawful clearance without reopening disputes",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "Work Order After Closure",
+      "situation": "Luz finds repair slips for dates after the shop was supposedly empty.",
+      "stakes": "Witnesses may lose their chance to establish unpaid labor.",
+      "twist": "Her brother signed the slips, but the work was not his fraud.",
+      "urgency": "The hearing and clearance are tomorrow.",
+      "threat": "Incomplete records could make witnesses appear dishonest.",
+      "opportunity": "A surviving detail on a frame confirms the work order.",
+      "complication": "Her brother has a reason to refuse questions.",
+      "clock": "Before tomorrow's hearing.",
+      "triggerEvent": "She recognizes her own repair mark.",
+      "initialImbalance": "She believes the closure story and distrusts her brother.",
+      "falseResolution": "An offer to settle the unpaid invoices privately.",
+      "reversalPotential": "Payment would erase the public record of the loss.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "A Receipt Kept",
+      "note": "Resolve the factual question fairly; relationships remain complex.",
+      "emotionalResidue": "Vindication, regret, fragile trust.",
+      "endingTexture": "An invoice changes hands in public.",
+      "desiredAmbiguityLevel": "Clear facts; uncertain town future.",
+      "readerQuestionLeftOpen": "When does silence become a choice?",
+      "lastImageFeeling": "Afternoon light on an empty workbench.",
+      "readerReaction": "Satisfaction that clues mattered.",
+      "emotionalProfile": [
+        "Tense",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Fair reveal",
+        "Earned reconciliation"
+      ],
+      "avoid": [
+        "Secret twin",
+        "All-powerful conspiracy",
+        "Unsupported confession"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "The Repairer and Witness",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "Luz wants dates; Merrit remembers work.",
+      "loyalty": "Both value honest labor.",
+      "fear": "Using a mistaken date to discredit the claim.",
+      "desire": "Luz wants dates; Merrit remembers work.",
+      "dependency": "Both value honest labor.",
+      "history": "Merrit has unpaid receipts.",
+      "powerBalance": "Luz wants dates; Merrit remembers work.",
+      "resentment": "Using a mistaken date to discredit the claim.",
+      "misunderstanding": "Merrit has unpaid receipts.",
+      "unspokenTruth": "Merrit has unpaid receipts.",
+      "whatEachWantsFromTheOther": "Both value honest labor.",
+      "whatWouldBreakIt": "Using a mistaken date to discredit the claim.",
+      "whatWouldTransformIt": "Testing the records together.",
+      "notes": "Let concrete choices alter the balance of power.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "The Last Inventory",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "rival",
+      "tension": "Den wants clearance; Luz sees evidence.",
+      "loyalty": "Neither wants innocent workers harmed.",
+      "fear": "Selling a frame before its owners can inspect it.",
+      "desire": "Den wants clearance; Luz sees evidence.",
+      "dependency": "Neither wants innocent workers harmed.",
+      "history": "Den accepted the collection based on incomplete records.",
+      "powerBalance": "Den wants clearance; Luz sees evidence.",
+      "resentment": "Selling a frame before its owners can inspect it.",
+      "misunderstanding": "Den accepted the collection based on incomplete records.",
+      "unspokenTruth": "Den accepted the collection based on incomplete records.",
+      "whatEachWantsFromTheOther": "Neither wants innocent workers harmed.",
+      "whatWouldBreakIt": "Selling a frame before its owners can inspect it.",
+      "whatWouldTransformIt": "Preserving evidence with consent.",
+      "notes": "Let concrete choices alter the balance of power.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "What does a receipt prove?",
+      "coreTension": "Recorded payment versus real labor.",
+      "valueConflict": "Recorded payment versus real labor.",
+      "moralFaultLine": "Recorded payment versus real labor.",
+      "endingTruth": "Evidence needs a human account.",
+      "notes": "Explore through choices, not a speech.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "What does loyalty cost?",
+      "coreTension": "Family allegiance versus accurate testimony.",
+      "valueConflict": "Family allegiance versus accurate testimony.",
+      "moralFaultLine": "Family allegiance versus accurate testimony.",
+      "endingTruth": "Honest disagreement can preserve care.",
+      "notes": "Explore through choices, not a speech.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Glazing Gauge",
+      "category": "object",
+      "meaning": "Practical knowledge reveals overlooked truths.",
+      "examples": [
+        "A marked measurement",
+        "A gauge on the hearing desk"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Window Light",
+      "category": "image",
+      "meaning": "Absence can be visible.",
+      "examples": [
+        "An empty bright bay",
+        "Light crossing a saved frame"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Red Receipt Stamp",
+      "category": "object",
+      "meaning": "Official closure can belie real work.",
+      "examples": [
+        "A blurred date",
+        "A copy held to light"
+      ],
+      "notes": "Let the meaning evolve as choices become irreversible.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "receipts-recipe",
+      "name": "The Unclaimed Window Receipts - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Select the starting recipe, then build a distinct story shape or short story. No pre-generated outline.",
+      "instructionBias": "Write mystery thriller through distinctive scenes, purposeful conflict, and causal decisions. Do not imitate existing works or repeat climaxes.",
+      "storyNonNegotiables": [
+        "No supernatural explanation or unsupported twist.",
+        "Clues must be visible before their meaning changes.",
+        "Keep stakes human and consequences concrete.",
+        "Resolve the dispute without an implausible villain confession."
+      ],
+      "creativeDirection": {
+        "genre": "mystery thriller",
+        "canonicalFictionalFacts": "Darrow Quay is an inland market town where redevelopment has hollowed out a row of family workshops. Receipts, old window frames and delivery slips survive in different hands. Nothing supernatural occurs: the mystery is what ordinary people concealed."
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}
