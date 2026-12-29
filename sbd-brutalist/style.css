@@ -342,6 +342,9 @@ img{ max-width:100%; height:auto; display:block; }
   margin-right: -18px;
   width: calc(100% + 36px);
 }
+/* The static homepage hero sits outside .wrap. It is already full-width;
+   do not extend it beyond the mobile viewport like heroes inside padded wrappers. */
+.hero.sbd-home-hero{ margin-inline:0; width:100%; }
 
 /* Video background for sizzle reel */
 .hero-video {
