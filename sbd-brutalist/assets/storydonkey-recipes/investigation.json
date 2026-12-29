@@ -1,0 +1,570 @@
+{
+  "schema": "cathedralos.project_schema",
+  "version": 1,
+  "project": {
+    "name": "The Investigation",
+    "summary": "An apparent contradiction, unexplained event or missing truth forces someone to investigate what others would rather leave unresolved.",
+    "notes": "Editable narrative archetype. Role names are intentional and can be renamed. Choose your setting, genre, character details, audience, intensity and ending; all starter inputs and story shape are editable.",
+    "tags": [
+      "classic narrative pattern",
+      "starter recipe",
+      "the investigation"
+    ],
+    "readingLevel": "young_adult",
+    "contentRating": "pg13",
+    "intimacyRating": "unspecified",
+    "audienceNotes": "Editable starting point: teen and adult readers; adjust reading level, rating, intimacy and tone to fit your own story."
+  },
+  "setting": {
+    "summary": "A connected community or institution with visible rules, private relationships and incomplete information. The unanswered question may involve a crime, disappearance, family secret or ordinary contradiction.",
+    "domains": [
+      "Place where the question arose",
+      "Records or witnesses",
+      "A place of private trust",
+      "Place of decisive disclosure"
+    ],
+    "constraints": [
+      "Establish consistent rules for the chosen world.",
+      "Actions and discoveries change what people can do next.",
+      "Keep the time, place, genre and concrete institutions open to author choice."
+    ],
+    "themes": [
+      "What is owed to the truth?",
+      "When is certainty dangerous?"
+    ],
+    "season": "",
+    "worldRules": [
+      "Characters have separate goals and unequal knowledge or access.",
+      "Consequences persist after a consequential choice.",
+      "Choose setting-specific limits and resources rather than relying on sudden convenient solutions."
+    ],
+    "historicalPressure": "A past decision or change in circumstances shapes the present conflict.",
+    "politicalForces": "Competing interests or institutions may limit choices; customize the relevant system.",
+    "socialOrder": "Relationships, status, and expectations influence access and loyalties.",
+    "environmentalPressure": "Use the chosen environment to create genuine opportunities and limits.",
+    "technologyLevel": "Author chooses period and technology; keep rules internally consistent.",
+    "mythicFrame": "The Investigation",
+    "instructionBias": "Ground conflict in concrete action and setting-specific detail, not exposition.",
+    "religiousPressure": "",
+    "economicPressure": "Resources, time, opportunities or obligations are not unlimited.",
+    "taboos": [],
+    "institutions": [],
+    "dominantValues": [
+      "Accuracy versus loyalty",
+      "Evidence versus assumptions"
+    ],
+    "hiddenTruths": [
+      "An important assumption can prove incomplete; author determines the actual truth."
+    ],
+    "fieldLevel": "literary",
+    "enabledFieldGroups": []
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Investigator",
+      "roles": [
+        "Investigator"
+      ],
+      "goals": [
+        "Find a defensible answer to the central question"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Access, skills or an independent reason to investigate"
+      ],
+      "failurePatterns": [
+        "Trusts a favored explanation too readily"
+      ],
+      "fears": [
+        "Fears missing a consequential truth"
+      ],
+      "flaws": [
+        "Trusts a favored explanation too readily"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Find a defensible answer to the central question; trusts a favored explanation too readily."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Access, skills or an independent reason to investigate"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Trusts a favored explanation too readily"
+      ],
+      "identityConflicts": [
+        "Find a defensible answer to the central question versus fears missing a consequential truth"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Find a defensible answer to the central question",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Find a defensible answer to the central question",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c2",
+      "name": "Witness or Ally",
+      "roles": [
+        "Witness or Ally"
+      ],
+      "goals": [
+        "Protect an independent interest while deciding what to disclose"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "Partial evidence and a social connection"
+      ],
+      "failurePatterns": [
+        "Holds back context until trust is earned"
+      ],
+      "fears": [
+        "Fears becoming implicated or misunderstood"
+      ],
+      "flaws": [
+        "Holds back context until trust is earned"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Protect an independent interest while deciding what to disclose; holds back context until trust is earned."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "Partial evidence and a social connection"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Holds back context until trust is earned"
+      ],
+      "identityConflicts": [
+        "Protect an independent interest while deciding what to disclose versus fears becoming implicated or misunderstood"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Protect an independent interest while deciding what to disclose",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Protect an independent interest while deciding what to disclose",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "c3",
+      "name": "Person of Interest",
+      "roles": [
+        "Person of Interest"
+      ],
+      "goals": [
+        "Protect a commitment, secret or reputation"
+      ],
+      "preferences": [
+        "Choose a distinct personality and voice when customizing."
+      ],
+      "resources": [
+        "An independent explanation or influence"
+      ],
+      "failurePatterns": [
+        "Assumes withholding information will end the search"
+      ],
+      "fears": [
+        "Fears being falsely accused or correctly exposed"
+      ],
+      "flaws": [
+        "Assumes withholding information will end the search"
+      ],
+      "secrets": [],
+      "wounds": [],
+      "contradictions": [
+        "Protect a commitment, secret or reputation; assumes withholding information will end the search."
+      ],
+      "needs": [
+        "Decide how far to pursue their own goal as circumstances change."
+      ],
+      "obsessions": [],
+      "attachments": [
+        "An independent explanation or influence"
+      ],
+      "notes": "Editable role; rename, change traits, and add a concrete history appropriate to the chosen setting.",
+      "instructionBias": "Give this character independent choices that change the options of others.",
+      "selfDeceptions": [
+        "Assumes withholding information will end the search"
+      ],
+      "identityConflicts": [
+        "Protect a commitment, secret or reputation versus fears being falsely accused or correctly exposed"
+      ],
+      "moralLines": [],
+      "breakingPoints": [
+        "A choice that puts a valued commitment at risk."
+      ],
+      "virtues": [],
+      "publicMask": "",
+      "privateLogic": "Protect a commitment, secret or reputation",
+      "speechStyle": "",
+      "arcStart": "Pursues an existing goal using the available resources.",
+      "arcEnd": "Open: resulting circumstances and choices depend on the author's story.",
+      "coreLie": "",
+      "coreTruth": "",
+      "reputation": "",
+      "status": "Protect a commitment, secret or reputation",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storySparks": [
+    {
+      "id": "s1",
+      "title": "The Investigation - Starting Disruption",
+      "situation": "A contradiction or event cannot be reconciled with the accepted account.",
+      "stakes": "A wrong explanation would harm a person, relationship or future choice.",
+      "twist": "Evidence that appears to settle one question exposes a more important question.",
+      "urgency": "A deadline, loss of access or changing relationship makes delay costly.",
+      "threat": "Competing explanations and independent motives complicate discovery.",
+      "opportunity": "A fair connection between facts can change the direction of inquiry.",
+      "complication": "A useful witness has valid reasons to withhold some information.",
+      "clock": "A deadline, loss of access or changing relationship makes delay costly.",
+      "triggerEvent": "A contradiction or event cannot be reconciled with the accepted account.",
+      "initialImbalance": "The main characters cannot all obtain what they want under the existing conditions.",
+      "falseResolution": "An apparent answer or compromise changes the situation but leaves a decisive conflict unresolved.",
+      "reversalPotential": "Evidence that appears to settle one question exposes a more important question.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "aftertastes": [
+    {
+      "id": "a1",
+      "label": "Consequential and Open",
+      "note": "Make the central outcome tangible; leave its emotional meaning to the writer's direction.",
+      "emotionalResidue": "Satisfaction, tension or bittersweet uncertainty as the chosen genre warrants.",
+      "endingTexture": "Changed options or relationships shown through an action or image.",
+      "desiredAmbiguityLevel": "Resolve the central conflict while leaving selected consequences open.",
+      "readerQuestionLeftOpen": "What is owed to the truth?",
+      "lastImageFeeling": "A familiar motif acquires a new meaning.",
+      "readerReaction": "Feel the force of the decisive choice.",
+      "emotionalProfile": [
+        "Consequential",
+        "Reflective"
+      ],
+      "endingCharacteristics": [
+        "Concrete change",
+        "Earned outcome"
+      ],
+      "avoid": [
+        "Prescribed moral lesson",
+        "Replayed climax",
+        "Unmotivated reversal"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "a2",
+      "label": "Unsettling or Triumphant",
+      "note": "Optional alternate aftertaste; edit and select it to suit the story.",
+      "emotionalResidue": "A strong sense of victory, loss, wonder or unease; author chooses.",
+      "endingTexture": "A memorable consequence alters the characters' future.",
+      "desiredAmbiguityLevel": "Author chooses clear closure or meaningful ambiguity.",
+      "readerQuestionLeftOpen": "When is certainty dangerous?",
+      "lastImageFeeling": "A last image that evokes the cost or value of the central decision.",
+      "readerReaction": "Feel the chosen emotional payoff without being told what to believe.",
+      "emotionalProfile": [
+        "Bold",
+        "Variable"
+      ],
+      "endingCharacteristics": [
+        "Genre-faithful",
+        "Memorable"
+      ],
+      "avoid": [
+        "Forced redemption",
+        "Unresolved central choice"
+      ],
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "Conditional disclosure",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c2",
+      "relationshipType": "ally",
+      "tension": "The Investigator needs information that the Witness or Ally controls, but sharing entails a concrete risk.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears missing a consequential truth; Fears becoming implicated or misunderstood.",
+      "desire": "Find a defensible answer to the central question; Protect an independent interest while deciding what to disclose.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Investigator needs information that the Witness or Ally controls, but sharing entails a concrete risk.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "Trust may be gained, lost, or negotiated through actions instead of assurances.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r2",
+      "name": "Evidence and reputation",
+      "sourceCharacterID": "c1",
+      "targetCharacterID": "c3",
+      "relationshipType": "adversary",
+      "tension": "The Investigator wants a defensible account; the Person of Interest wants to protect a commitment, reputation or secret.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears missing a consequential truth; Fears being falsely accused or correctly exposed.",
+      "desire": "Find a defensible answer to the central question; Protect a commitment, secret or reputation.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Investigator wants a defensible account; the Person of Interest wants to protect a commitment, reputation or secret.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "A disclosure could clear one suspicion while exposing another conflict.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "r3",
+      "name": "Shared history",
+      "sourceCharacterID": "c2",
+      "targetCharacterID": "c3",
+      "relationshipType": "conflict",
+      "tension": "The Witness or Ally and Person of Interest may know different parts of the same history.",
+      "loyalty": "Choose what shared interest or prior bond might hold them together.",
+      "fear": "Fears becoming implicated or misunderstood; Fears being falsely accused or correctly exposed.",
+      "desire": "Protect an independent interest while deciding what to disclose; Protect a commitment, secret or reputation.",
+      "dependency": "Each holds a different resource or option that could change the other's outcome.",
+      "history": "Customize their previous connection, obligations or first encounter.",
+      "powerBalance": "Their ability to act or withhold cooperation changes with events.",
+      "resentment": "",
+      "misunderstanding": "They may misread what the other actually wants.",
+      "unspokenTruth": "",
+      "whatEachWantsFromTheOther": "The Witness or Ally and Person of Interest may know different parts of the same history.",
+      "whatWouldBreakIt": "A choice that sacrifices the other person's independent goal.",
+      "whatWouldTransformIt": "Their competing motives can make an apparent clue more complicated than it seems.",
+      "notes": "This is an initial relationship dynamic. Change its type, strength and history as needed.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "themeQuestions": [
+    {
+      "id": "t1",
+      "question": "What is owed to the truth?",
+      "coreTension": "Accuracy versus loyalty",
+      "valueConflict": "Accuracy versus loyalty",
+      "moralFaultLine": "Accuracy versus loyalty",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "t2",
+      "question": "When is certainty dangerous?",
+      "coreTension": "Evidence versus assumptions",
+      "valueConflict": "Evidence versus assumptions",
+      "moralFaultLine": "Evidence versus assumptions",
+      "endingTruth": "Open; explore competing answers through the events, not a required lesson.",
+      "notes": "Let the author choose what the story ultimately suggests.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m1",
+      "label": "Incomplete record",
+      "category": "object",
+      "meaning": "The limits of what is known",
+      "examples": [
+        "A missing detail",
+        "A contradiction in a record"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m2",
+      "label": "Closed door",
+      "category": "image",
+      "meaning": "Access and exclusion",
+      "examples": [
+        "A refused visit",
+        "An opening gained at a cost"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    },
+    {
+      "id": "m3",
+      "label": "Repeated account",
+      "category": "sound",
+      "meaning": "How perception changes",
+      "examples": [
+        "A changed explanation",
+        "A detail heard twice with new meaning"
+      ],
+      "notes": "Adapt to the era and world; vary meaning without forcing repetition.",
+      "fieldLevel": "literary",
+      "enabledFieldGroups": []
+    }
+  ],
+  "storyArcs": [
+    {
+      "id": "arc1",
+      "localProjectID": "arc-local",
+      "templateID": "A0000001-0000-0000-0000-000000000003",
+      "beats": [
+        {
+          "id": "b1",
+          "position": 0,
+          "role": "the_crime",
+          "label": "The Crime / Hook",
+          "details": "Set up one irresistible unanswered question and its human consequence."
+        },
+        {
+          "id": "b2",
+          "position": 1,
+          "role": "investigation_begins",
+          "label": "Investigation Begins",
+          "details": "The investigator chooses to seek an answer and incurs a cost."
+        },
+        {
+          "id": "b3",
+          "position": 2,
+          "role": "first_suspect",
+          "label": "First Suspect / Red Herring",
+          "details": "A credible explanation or person of interest appears, supported by fair clues."
+        },
+        {
+          "id": "b4",
+          "position": 3,
+          "role": "rising_tension",
+          "label": "Rising Tension",
+          "details": "Distinct encounters alter the evidence, access, and relationships."
+        },
+        {
+          "id": "b5",
+          "position": 4,
+          "role": "key_revelation",
+          "label": "Key Witness / Revelation",
+          "details": "A consequential discovery changes the hypothesis or whom to trust."
+        },
+        {
+          "id": "b6",
+          "position": 5,
+          "role": "false_solution",
+          "label": "False Solution",
+          "details": "A seductive partial answer leads to an action with consequences."
+        },
+        {
+          "id": "b7",
+          "position": 6,
+          "role": "real_clue",
+          "label": "Real Clue Surfaces",
+          "details": "A new connection makes the underlying truth demonstrable."
+        },
+        {
+          "id": "b8",
+          "position": 7,
+          "role": "confrontation",
+          "label": "Confrontation",
+          "details": "A decisive confrontation or disclosure establishes the answer and its cost."
+        },
+        {
+          "id": "b9",
+          "position": 8,
+          "role": "resolution",
+          "label": "Resolution / Reveal",
+          "details": "Show the changed situation and what remains genuinely unresolved."
+        }
+      ]
+    }
+  ],
+  "outlines": [],
+  "promptPacks": [
+    {
+      "localProjectID": "recipe-local",
+      "name": "The Investigation - Story Recipe",
+      "selectedCharacterIDs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "selectedStorySparkID": "s1",
+      "selectedAftertasteID": "a1",
+      "notes": "Ready-to-edit story recipe and Mystery shape; no pre-generated outline or manuscript. The author can change the shape or select the alternative aftertaste.",
+      "instructionBias": "Generate original plot events from the chosen setting and independent character goals. Give each movement a distinct cause, choice, consequence, and later payoff. Preserve the central archetype without copying a named work or prescribing the ending.",
+      "storyNonNegotiables": [
+        "Keep the central tension visible: Expose the truth, protect something endangered by disclosure, or find another way to act on what is learned.",
+        "Give the three roles independent goals and agency; allow changes made by the author.",
+        "A consequential decision must change the situation; avoid repeating the climax."
+      ],
+      "creativeDirection": {
+        "genre": "Mystery, detective fiction, thriller, drama",
+        "canonicalFictionalFacts": "A connected community or institution with visible rules, private relationships and incomplete information. The unanswered question may involve a crime, disappearance, family secret or ordinary contradiction.",
+        "tone": "Choose tone, pacing, and intensity to match the intended audience and genre.",
+        "originality": "high"
+      },
+      "includeProjectSetting": true,
+      "selectedRelationshipIDs": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "selectedThemeQuestionIDs": [
+        "t1",
+        "t2"
+      ],
+      "selectedMotifIDs": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    }
+  ]
+}
