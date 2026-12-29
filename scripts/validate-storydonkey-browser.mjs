@@ -12,7 +12,7 @@ const root = path.resolve('dist');
 const output = path.join(process.env.RUNNER_TEMP || tmpdir(), 'storydonkey-browser-layouts');
 await mkdir(output, { recursive: true });
 const profile = await mkdtemp(path.join(tmpdir(), 'sd-browser-'));
-const contentTypes = { '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const contentTypes = { '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 const routes = [
   ['ai-novel-writer-iphone', 'AI novel writer for iPhone and iPad'],
   ['how-to-outline-a-novel-with-ai', 'How to outline a novel with AI'],
@@ -37,7 +37,15 @@ const server = createServer(async (req, res) => {
     const local = path.resolve(root, '.' + pathname);
     if (!local.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
     const data = await readFile(local);
-    res.writeHead(200, { 'Content-Type': contentTypes[path.extname(local)] || 'application/octet-stream' }).end(data);
+    const contentType=contentTypes[path.extname(local)] || 'application/octet-stream';
+    if(path.extname(local)==='.mp4'){
+      // Chrome and iOS use byte ranges for seekable native MP4 playback.
+      const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+      if(range){const start=Number(range[1]);const end=Math.min(range[2]?Number(range[2]):data.length-1,data.length-1);if(start>end||start<0){res.writeHead(416,{'Content-Range':'bytes */'+data.length}).end();return;}
+        res.writeHead(206,{'Content-Type':contentType,'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${data.length}`,'Content-Length':end-start+1}).end(data.subarray(start,end+1));return;}
+      res.writeHead(200,{'Content-Type':contentType,'Accept-Ranges':'bytes','Content-Length':data.length}).end(data);return;
+    }
+    res.writeHead(200, { 'Content-Type': contentType }).end(data);
   } catch { res.writeHead(404).end(); }
 });
 await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
@@ -215,6 +223,32 @@ try {
       await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
     };
+    const tutorialVideoPath='/assets/storydonkey-recipes/recipe-import-tutorial.5c09ce14f4cb7f43.mp4';
+    const rangeResponse=await fetch(base+tutorialVideoPath,{headers:{Range:'bytes=0-1023'}});
+    assert.equal(rangeResponse.status,206);assert.equal(rangeResponse.headers.get('content-type'),'video/mp4');
+    assert.equal(rangeResponse.headers.get('content-range'),'bytes 0-1023/3534739');
+    assert.equal((await rangeResponse.arrayBuffer()).byteLength,1024);
+    await click('a[href="#how-to-import"]');
+    await until(async()=>await evaluate("location.hash==='#how-to-import'"),'tutorial jump from gallery hero');
+    const tutorial=await evaluate(`(()=>{const s=document.querySelector('#how-to-import'), v=s.querySelector('video'), steps=s.querySelector('.sd-recipe-tutorial-steps'),r=v.getBoundingClientRect(),t=steps.getBoundingClientRect();return {heading:s.querySelector('h2').textContent,video:{x:r.x,right:r.right,width:r.width,height:r.height,top:r.top,paused:v.paused,controls:v.controls,preload:v.preload,autoplay:v.autoplay,playsInline:v.playsInline,currentTime:v.currentTime},steps:{left:t.left,right:t.right,top:t.top},columns:getComputedStyle(s.querySelector('.sd-recipe-tutorial')).gridTemplateColumns,stepsCount:s.querySelectorAll('ol li').length,scrollWidth:document.documentElement.scrollWidth};})()`);
+    assert.equal(tutorial.heading,'How to Import a Story Recipe');assert.equal(tutorial.stepsCount,4);assert(tutorial.video.controls&&tutorial.video.playsInline&&tutorial.video.paused&&!tutorial.video.autoplay&&tutorial.video.currentTime===0&&tutorial.video.preload==='none');
+    assert(tutorial.scrollWidth<=width+1&&tutorial.video.x>=0&&tutorial.video.right<=width+1&&tutorial.steps.right<=width+1);
+    assert(Math.abs(tutorial.video.height/tutorial.video.width-16/9)<0.05);
+    assert(mobile?tutorial.steps.top>tutorial.video.top:tutorial.steps.left>tutorial.video.right);
+    await evaluate("document.querySelector('#how-to-import').scrollIntoView({block:'start'});true");await delay(150);
+    const tutorialShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-import-tutorial-'+view+'.png'),Buffer.from(tutorialShot.data,'base64'));
+    // The native video element must play from a real pointer interaction, not autoplay.
+    const videoXY=await evaluate("(()=>{const v=document.querySelector('#how-to-import video');v.scrollIntoView({block:'center'});const r=v.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:videoXY.x,y:videoXY.y,button:'left',clickCount:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:videoXY.x,y:videoXY.y,button:'left',clickCount:1});
+    await until(async()=>await evaluate("(()=>{const v=document.querySelector('#how-to-import video');return !v.paused&&v.currentTime>0&&v.readyState>=2})()"),'native tutorial playback');
+    const playback=await evaluate("(()=>{const v=document.querySelector('#how-to-import video');return {width:v.videoWidth,height:v.videoHeight,duration:v.duration,currentTime:v.currentTime,error:v.error}})()");
+    assert.equal(playback.width,1080);assert.equal(playback.height,1920);assert(playback.duration>38&&playback.duration<39&&!playback.error);
+    const playingShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-import-tutorial-'+view+'-playing.png'),Buffer.from(playingShot.data,'base64'));
+    await evaluate("document.querySelector('#how-to-import video').pause();true");
+    measurements.push({route:'storydonkey-recipes#how-to-import',view,tutorial,playback,range206:true});
     const copied=[];
     for(const key of ['quest','homecoming','forbidden-love','revenge','investigation','rise-fall','quest']){
       await click('[data-copy-recipe="'+key+'"]');

@@ -45,3 +45,19 @@
 .sd-recipe-card-body .sd-recipe-shape{font-size:13px;font-weight:700;color:#453c31;margin-top:auto}
 .sd-recipe-card-body .sd-recipe-copy{margin-top:0}
 @media(min-width:861px){.sd-recipe-cover{min-height:160px}}
+
+/* Import tutorial: native click-to-play video and equivalent written steps. */
+.sd-recipe-tutorial-jump{margin:12px 0}
+body.storydonkey-template .sd-recipe-tutorial-jump a{color:#f8f4ec;text-decoration:underline;text-underline-offset:4px;font-weight:800;display:inline-block;padding:8px 0;min-height:44px;box-sizing:border-box}
+body.storydonkey-template .sd-recipe-tutorial-jump a:hover,body.storydonkey-template .sd-recipe-tutorial-jump a:focus-visible{color:#e88a52}
+.sd-recipe-tutorial{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;margin:22px 0 28px}
+.sd-recipe-tutorial-video{min-width:0;margin:0}
+.sd-recipe-tutorial-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;box-sizing:border-box;border:2px solid #151515;background:#151515;box-shadow:5px 5px 0 #151515}
+.sd-recipe-tutorial-video figcaption{font-size:13px;line-height:1.5;margin:12px 0 0;color:#453c31}
+.sd-recipe-tutorial-steps{min-width:0;padding:24px;background:#f8f4ec;border:2px solid #151515;box-shadow:5px 5px 0 #151515}
+.sd-recipe-tutorial-steps h3{margin:0 0 18px;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.03em;text-transform:none}
+.sd-recipe-tutorial-steps .sd-recipe-steps{margin-top:0}
+.sd-recipe-tutorial-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+body.storydonkey-template .sd-recipe-tutorial-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 12px;border:2px solid #151515;font-size:14px;font-weight:800;text-decoration:none;box-sizing:border-box;line-height:1.3}
+body.storydonkey-template .sd-recipe-tutorial-actions a:hover,body.storydonkey-template .sd-recipe-tutorial-actions a:focus-visible{background:#e88a52;color:#151515}
+@media(max-width:720px){.sd-recipe-tutorial{grid-template-columns:1fr;gap:22px}.sd-recipe-tutorial-video{max-width:300px;margin-inline:auto;width:100%}.sd-recipe-tutorial-steps{padding:18px}.sd-recipe-tutorial-actions{flex-direction:column}.sd-recipe-tutorial-actions a{width:100%}}

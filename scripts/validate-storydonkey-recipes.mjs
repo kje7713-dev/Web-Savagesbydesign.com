@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { makeRecipe } from '../sbd-brutalist/assets/storydonkey-recipes/archetypes-v1.js';
 // Field types transcribed from released ProjectImportExportPayload.swift at 07b205778ae806ec8976b8edfd8afa397d0a675f.
 const contract={
@@ -254,6 +254,21 @@ function validate(raw,key){
 }
 const galleryHTML=await readFile(new URL('../dist/storydonkey-recipes/index.html',import.meta.url),'utf8');
 assert(galleryHTML.includes('/assets/storydonkey-recipes/archetypes-v1.js'));
+const tutorialFiles = [
+ ['recipe-import-tutorial.5c09ce14f4cb7f43.mp4','5c09ce14f4cb7f43a4ef0609bb99ac7ef3f3973907d33e6abec12a3021c7348c',3534739],
+ ['recipe-import-tutorial-poster.a1f6ca61d7d47e79b.jpg','a1f6ca61d7d47e79b7bbebb3fb9f890e033ab194cab4976299c5a302eeaaf7c4',64734]
+];
+for(const [filename,sha256,size] of tutorialFiles){
+ const asset=await readFile(new URL('../dist/assets/storydonkey-recipes/'+filename,import.meta.url));
+ assert.equal(asset.length,size);
+ assert.equal(createHash('sha256').update(asset).digest('hex'),sha256);
+ assert(galleryHTML.includes('/assets/storydonkey-recipes/'+filename));
+}
+const video=galleryHTML.match(/<video\b[^>]*>/)?.[0];
+assert(video&&/\bcontrols\b/.test(video)&&/\bplaysinline\b/.test(video)&&/preload="none"/.test(video)&&!/\bautoplay\b/.test(video));
+for(const text of ['href="#how-to-import"','id="import-title">How to Import a Story Recipe','38-second tutorial','Silent with on-screen captions','type="video/mp4"','Tap Validate','tap Import Project','href="#recipes"','https://apps.apple.com/us/app/id6761960007','standard credits'])assert(galleryHTML.includes(text),'missing tutorial text '+text);
+console.log('Exact approved tutorial and poster bytes, native click-to-play markup, and written import steps verified.');
+
 assert.deepEqual([...galleryHTML.matchAll(/data-copy-recipe="([^"]+)"/g)].map(m=>m[1]),Object.keys(shapes));
 for(const key of Object.keys(shapes)){
  const original=await readFile(new URL('../sbd-brutalist/assets/storydonkey-recipes/'+key+'.json',import.meta.url),'utf8');
