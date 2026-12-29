@@ -110,8 +110,18 @@ for (const route of searchRoutes) {
   }
   if (!sitemap.includes(`<loc>${canonical}</loc>`)) failures.push(`sitemap missing ${route}`);
 }
-// Recipe-to-book walkthrough: exact approved media and reachable cross-links.
+// Homepage discovery and canonical metadata for the primary product page.
 const landing = await readFile(path.join(distDir,'storydonkey','index.html'),'utf8');
+const home = await readFile(path.join(distDir,'index.html'),'utf8');
+const homeCard = home.match(/<section class="section card storydonkey-home-card"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+const homeFooter = home.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
+if (!homeCard.includes('href="/storydonkey/">Explore StoryDonkey</a>') || !homeFooter.includes('href="/storydonkey/">StoryDonkey</a>')) failures.push('Homepage product and footer links missing');
+for (const [label, pattern] of [
+  ['landing canonical', /<link rel="canonical" href="https:\/\/savagesbydesign\.com\/storydonkey\/">/g],
+  ['landing description', /<meta name="description" content="[^"]{80,180}">/g]
+]) if ([...landing.matchAll(pattern)].length !== 1) failures.push(label + ' should appear exactly once');
+if (!sitemap.includes('<loc>https://savagesbydesign.com/storydonkey/</loc>')) failures.push('sitemap missing landing');
+// Recipe-to-book walkthrough: exact approved media and reachable cross-links.
 const outlineGuide = await readFile(path.join(distDir,'how-to-outline-a-novel-with-ai','index.html'),'utf8');
 const walkthroughVideo = '/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4';
 const walkthroughPoster = '/assets/storydonkey-demo/recipe-to-book-poster.7082dba60859bcca.jpg';

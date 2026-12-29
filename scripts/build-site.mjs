@@ -23,6 +23,7 @@ const routes = {
   'storydonkey': {
     title: 'StoryDonkey — Savage by Design',
     bodyClass: 'storydonkey-template',
+    seoDescription: 'Write fiction on iPhone and iPad with StoryDonkey. Build a story recipe, outline and draft chapters with AI, read, listen and export EPUB. Free to start.',
     ogDescription: 'An AI-assisted fiction workspace that carries structure, context, and continuity from idea to finished story.',
     ogImage: 'https://savagesbydesign.com/assets/storydonkey-hero.jpg',
   },

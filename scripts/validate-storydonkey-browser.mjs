@@ -218,13 +218,19 @@ try {
     await writeFile(path.join(output,'recipe-gallery-'+view+'-second-row.png'),Buffer.from(secondRow.data,'base64'));
     // Browser permission API allows testing the genuine Clipboard API on loopback.
     await send('Browser.grantPermissions',{origin:base,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
-    const click=async selector=>{
+    const click=async (selector, input='mouse')=>{
       await evaluate("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'center',behavior:'instant'});true");
       let xy;
       await until(async()=>{xy=await evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");for(const r of b.getClientRects()){const x=r.x+r.width/2,y=r.y+r.height/2;if(x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&b.contains(document.elementFromPoint(x,y)))return {x,y};}return null;})()");return !!xy;},'visible hit target '+selector);
-      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:xy.x,y:xy.y});
-      await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
-      await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
+      if(input==='touch'){
+        console.log(JSON.stringify({selector,input,xy,viewport:await evaluate("({innerWidth,innerHeight,scrollWidth:document.documentElement.scrollWidth,scale:visualViewport.scale,offsetLeft:visualViewport.offsetLeft,offsetTop:visualViewport.offsetTop})")}));
+        await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:xy.x,y:xy.y}]});
+        await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      }else{
+        await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:xy.x,y:xy.y});
+        await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
+        await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
+      }
     };
     const tutorialVideoPath='/assets/storydonkey-recipes/recipe-import-tutorial.3bdbf24781c0667a.mp4';
     const rangeResponse=await fetch(base+tutorialVideoPath,{headers:{Range:'bytes=0-1023'}});
@@ -324,6 +330,40 @@ try {
     const walkStepsShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-to-book-'+view+'-steps.png'),Buffer.from(walkStepsShot.data,'base64'));
     measurements.push({route:'storydonkey#recipe-to-book',view,walkthrough,playback:walkthroughPlayback,range206:true,contrast:walkthroughContrast,outlineJump:true,heroJump:true});
+
+    // The public homepage and shared footer now provide direct discoverability.
+    const homeURL=base+'/';
+    await send('Page.navigate',{url:homeURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(homeURL)+" && document.readyState === 'complete'"),'homepage product discovery');
+    await evaluate("document.querySelector('.storydonkey-home-card').scrollIntoView({block:'center',behavior:'instant'});true");
+    const homeCard=await evaluate(`(()=>{const c=document.querySelector('.storydonkey-home-card'),a=c.querySelector('a'),cr=c.getBoundingClientRect(),ar=a.getBoundingClientRect(),heading=c.querySelector('h2');return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:heading.textContent.trim(),href:a.getAttribute('href'),card:{x:cr.x,right:cr.right},link:{x:ar.x,right:ar.right,height:ar.height},footerHref:document.querySelector('.site-footer a[href="/storydonkey/"]').getAttribute('href'),textClipped:[...c.querySelectorAll('p,h2,a')].some(el=>{const r=document.createRange();r.selectNodeContents(el);return [...r.getClientRects()].some(b=>b.width>0&&(b.x<0||b.right>innerWidth+1));})};})()`);
+    assert.equal(homeCard.width,width,'homepage effective viewport');
+    assert(homeCard.scrollWidth<=width+1,'homepage horizontal overflow');
+    assert.equal(homeCard.heading,'StoryDonkey');
+    assert.equal(homeCard.href,'/storydonkey/');assert.equal(homeCard.footerHref,'/storydonkey/');
+    assert(homeCard.card.x>=0&&homeCard.card.right<=width+1&&homeCard.link.x>=0&&homeCard.link.right<=width+1&&homeCard.link.height>=44&&!homeCard.textClipped,'homepage product CTA layout/touch size');
+    const homeContrast=await evaluate(contrastExpression('.storydonkey-home-card a,.site-footer a[href="/storydonkey/"]'));
+    verifyContrast(homeContrast,'homepage StoryDonkey links');
+    const homeShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-home-card-'+view+'.png'),Buffer.from(homeShot.data,'base64'));
+    if(mobile)await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+    await click('.storydonkey-home-card a',mobile?'touch':'mouse');
+    try{
+      await until(async()=>await evaluate("location.pathname === '/storydonkey/'"),'homepage CTA navigates to StoryDonkey path');
+      await until(async()=>await evaluate("document.readyState === 'complete' && !!document.querySelector('.storydonkey-hero')"),'StoryDonkey page ready from homepage CTA');
+    }catch(error){ console.log('Homepage click state: '+JSON.stringify(await evaluate("({href:location.href,readyState:document.readyState,scale:visualViewport.scale})")));throw error; }
+    const meta=await evaluate("(()=>({canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),description:[...document.querySelectorAll('meta[name=description]')].map(x=>x.content)}))()");
+    assert.deepEqual(meta.canonical,['https://savagesbydesign.com/storydonkey/']);
+    assert.equal(meta.description.length,1);assert(meta.description[0].includes('iPhone and iPad')&&meta.description[0].includes('export EPUB'));
+    await send('Page.navigate',{url:homeURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(homeURL)+" && document.readyState === 'complete'"),'homepage footer discovery');
+    await click('.site-footer a[href="/storydonkey/"]',mobile?'touch':'mouse');
+    try{
+      await until(async()=>await evaluate("location.pathname === '/storydonkey/'"),'footer link navigates to StoryDonkey path');
+      await until(async()=>await evaluate("document.readyState === 'complete' && !!document.querySelector('.storydonkey-hero')"),'StoryDonkey page ready from footer');
+    }catch(error){ console.log('Footer click state: '+JSON.stringify(await evaluate("({href:location.href,readyState:document.readyState,scale:visualViewport.scale})")));throw error; }
+    if(mobile)await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+    measurements.push({route:'homepage -> storydonkey',view,homeCard,meta,contrast:homeContrast,homeClick:true,footerClick:true});
 
     const kitURL=base+'/storydonkey/#story-starter';
     const kitNav=await send('Page.navigate',{url:kitURL});
