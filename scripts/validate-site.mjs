@@ -110,6 +110,26 @@ for (const route of searchRoutes) {
   }
   if (!sitemap.includes(`<loc>${canonical}</loc>`)) failures.push(`sitemap missing ${route}`);
 }
+// Recipe-to-book walkthrough: exact approved media and reachable cross-links.
+const landing = await readFile(path.join(distDir,'storydonkey','index.html'),'utf8');
+const outlineGuide = await readFile(path.join(distDir,'how-to-outline-a-novel-with-ai','index.html'),'utf8');
+const walkthroughVideo = '/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4';
+const walkthroughPoster = '/assets/storydonkey-demo/recipe-to-book-poster.7082dba60859bcca.jpg';
+for (const [url, size, hash] of [
+  [walkthroughVideo,12727287,'2816062d7cfb9761b9ba8b587da96c00b4110c53b9697b2f105b4a70f068c33c'],
+  [walkthroughPoster,44706,'7082dba60859bccaec08c01b3748eba5431aaac5911cafbde3b0e54614d36817']
+]) {
+  const bytes=await readFile(path.join(distDir,url.slice(1)));
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==hash)failures.push('Walkthrough asset differs from approved bytes: '+url);
+  if(!landing.includes(url))failures.push('Landing missing walkthrough asset '+url);
+}
+const player=landing.match(/<section class="storydonkey-walkthrough" id="recipe-to-book"[\s\S]*?<\/section>/)?.[0] ?? '';
+const video=player.match(/<video\b[^>]*>/)?.[0]??'';
+if(!/\bcontrols\b/.test(video)||!/\bplaysinline\b/.test(video)||!/preload="none"/.test(video)||/\bautoplay\b/.test(video))failures.push('Walkthrough video not click-to-play');
+for(const expected of ['From recipe to book.','Silent with on-screen captions','type="video/mp4"','Make the Outline','standard credits','href="/storydonkey-recipes/"','href="/storydonkey-recipes/#how-to-import"','https://apps.apple.com/us/app/id6761960007'])if(!player.includes(expected))failures.push('Walkthrough missing '+expected);
+if(!landing.includes('href="#recipe-to-book"'))failures.push('Landing missing walkthrough jump link');
+const recipeAdvice=outlineGuide.match(/<p class="sd-guide-recipe-links">[\s\S]*?<\/p>/)?.[0]??'';
+for(const expected of ['href="/storydonkey-recipes/"','href="/storydonkey/#recipe-to-book"'])if(!recipeAdvice.includes(expected))failures.push('Outline recipe advice missing '+expected);
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join('\n'));
   process.exit(1);

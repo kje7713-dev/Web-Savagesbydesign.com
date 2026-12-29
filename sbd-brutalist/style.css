@@ -655,3 +655,27 @@ body.storydonkey-template #story-starter a{color:#eee8dc;border-color:#eee8dc}
 body.storydonkey-template #story-starter a:hover,body.storydonkey-template #story-starter a:focus-visible{background:#eee8dc;color:#151515}
 body.storydonkey-template #story-starter a:focus-visible,body.storydonkey-guide-template .site-footer a:focus-visible{outline:3px solid #e88a52;outline-offset:4px}
 body.storydonkey-template #story-starter .storydonkey-note{color:#d6cfc4}
+
+/* Recipe-to-book walkthrough on the StoryDonkey landing page. */
+.storydonkey-walkthrough{background:#eee8dc;color:#151515;border-bottom:4px solid #151515;padding:clamp(42px,7vw,84px) 0}
+.storydonkey-walkthrough .kicker{color:#913a1f;font-weight:900;opacity:1}
+.storydonkey-walkthrough h2{font-size:clamp(33px,6vw,66px);line-height:1.04;letter-spacing:-.04em;text-transform:none;margin:0 0 20px}
+.storydonkey-walkthrough-intro{font-size:clamp(17px,2vw,21px);max-width:70ch;line-height:1.55;margin:0 0 26px}
+.storydonkey-walkthrough-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.storydonkey-walkthrough-video{min-width:0;margin:0}
+.storydonkey-walkthrough-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;box-sizing:border-box;border:2px solid #151515;background:#151515;box-shadow:5px 5px 0 #151515}
+.storydonkey-walkthrough-video figcaption{font-size:13px;line-height:1.5;margin:12px 0 0;color:#453c31}
+.storydonkey-walkthrough-steps{min-width:0;padding:24px;background:#f8f4ec;border:2px solid #151515;box-shadow:5px 5px 0 #151515}
+.storydonkey-walkthrough-steps h3{font-size:clamp(22px,3vw,30px);margin:0 0 18px;line-height:1.15;letter-spacing:-.03em;text-transform:none}
+.storydonkey-walkthrough-steps ol{padding-left:1.35em;margin:0;line-height:1.55}
+.storydonkey-walkthrough-steps li{padding-left:3px;margin-bottom:14px}
+.storydonkey-walkthrough-steps li::marker{font-weight:900;color:#913a1f}
+.storydonkey-walkthrough-note,.sd-guide-recipe-links{background:#e7dfd0;border-left:4px solid #c8532c;padding:14px;line-height:1.5}
+.storydonkey-walkthrough-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+body.storydonkey-template .storydonkey-walkthrough-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 12px;border:2px solid #151515;font-weight:800;font-size:14px;text-decoration:none;box-sizing:border-box;line-height:1.3}
+body.storydonkey-template .storydonkey-walkthrough-actions a:hover,body.storydonkey-template .storydonkey-walkthrough-actions a:focus-visible{background:#e88a52;color:#151515}
+.storydonkey-walkthrough-import-link{font-size:14px;line-height:1.45;margin:15px 0 0}
+body.storydonkey-template .storydonkey-walkthrough-jump a{color:#f8f4ec;text-decoration:underline;text-underline-offset:4px;font-weight:800;display:inline-flex;align-items:center;min-height:44px}
+body.storydonkey-template .storydonkey-walkthrough-jump a:hover{color:#e88a52;background:transparent}
+body.storydonkey-template .storydonkey-walkthrough a:focus-visible,body.storydonkey-template .storydonkey-walkthrough-jump a:focus-visible{outline:3px solid #c8532c;outline-offset:4px}
+@media(max-width:720px){.storydonkey-walkthrough-grid{grid-template-columns:1fr;gap:22px}.storydonkey-walkthrough-video{max-width:300px;margin-inline:auto;width:100%}.storydonkey-walkthrough-steps{padding:18px}.storydonkey-walkthrough-actions{flex-direction:column}.storydonkey-walkthrough-actions a{width:100%}}

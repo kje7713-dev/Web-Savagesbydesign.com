@@ -212,6 +212,29 @@ jobs:
             echo 'Tutorial MP4 failed MIME/range verification' >&2
             failures=$((failures + 1))
           fi
+          # Verify the landing's approved full walkthrough and outline-guide links.
+          grep -Fq 'From recipe to book.' "$temp_dir/storydonkey.body" || failures=$((failures + 1))
+          grep -Fq 'href="/storydonkey/#recipe-to-book"' "$temp_dir/how-to-outline-a-novel-with-ai.body" || failures=$((failures + 1))
+          grep -Fq 'href="/storydonkey-recipes/"' "$temp_dir/how-to-outline-a-novel-with-ai.body" || failures=$((failures + 1))
+          for asset in recipe-to-book.2816062d7cfb9761.mp4 recipe-to-book-poster.7082dba60859bcca.jpg; do
+            url="/assets/storydonkey-demo/$asset"
+            file="$temp_dir/$asset"
+            status="$(curl --silent --show-error --location --retry 2 --max-time 60 -o "$file" -w '%{http_code}' "https://savagesbydesign.com$url")"
+            if [ "$status" = 200 ] && cmp -s "$file" "dist$url"; then
+              printf 'Walkthrough asset %s: 200 exact bytes\n' "$url"
+            else
+              printf 'Walkthrough asset %s: failed production byte check\n' "$url" >&2
+              failures=$((failures + 1))
+            fi
+          done
+          walkthrough_range="$temp_dir/walkthrough.range"
+          walkthrough_status="$(curl --silent --show-error --location --retry 2 --max-time 30 --range 0-1023 -o "$walkthrough_range" -w '%{http_code} %{content_type}' 'https://savagesbydesign.com/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4')"
+          if [ "$walkthrough_status" = '206 video/mp4' ] && [ "$(wc -c < "$walkthrough_range")" -eq 1024 ] && cmp -n 1024 "$walkthrough_range" dist/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4; then
+            echo 'Walkthrough MP4 MIME and seekable range verified'
+          else
+            echo 'Walkthrough MP4 failed MIME/range verification' >&2
+            failures=$((failures + 1))
+          fi
           sitemap_body="$temp_dir/sitemap.xml"
           sitemap_status="$(curl --silent --show-error --location --retry 2 --max-time 30 \
             -o "$sitemap_body" -w '%{http_code}' "https://savagesbydesign.com/sitemap.xml?static-cutover=$GITHUB_SHA")"

@@ -219,7 +219,10 @@ try {
     // Browser permission API allows testing the genuine Clipboard API on loopback.
     await send('Browser.grantPermissions',{origin:base,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
     const click=async selector=>{
-      const xy=await evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()");
+      await evaluate("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'center',behavior:'instant'});true");
+      let xy;
+      await until(async()=>{xy=await evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");for(const r of b.getClientRects()){const x=r.x+r.width/2,y=r.y+r.height/2;if(x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&b.contains(document.elementFromPoint(x,y)))return {x,y};}return null;})()");return !!xy;},'visible hit target '+selector);
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:xy.x,y:xy.y});
       await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
     };
@@ -276,6 +279,51 @@ try {
     const noCSSShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'recipe-gallery-'+view+'-no-css.png'),Buffer.from(noCSSShot.data,'base64'));
     measurements.push({route:'storydonkey-recipes',view,clipboard:true,manualFallback:true,staleCache:styleProof,noCSS,...gallery});
+
+    // Exercise the new walkthrough from the outline guide and landing-page hero.
+    const walkthroughVideoPath='/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4';
+    const walkthroughRange=await fetch(base+walkthroughVideoPath,{headers:{Range:'bytes=0-1023'}});
+    assert.equal(walkthroughRange.status,206);assert.equal(walkthroughRange.headers.get('content-type'),'video/mp4');
+    assert.equal(walkthroughRange.headers.get('content-range'),'bytes 0-1023/12727287');
+    assert.equal((await walkthroughRange.arrayBuffer()).byteLength,1024);
+    const outlineURL=base+'/how-to-outline-a-novel-with-ai/';
+    await send('Page.navigate',{url:outlineURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(outlineURL)+" && document.readyState === 'complete'"),'outline guide recipe links');
+    assert.equal(await evaluate("document.querySelector('.sd-guide-recipe-links a:first-of-type').getAttribute('href')"),'/storydonkey-recipes/');
+    await click('.sd-guide-recipe-links a[href="/storydonkey/#recipe-to-book"]');
+    const walkthroughURL=base+'/storydonkey/#recipe-to-book';
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(walkthroughURL)+" && document.readyState === 'complete'"),'outline link opens walkthrough');
+    const landingURL=base+'/storydonkey/';
+    await send('Page.navigate',{url:landingURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(landingURL)+" && document.readyState === 'complete'"),'landing hero walkthrough link');
+    assert.equal(await evaluate("document.querySelector('.storydonkey-hero .btn-primary').getAttribute('href')"),'https://apps.apple.com/us/app/id6761960007');
+    assert.equal(await evaluate("document.querySelector('.storydonkey-hero a[href=\"/storydonkey-recipes/\"]')?.getAttribute('href')"),'/storydonkey-recipes/');
+    await click('.storydonkey-walkthrough-jump a');
+    await until(async()=>await evaluate("location.hash === '#recipe-to-book'"),'landing hero opens walkthrough');
+    const walkthrough=await evaluate(`(()=>{const s=document.querySelector('#recipe-to-book'),v=s.querySelector('video'),steps=s.querySelector('.storydonkey-walkthrough-steps'),r=v.getBoundingClientRect(),t=steps.getBoundingClientRect();return {heading:s.querySelector('h2').textContent,video:{x:r.x,right:r.right,width:r.width,height:r.height,top:r.top,paused:v.paused,controls:v.controls,preload:v.preload,autoplay:v.autoplay,playsInline:v.playsInline,currentTime:v.currentTime},steps:{left:t.left,right:t.right,top:t.top},stepsCount:s.querySelectorAll('ol li').length,scrollWidth:document.documentElement.scrollWidth};})()`);
+    assert.equal(walkthrough.heading,'From recipe to book.');assert.equal(walkthrough.stepsCount,6);assert(walkthrough.video.controls&&walkthrough.video.playsInline&&walkthrough.video.paused&&!walkthrough.video.autoplay&&walkthrough.video.currentTime===0&&walkthrough.video.preload==='none');
+    assert(walkthrough.scrollWidth<=width+1&&walkthrough.video.x>=0&&walkthrough.video.right<=width+1&&walkthrough.steps.right<=width+1);
+    assert(Math.abs(walkthrough.video.height/walkthrough.video.width-16/9)<0.05);
+    assert(mobile?walkthrough.steps.top>walkthrough.video.top:walkthrough.steps.left>walkthrough.video.right);
+    const walkthroughContrast=await evaluate(contrastExpression('.storydonkey-walkthrough a,.storydonkey-walkthrough-jump a'));
+    verifyContrast(walkthroughContrast,'recipe-to-book walkthrough');
+    await evaluate("document.querySelector('#recipe-to-book').scrollIntoView({block:'start'});true");await delay(150);
+    const walkthroughShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-to-book-'+view+'.png'),Buffer.from(walkthroughShot.data,'base64'));
+    const walkthroughXY=await evaluate("(()=>{const v=document.querySelector('#recipe-to-book video');v.scrollIntoView({block:'center'});const r=v.getBoundingClientRect();return {x:r.x+27,y:r.bottom-51}})()");
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:walkthroughXY.x,y:walkthroughXY.y});
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',x:walkthroughXY.x,y:walkthroughXY.y,button:'left',clickCount:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:walkthroughXY.x,y:walkthroughXY.y,button:'left',clickCount:1});
+    await until(async()=>await evaluate("(()=>{const v=document.querySelector('#recipe-to-book video');return !v.paused&&v.currentTime>0&&v.readyState>=2})()"),'native walkthrough playback');
+    const walkthroughPlayback=await evaluate("(()=>{const v=document.querySelector('#recipe-to-book video');return {width:v.videoWidth,height:v.videoHeight,duration:v.duration,currentTime:v.currentTime,error:v.error}})()");
+    assert.equal(walkthroughPlayback.width,1080);assert.equal(walkthroughPlayback.height,1920);assert(Math.abs(walkthroughPlayback.duration-135.533333)<0.05&&!walkthroughPlayback.error);
+    const walkPlayingShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-to-book-'+view+'-playing.png'),Buffer.from(walkPlayingShot.data,'base64'));
+    await evaluate("document.querySelector('#recipe-to-book video').pause();true");
+    await evaluate("document.querySelector('.storydonkey-walkthrough-steps').scrollIntoView({block:'start'});true");await delay(150);
+    const walkStepsShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'recipe-to-book-'+view+'-steps.png'),Buffer.from(walkStepsShot.data,'base64'));
+    measurements.push({route:'storydonkey#recipe-to-book',view,walkthrough,playback:walkthroughPlayback,range206:true,contrast:walkthroughContrast,outlineJump:true,heroJump:true});
 
     const kitURL=base+'/storydonkey/#story-starter';
     const kitNav=await send('Page.navigate',{url:kitURL});
