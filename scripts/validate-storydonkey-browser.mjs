@@ -219,7 +219,10 @@ try {
     // Browser permission API allows testing the genuine Clipboard API on loopback.
     await send('Browser.grantPermissions',{origin:base,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
     const click=async selector=>{
-      const xy=await evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()");
+      await evaluate("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'center',behavior:'instant'});true");
+      let xy;
+      await until(async()=>{xy=await evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");for(const r of b.getClientRects()){const x=r.x+r.width/2,y=r.y+r.height/2;if(x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&b.contains(document.elementFromPoint(x,y)))return {x,y};}return null;})()");return !!xy;},'visible hit target '+selector);
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:xy.x,y:xy.y});
       await send('Input.dispatchMouseEvent',{type:'mousePressed',x:xy.x,y:xy.y,button:'left',clickCount:1});
       await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:xy.x,y:xy.y,button:'left',clickCount:1});
     };
