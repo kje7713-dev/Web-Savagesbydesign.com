@@ -213,6 +213,8 @@ jobs:
             failures=$((failures + 1))
           fi
           # Verify the landing's approved full walkthrough and outline-guide links.
+          grep -Fq 'That story you keep thinking about?' "$temp_dir/storydonkey.body" || failures=$((failures + 1))
+          grep -Fq 'Try StoryDonkey free' "$temp_dir/storydonkey.body" || failures=$((failures + 1))
           grep -Fq 'From recipe to book.' "$temp_dir/storydonkey.body" || failures=$((failures + 1))
           grep -Fq 'href="/storydonkey/#recipe-to-book"' "$temp_dir/how-to-outline-a-novel-with-ai.body" || failures=$((failures + 1))
           grep -Fq 'href="/storydonkey-recipes/"' "$temp_dir/how-to-outline-a-novel-with-ai.body" || failures=$((failures + 1))

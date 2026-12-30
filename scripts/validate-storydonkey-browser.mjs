@@ -54,7 +54,8 @@ const chrome = spawn(process.env.CHROME_BIN || 'google-chrome', [
   '--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu',
   '--disable-background-networking', '--remote-debugging-port=0',
   '--user-data-dir=' + profile, 'about:blank',
-], { stdio: ['ignore', 'ignore', 'pipe'] });
+], { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
+const chromeExited = new Promise(resolve => chrome.once('close', resolve));
 let chromeError = '';
 chrome.stderr.on('data', chunk => { chromeError = (chromeError + chunk).slice(-4000); });
 let launchError;
@@ -84,22 +85,45 @@ async function until(predicate, label) {
   }
   throw new Error('Timed out: ' + label);
 }
+// Only browser startup has the longer window. Page and playback assertions
+// retain their original deadlines. Poll readiness, never retry launching Chrome.
+async function waitForDevTools() {
+  const deadline = Date.now() + 45000;
+  while (Date.now() < deadline) {
+    if (launchError) throw launchError;
+    if (chrome.exitCode !== null || chrome.signalCode !== null) throw new Error('Chrome exited before DevTools readiness: ' + chromeError);
+    try {
+      const port = Number((await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]);
+      if (Number.isInteger(port) && port > 0 && port <= 65535) {
+        const response = await fetch('http://127.0.0.1:' + port + '/json/version', { redirect: 'error', signal: AbortSignal.timeout(1000) });
+        if (response.ok) {
+          const info = await response.json();
+          if (typeof info.webSocketDebuggerUrl === 'string' && info.webSocketDebuggerUrl.startsWith('ws://127.0.0.1:' + port + '/')) return port;
+        }
+      }
+    } catch { /* Chrome may still be writing the file or opening its loopback port. */ }
+    await delay(200);
+  }
+  throw new Error('Timed out after 45s waiting for Chrome DevTools readiness. Chrome stderr tail: ' + (chromeError || '(none)'));
+}
+// Chrome is spawned in its own Linux process group; terminate all children,
+// including a browser that never opened the DevTools socket.
+function signalChromeGroup(signal) {
+  if (!Number.isInteger(chrome.pid) || chrome.pid <= 0) return;
+  try { process.kill(-chrome.pid, signal); }
+  catch (error) { if (error.code !== 'ESRCH') throw error; }
+}
 const measurements = [];
 try {
-  let port;
-  await until(async () => {
-    if (launchError) throw launchError;
-    if (chrome.exitCode !== null) throw new Error('Chrome exited: ' + chromeError);
-    try { port = +(await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; return port > 0; }
-    catch { return false; }
-  }, 'Chrome DevTools port');
-  const targetResponse = await fetch('http://127.0.0.1:' + port + '/json/new?about%3Ablank', { method: 'PUT' });
+  const port = await waitForDevTools();
+  const targetResponse = await fetch('http://127.0.0.1:' + port + '/json/new?about%3Ablank', { method: 'PUT', redirect: 'error', signal: AbortSignal.timeout(10000) });
   assert(targetResponse.ok, 'Could not create browser test page');
   const target = await targetResponse.json();
   socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
-    socket.addEventListener('open', resolve, { once: true });
-    socket.addEventListener('error', reject, { once: true });
+    const timeout = setTimeout(() => reject(new Error('Timed out opening Chrome DevTools WebSocket')), 10000);
+    socket.addEventListener('open', () => { clearTimeout(timeout); resolve(); }, { once: true });
+    socket.addEventListener('error', error => { clearTimeout(timeout); reject(error); }, { once: true });
   });
   socket.addEventListener('message', event => {
     const message = JSON.parse(event.data);
@@ -120,6 +144,23 @@ try {
     assert(items.every(item => item.ratio >= 4.5), route + ' insufficient link contrast: ' + JSON.stringify(items.filter(item => item.ratio < 4.5)));
   }
 
+  async function verifySalesHero(view,width,height,mobile) {
+    const sales=await evaluate(`(()=>{const hero=document.querySelector('.storydonkey-sales-hero'),cta=hero.querySelector('.btn-primary'),note=hero.querySelector('.storydonkey-note'),proof=hero.querySelector('.storydonkey-sales-proof img'),rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,bottom:r.bottom,height:r.height,width:r.width}},sections=[...document.querySelectorAll('.storydonkey-page > section')];const outside=[...hero.querySelectorAll('h1,p,a,figure')].filter(e=>{const r=rect(e);return r.width>0&&(r.x<0||r.right>innerWidth+1)}).map(e=>e.textContent.trim().slice(0,60));return {viewportWidth:innerWidth,viewportHeight:innerHeight,heading:hero.querySelector('h1').textContent.trim(),kicker:hero.querySelector('.kicker').textContent.trim(),cta:rect(cta),ctaText:cta.textContent.trim(),ctaHref:cta.getAttribute('href'),note:rect(note),noteText:note.textContent.trim(),proof:rect(proof),proofLoaded:proof.complete&&proof.naturalWidth===720,scrollWidth:document.documentElement.scrollWidth,outside,links:[...hero.querySelectorAll('.storydonkey-sales-links a')].map(a=>({href:a.getAttribute('href'),height:rect(a).height})),primaryColor:getComputedStyle(cta).color,priceBeforeWalkthrough:sections.indexOf(document.querySelector('.storydonkey-beta'))<sections.indexOf(document.querySelector('#recipe-to-book')),proofBeforeWalkthrough:sections.indexOf(hero)<sections.indexOf(document.querySelector('#recipe-to-book')),canonical:document.querySelector('link[rel=canonical]').href};})()`);
+    assert.equal(sales.viewportWidth,width);assert.equal(sales.viewportHeight,height);
+    assert.equal(sales.heading,'What if you finally wrote it?');assert.equal(sales.kicker,'That story you keep thinking about?');
+    assert.equal(sales.ctaText,'Try StoryDonkey free');assert.equal(sales.ctaHref,'https://apps.apple.com/us/app/id6761960007');assert(sales.cta.height>=44&&sales.cta.top>=0&&sales.cta.bottom<=height);
+    assert(sales.note.bottom<=height&&sales.noteText.includes('10 introductory credits for new accounts.')&&sales.noteText.includes('No subscription.')&&sales.noteText.includes('Optional one-time credit packs.'));
+    assert(sales.proofLoaded&&sales.outside.length===0&&sales.scrollWidth<=width+1);
+    assert(sales.priceBeforeWalkthrough&&sales.proofBeforeWalkthrough&&sales.canonical==='https://savagesbydesign.com/storydonkey/');
+    assert.deepEqual(sales.links.map(a=>a.href),['#how-it-works','/storydonkey-recipes/','#recipe-to-book']);assert(sales.links.every(a=>a.height>=44));
+    assert(mobile?sales.proof.top>sales.cta.bottom:sales.proof.x>sales.cta.right);
+    const salesContrast=await evaluate(contrastExpression('.storydonkey-sales-hero .btn-primary,.storydonkey-sales-links a'));
+    verifyContrast(salesContrast,'StoryDonkey sales hero');
+    verifyContrast(await evaluate(contrastExpression('.site-footer a')),'StoryDonkey landing footer');
+    const salesShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-sales-'+view+'-hero.png'),Buffer.from(salesShot.data,'base64'));
+    return {sales,salesContrast};
+  }
   for (const [view, width, height, mobile] of [['desktop', 1440, 900, false], ['mobile', 390, 844, true]]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, mobile, deviceScaleFactor: 1, screenWidth: width, screenHeight: height });
     for (const [route, heading] of routes) {
@@ -304,14 +345,26 @@ try {
     await until(async()=>await evaluate("location.href === "+JSON.stringify(landingURL)+" && document.readyState === 'complete'"),'landing hero walkthrough link');
     assert.equal(await evaluate("document.querySelector('.storydonkey-hero .btn-primary').getAttribute('href')"),'https://apps.apple.com/us/app/id6761960007');
     assert.equal(await evaluate("document.querySelector('.storydonkey-hero a[href=\"/storydonkey-recipes/\"]')?.getAttribute('href')"),'/storydonkey-recipes/');
-    await click('.storydonkey-walkthrough-jump a');
+    const {sales,salesContrast}=await verifySalesHero(view,width,height,mobile);
+    await evaluate("document.querySelector('.storydonkey-sales-proof').scrollIntoView({block:'center'});true");await delay(150);
+    const salesProofShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-sales-'+view+'-proof.png'),Buffer.from(salesProofShot.data,'base64'));
+    await evaluate("document.querySelector('.storydonkey-beta').scrollIntoView({block:'start'});true");await delay(150);
+    const pricePacks=await evaluate(`[...document.querySelectorAll('.storydonkey-price-packs div')].map(d=>({credits:d.querySelector('dt').textContent,price:d.querySelector('dd').textContent,width:d.getBoundingClientRect().width,right:d.getBoundingClientRect().right}))`);
+    assert.deepEqual(pricePacks.map(d=>[d.credits,d.price]),[['20 credits','$0.99'],['60 credits','$2.99'],['150 credits','$6.99'],['400 credits','$16.99']]);assert(pricePacks.every(d=>d.width>0&&d.right<=width+1));
+    verifyContrast(await evaluate(contrastExpression('.storydonkey-sales-pricing .btn')),'StoryDonkey pricing CTA');
+    const salesPriceShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-sales-'+view+'-pricing.png'),Buffer.from(salesPriceShot.data,'base64'));
+    measurements.push({route:'storydonkey-sales',view,sales,contrast:salesContrast});
+    await evaluate("scrollTo(0,0);true");
+    await click('.storydonkey-sales-links a[href="#recipe-to-book"]');
     await until(async()=>await evaluate("location.hash === '#recipe-to-book'"),'landing hero opens walkthrough');
     const walkthrough=await evaluate(`(()=>{const s=document.querySelector('#recipe-to-book'),v=s.querySelector('video'),steps=s.querySelector('.storydonkey-walkthrough-steps'),r=v.getBoundingClientRect(),t=steps.getBoundingClientRect();return {heading:s.querySelector('h2').textContent,video:{x:r.x,right:r.right,width:r.width,height:r.height,top:r.top,paused:v.paused,controls:v.controls,preload:v.preload,autoplay:v.autoplay,playsInline:v.playsInline,currentTime:v.currentTime},steps:{left:t.left,right:t.right,top:t.top},stepsCount:s.querySelectorAll('ol li').length,scrollWidth:document.documentElement.scrollWidth};})()`);
     assert.equal(walkthrough.heading,'From recipe to book.');assert.equal(walkthrough.stepsCount,6);assert(walkthrough.video.controls&&walkthrough.video.playsInline&&walkthrough.video.paused&&!walkthrough.video.autoplay&&walkthrough.video.currentTime===0&&walkthrough.video.preload==='none');
     assert(walkthrough.scrollWidth<=width+1&&walkthrough.video.x>=0&&walkthrough.video.right<=width+1&&walkthrough.steps.right<=width+1);
     assert(Math.abs(walkthrough.video.height/walkthrough.video.width-16/9)<0.05);
     assert(mobile?walkthrough.steps.top>walkthrough.video.top:walkthrough.steps.left>walkthrough.video.right);
-    const walkthroughContrast=await evaluate(contrastExpression('.storydonkey-walkthrough a,.storydonkey-walkthrough-jump a'));
+    const walkthroughContrast=await evaluate(contrastExpression('.storydonkey-walkthrough a,.storydonkey-sales-links a'));
     verifyContrast(walkthroughContrast,'recipe-to-book walkthrough');
     await evaluate("document.querySelector('#recipe-to-book').scrollIntoView({block:'start'});true");await delay(150);
     const walkthroughShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
@@ -377,14 +430,23 @@ try {
     const kitShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'story-recipe-starter-'+view+'.png'),Buffer.from(kitShot.data,'base64'));
   }
-  console.log('Browser verified 3 search guides and the recipe gallery at 390x844 and 1440x900.');
+  // Small iPhone viewport: one focused landing-page test, not another full
+  // guide/video suite. Both CTA and complete free-credit offer must be visible.
+  await send('Emulation.setDeviceMetricsOverride', { width:320,height:568,mobile:true,deviceScaleFactor:1,screenWidth:320,screenHeight:568 });
+  const smallLandingURL=base+'/storydonkey/';
+  await send('Page.navigate',{url:smallLandingURL});
+  await until(async()=>await evaluate("location.href === "+JSON.stringify(smallLandingURL)+" && document.readyState === 'complete'"),'compact sales landing');
+  const compact=await verifySalesHero('compact',320,568,true);
+  measurements.push({route:'storydonkey-sales',view:'compact',sales:compact.sales,contrast:compact.salesContrast});
+  console.log('Browser verified StoryDonkey sales page at 320x568, 390x844 and 1440x900 and full guide/gallery/walkthrough regressions at the larger viewports.');
 } finally {
   await writeFile(path.join(output, 'measurements.json'), JSON.stringify(measurements, null, 2));
   shuttingDown = true;
   if (socket) socket.close();
-  const exited = new Promise(resolve => chrome.once('close', resolve));
-  chrome.kill();
-  await Promise.race([exited, delay(2000)]);
+  signalChromeGroup('SIGTERM');
+  await Promise.race([chromeExited, delay(2000)]);
+  signalChromeGroup('SIGKILL');
+  await Promise.race([chromeExited, delay(2000)]);
   server.closeAllConnections();
   await new Promise(resolve => server.close(resolve));
   await rm(profile, { recursive: true, force: true });

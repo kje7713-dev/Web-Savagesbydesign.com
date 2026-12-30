@@ -121,6 +121,10 @@ for (const [label, pattern] of [
   ['landing description', /<meta name="description" content="[^"]{80,180}">/g]
 ]) if ([...landing.matchAll(pattern)].length !== 1) failures.push(label + ' should appear exactly once');
 if (!sitemap.includes('<loc>https://savagesbydesign.com/storydonkey/</loc>')) failures.push('sitemap missing landing');
+// The product landing remains sales-first; educational material follows the offer.
+const salesHero=landing.match(/<section class="storydonkey-hero storydonkey-sales-hero"[^>]*>[\s\S]*?<\/section>/)?.[0]??'';
+for(const expected of ['That story you keep thinking about?','What if you <span>finally wrote it?</span>','href="https://apps.apple.com/us/app/id6761960007">Try StoryDonkey free</a>','10 introductory credits for new accounts.','Optional one-time credit packs. No subscription.','/assets/storydonkey-demo/guide-outline.jpg','href="#how-it-works"','href="/storydonkey-recipes/"','href="#recipe-to-book"']) if(!salesHero.includes(expected)) failures.push('Sales hero missing '+expected);
+if(landing.indexOf('id="beta"')<0||landing.indexOf('id="recipe-to-book"')<landing.indexOf('id="beta"')) failures.push('Purchase offer must precede walkthrough');
 // Recipe-to-book walkthrough: exact approved media and reachable cross-links.
 const outlineGuide = await readFile(path.join(distDir,'how-to-outline-a-novel-with-ai','index.html'),'utf8');
 const walkthroughVideo = '/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4';
