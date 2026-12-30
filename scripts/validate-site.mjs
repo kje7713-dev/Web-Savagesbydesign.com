@@ -18,6 +18,7 @@ const routes = {
   'user-guide': 'User Guide',
   'pizza-chicken-pop-support': 'Pizza Chicken Pop Support',
   storydonkey: 'StoryDonkey',
+  'storydonkey-read-and-listen': 'Looking for your',
   'ai-novel-writer-iphone': "AI novel writer for iPhone and iPad",
   'how-to-outline-a-novel-with-ai': "How to outline a novel with AI",
   'turn-story-into-an-audiobook': "Turn your story into an audiobook-style listening experience",
@@ -125,6 +126,16 @@ if (!sitemap.includes('<loc>https://savagesbydesign.com/storydonkey/</loc>')) fa
 const salesHero=landing.match(/<section class="storydonkey-hero storydonkey-sales-hero"[^>]*>[\s\S]*?<\/section>/)?.[0]??'';
 for(const expected of ['That story you keep thinking about?','What if you <span>finally wrote it?</span>','href="https://apps.apple.com/us/app/id6761960007">Try StoryDonkey free</a>','10 introductory credits for new accounts.','Optional one-time credit packs. No subscription.','/assets/storydonkey-demo/guide-outline.jpg','href="#how-it-works"','href="/storydonkey-recipes/"','href="#recipe-to-book"']) if(!salesHero.includes(expected)) failures.push('Sales hero missing '+expected);
 if(landing.indexOf('id="beta"')<0||landing.indexOf('id="recipe-to-book"')<landing.indexOf('id="beta"')) failures.push('Purchase offer must precede walkthrough');
+// Reader entry point is a separate conversion path; writer CTA and routes stay intact.
+const reader=await readFile(path.join(distDir,'storydonkey-read-and-listen','index.html'),'utf8');
+if(!salesHero.includes('href="/storydonkey-read-and-listen/">Read &amp; listen</a>')) failures.push('Reader link missing from writer hero');
+for(const [label,pattern] of [
+  ['reader canonical', /<link rel="canonical" href="https:\/\/savagesbydesign\.com\/storydonkey-read-and-listen\/">/g],
+  ['reader description', /<meta name="description" content="[^"]{80,180}">/g]
+]) if([...reader.matchAll(pattern)].length!==1) failures.push(label+' should appear exactly once');
+if(!sitemap.includes('<loc>https://savagesbydesign.com/storydonkey-read-and-listen/</loc>')) failures.push('sitemap missing reader entry');
+for(const expected of ['Looking for your <span>next read or listen?</span>','href="https://apps.apple.com/us/app/id6761960007">Get StoryDonkey free</a>','No subscription. No per-title payment for shared stories.','Credits are for AI-powered story creation.','supported EPUBs','on-device Apple','Kokoro on-device narration after an initial model download.','not a downloadable audiobook file.','/assets/storydonkey-demo/guide-narration.jpg','/assets/storydonkey-demo/story-share.jpg','href="/storydonkey/">Write your own story</a>','href="/storydonkey-support/"']) if(!reader.includes(expected)) failures.push('Reader entry missing '+expected);
+for(const asset of ['/assets/storydonkey-demo/guide-narration.jpg','/assets/storydonkey-demo/story-share.jpg']) if(!(await exists(path.join(distDir,asset.slice(1))))) failures.push('Reader existing screenshot missing '+asset);
 // Recipe-to-book walkthrough: exact approved media and reachable cross-links.
 const outlineGuide = await readFile(path.join(distDir,'how-to-outline-a-novel-with-ai','index.html'),'utf8');
 const walkthroughVideo = '/assets/storydonkey-demo/recipe-to-book.2816062d7cfb9761.mp4';

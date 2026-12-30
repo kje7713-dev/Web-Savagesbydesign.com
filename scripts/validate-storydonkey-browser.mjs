@@ -152,7 +152,7 @@ try {
     assert(sales.note.bottom<=height&&sales.noteText.includes('10 introductory credits for new accounts.')&&sales.noteText.includes('No subscription.')&&sales.noteText.includes('Optional one-time credit packs.'));
     assert(sales.proofLoaded&&sales.outside.length===0&&sales.scrollWidth<=width+1);
     assert(sales.priceBeforeWalkthrough&&sales.proofBeforeWalkthrough&&sales.canonical==='https://savagesbydesign.com/storydonkey/');
-    assert.deepEqual(sales.links.map(a=>a.href),['#how-it-works','/storydonkey-recipes/','#recipe-to-book']);assert(sales.links.every(a=>a.height>=44));
+    assert.deepEqual(sales.links.map(a=>a.href),['#how-it-works','/storydonkey-recipes/','#recipe-to-book','/storydonkey-read-and-listen/']);assert(sales.links.every(a=>a.height>=44));
     assert(mobile?sales.proof.top>sales.cta.bottom:sales.proof.x>sales.cta.right);
     const salesContrast=await evaluate(contrastExpression('.storydonkey-sales-hero .btn-primary,.storydonkey-sales-links a'));
     verifyContrast(salesContrast,'StoryDonkey sales hero');
@@ -160,6 +160,23 @@ try {
     const salesShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
     await writeFile(path.join(output,'storydonkey-sales-'+view+'-hero.png'),Buffer.from(salesShot.data,'base64'));
     return {sales,salesContrast};
+  }
+  async function verifyReaderHero(view,width,height,mobile) {
+    const data=await evaluate(`(()=>{const hero=document.querySelector('.storydonkey-reader-hero'),cta=hero.querySelector('.btn-primary'),note=hero.querySelector('.storydonkey-note'),proof=hero.querySelector('.storydonkey-sales-proof img'),rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};const elements=[...document.querySelectorAll('.storydonkey-reader-page h1,.storydonkey-reader-page h2,.storydonkey-reader-page p,.storydonkey-reader-page a,.storydonkey-reader-page figure,.storydonkey-reader-page li')];const outside=elements.filter(e=>{const r=rect(e);return r.width>0&&(r.x<0||r.right>innerWidth+1)}).map(e=>e.textContent.trim().slice(0,60));const textOutside=elements.filter(e=>{const range=document.createRange();range.selectNodeContents(e);return [...range.getClientRects()].some(r=>r.width>0&&(r.x<-1||r.right>innerWidth+1))}).map(e=>e.textContent.trim().slice(0,60));return {width:innerWidth,height:innerHeight,heading:hero.querySelector('h1').textContent.trim(),cta:rect(cta),label:cta.textContent.trim(),href:cta.getAttribute('href'),note:rect(note),noteText:note.textContent.trim(),proof:rect(proof),proofSrc:proof.getAttribute('src'),proofLoaded:proof.complete&&proof.naturalWidth===720&&proof.naturalHeight===736,links:[...hero.querySelectorAll('.storydonkey-sales-links a')].map(a=>({href:a.getAttribute('href'),height:rect(a).height})),outside,textOutside,scrollWidth:document.documentElement.scrollWidth,canonical:document.querySelector('link[rel=canonical]').href,primaryCount:hero.querySelectorAll('.btn-primary').length};})()`);
+    assert.equal(data.width,width);assert.equal(data.height,height);assert.equal(data.heading,'Looking for your next read or listen?');assert.equal(data.label,'Get StoryDonkey free');assert.equal(data.href,'https://apps.apple.com/us/app/id6761960007');assert.equal(data.primaryCount,1);
+    assert(data.cta.height>=44&&data.cta.top>=0&&data.cta.bottom<=height,'reader CTA not fully visible');
+    assert(data.note.bottom<=height&&data.noteText.includes('No subscription. No per-title payment for shared stories.')&&data.noteText.includes('Credits are for AI-powered story creation.'),'reader offer not fully visible');
+    assert(data.proofSrc==='/assets/storydonkey-demo/guide-narration.jpg'&&data.proofLoaded,'reader screenshot missing');
+    assert(data.scrollWidth<=width+1&&!data.outside.length&&!data.textOutside.length,'reader horizontal clipping: '+JSON.stringify([data.outside,data.textOutside]));
+    assert.equal(data.canonical,'https://savagesbydesign.com/storydonkey-read-and-listen/');
+    assert.deepEqual(data.links.map(x=>x.href),['#read-listen','/storydonkey/']);assert(data.links.every(x=>x.height>=44));
+    assert(mobile?data.proof.top>data.cta.bottom:data.proof.x>data.cta.right);
+    const contrast=await evaluate(contrastExpression('.storydonkey-reader-hero .btn-primary,.storydonkey-reader-hero .storydonkey-sales-links a,.storydonkey-reader-cta a,.site-footer a'));
+    verifyContrast(contrast,'StoryDonkey reader page');
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-reader-'+view+'-hero.png'),Buffer.from(shot.data,'base64'));
+    measurements.push({route:'storydonkey-read-and-listen',view,data,contrast});
+    return data;
   }
   for (const [view, width, height, mobile] of [['desktop', 1440, 900, false], ['mobile', 390, 844, true]]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, mobile, deviceScaleFactor: 1, screenWidth: width, screenHeight: height });
@@ -357,6 +374,20 @@ try {
     await writeFile(path.join(output,'storydonkey-sales-'+view+'-pricing.png'),Buffer.from(salesPriceShot.data,'base64'));
     measurements.push({route:'storydonkey-sales',view,sales,contrast:salesContrast});
     await evaluate("scrollTo(0,0);true");
+    await click('.storydonkey-sales-links a[href="/storydonkey-read-and-listen/"]');
+    const readerURL=base+'/storydonkey-read-and-listen/';
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(readerURL)+" && document.readyState === 'complete'"),'writer reader-entry link opens reader landing');
+    await verifyReaderHero(view,width,height,mobile);
+    await evaluate("document.querySelector('.storydonkey-reader-shared img').scrollIntoView({block:'center'});true");
+    await until(async()=>await evaluate("(()=>{const i=document.querySelector('.storydonkey-reader-shared img');return i.complete&&i.naturalWidth===590&&i.naturalHeight===1280})()"),'existing shared screen loaded');
+    const readerSharedShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-reader-'+view+'-shared.png'),Buffer.from(readerSharedShot.data,'base64'));
+    await evaluate("document.querySelector('.storydonkey-reader-narration').scrollIntoView({block:'start'});true");await delay(150);
+    const readerNarrationShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(output,'storydonkey-reader-'+view+'-narration.png'),Buffer.from(readerNarrationShot.data,'base64'));
+    await send('Page.navigate',{url:landingURL});
+    await until(async()=>await evaluate("location.href === "+JSON.stringify(landingURL)+" && document.readyState === 'complete'"),'return to writer landing');
+    await evaluate("scrollTo(0,0);true");
     await click('.storydonkey-sales-links a[href="#recipe-to-book"]');
     await until(async()=>await evaluate("location.hash === '#recipe-to-book'"),'landing hero opens walkthrough');
     const walkthrough=await evaluate(`(()=>{const s=document.querySelector('#recipe-to-book'),v=s.querySelector('video'),steps=s.querySelector('.storydonkey-walkthrough-steps'),r=v.getBoundingClientRect(),t=steps.getBoundingClientRect();return {heading:s.querySelector('h2').textContent,video:{x:r.x,right:r.right,width:r.width,height:r.height,top:r.top,paused:v.paused,controls:v.controls,preload:v.preload,autoplay:v.autoplay,playsInline:v.playsInline,currentTime:v.currentTime},steps:{left:t.left,right:t.right,top:t.top},stepsCount:s.querySelectorAll('ol li').length,scrollWidth:document.documentElement.scrollWidth};})()`);
@@ -438,7 +469,11 @@ try {
   await until(async()=>await evaluate("location.href === "+JSON.stringify(smallLandingURL)+" && document.readyState === 'complete'"),'compact sales landing');
   const compact=await verifySalesHero('compact',320,568,true);
   measurements.push({route:'storydonkey-sales',view:'compact',sales:compact.sales,contrast:compact.salesContrast});
-  console.log('Browser verified StoryDonkey sales page at 320x568, 390x844 and 1440x900 and full guide/gallery/walkthrough regressions at the larger viewports.');
+  const smallReaderURL=base+'/storydonkey-read-and-listen/';
+  await send('Page.navigate',{url:smallReaderURL});
+  await until(async()=>await evaluate("location.href === "+JSON.stringify(smallReaderURL)+" && document.readyState === 'complete'"),'compact reader landing');
+  await verifyReaderHero('compact',320,568,true);
+  console.log('Browser verified StoryDonkey writer and reader pages at 320x568, 390x844 and 1440x900 and full guide/gallery/walkthrough regressions at the larger viewports.');
 } finally {
   await writeFile(path.join(output, 'measurements.json'), JSON.stringify(measurements, null, 2));
   shuttingDown = true;
