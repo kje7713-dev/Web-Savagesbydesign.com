@@ -685,3 +685,68 @@ body.storydonkey-template .storydonkey-walkthrough-jump a{color:#f8f4ec;text-dec
 body.storydonkey-template .storydonkey-walkthrough-jump a:hover{color:#e88a52;background:transparent}
 body.storydonkey-template .storydonkey-walkthrough a:focus-visible,body.storydonkey-template .storydonkey-walkthrough-jump a:focus-visible{outline:3px solid #c8532c;outline-offset:4px}
 @media(max-width:720px){.storydonkey-walkthrough-grid{grid-template-columns:1fr;gap:22px}.storydonkey-walkthrough-video{max-width:300px;margin-inline:auto;width:100%}.storydonkey-walkthrough-steps{padding:18px}.storydonkey-walkthrough-actions{flex-direction:column}.storydonkey-walkthrough-actions a{width:100%}}
+
+/* StoryDonkey sales-first landing: all overrides are scoped to its dedicated hero. */
+.storydonkey-sales-hero{background:#151515;color:#eee8dc;border-bottom:4px solid #c8532c}
+.storydonkey-sales-hero .wrap{max-width:1140px;padding:clamp(20px,3vw,44px) 22px clamp(40px,6vw,72px)}
+.storydonkey-sales-hero .storydonkey-lockup{margin:0 0 clamp(20px,3.5vw,38px)}
+.storydonkey-sales-hero .storydonkey-wordmark{width:min(240px,60vw);height:auto}
+.storydonkey-sales-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(255px,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.storydonkey-sales-copy{min-width:0}
+.storydonkey-sales-hero .kicker{color:#e88a52;font-size:clamp(12px,1.3vw,15px);line-height:1.35;letter-spacing:.09em;margin:0 0 12px;font-weight:900}
+.storydonkey-sales-hero h1{max-width:800px;font-size:clamp(42px,6.2vw,82px);line-height:1.02;letter-spacing:-.055em;font-weight:900;text-transform:none;margin:0}
+.storydonkey-sales-hero h1 span{display:block;color:#e88a52}
+.storydonkey-sales-hero .subhead{font-size:clamp(16px,1.8vw,21px);line-height:1.45;color:#e0d9cf;margin:18px 0 0;max-width:49ch}
+.storydonkey-sales-hero .cta{display:block;margin:24px 0 12px}
+body.storydonkey-template .storydonkey-sales-hero .btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;max-width:100%;padding:13px 22px;background:#eee8dc;color:#151515;border:2px solid #eee8dc;box-shadow:5px 5px 0 #c8532c;text-align:center;font-size:15px;letter-spacing:.065em;line-height:1.3}
+body.storydonkey-template .storydonkey-sales-hero .btn-primary:hover,body.storydonkey-template .storydonkey-sales-hero .btn-primary:focus-visible{background:#e88a52;border-color:#e88a52;color:#151515}
+.storydonkey-sales-hero .storydonkey-note{font-size:14px;line-height:1.45;color:#d6cfc4;margin:18px 0 0;max-width:45ch;font-weight:500}
+.storydonkey-sales-hero .storydonkey-note strong{color:#fff;font-weight:800}
+.storydonkey-sales-links{display:flex;flex-wrap:wrap;column-gap:18px;margin-top:10px;align-items:center}
+body.storydonkey-template .storydonkey-sales-links a{display:inline-flex;align-items:center;min-height:44px;border:0;color:#eee8dc;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+body.storydonkey-template .storydonkey-sales-links a:hover{color:#e88a52;background:transparent}
+body.storydonkey-template .storydonkey-sales-hero a:focus-visible{outline:3px solid #e88a52;outline-offset:5px}
+.storydonkey-sales-proof{margin:0;padding:15px;max-width:400px;width:100%;justify-self:center;border:2px solid #eee8dc;background:#eee8dc;color:#151515;box-shadow:7px 7px 0 #c8532c}
+.storydonkey-sales-proof-label{font-size:11px;letter-spacing:.14em;font-weight:900;color:#913a1f;margin:0 0 12px}
+.storydonkey-sales-proof img{display:block;width:100%;height:auto;border:2px solid #151515}
+.storydonkey-sales-proof figcaption{font-size:14px;line-height:1.4;margin:12px 0 0}
+.storydonkey-sales-proof figcaption strong{display:block;font-size:18px;margin-bottom:3px;letter-spacing:-.02em}
+.storydonkey-demo .storydonkey-sales-art{max-width:760px;border-color:#151515;margin:clamp(42px,7vw,78px) auto 0;box-shadow:8px 8px 0 #c8532c}
+@media(max-width:720px){
+  .storydonkey-sales-hero .wrap{padding:16px 20px 38px}
+  .storydonkey-sales-hero .storydonkey-lockup{margin-bottom:18px}
+  .storydonkey-sales-hero .storydonkey-wordmark{width:min(200px,60vw)}
+  .storydonkey-sales-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .storydonkey-sales-hero h1{font-size:clamp(35px,9.4vw,58px)}
+  .storydonkey-sales-hero .subhead{margin-top:13px}
+  .storydonkey-sales-hero .cta{margin-top:19px}
+  body.storydonkey-template .storydonkey-sales-hero .btn-primary{width:100%}
+  .storydonkey-sales-links{margin-top:6px;column-gap:14px}
+  .storydonkey-sales-proof{max-width:340px}
+}
+
+/* Keep the free offer and one-time pricing readable, without competing CTAs. */
+.storydonkey-sales-pricing{background:#eee8dc;color:#151515;padding:0;border-block:4px solid #c8532c}
+.storydonkey-sales-pricing .wrap{padding-top:clamp(32px,6vw,62px);padding-bottom:clamp(36px,6vw,68px)}
+.storydonkey-sales-pricing .kicker{color:#913a1f;opacity:1;font-weight:900}
+.storydonkey-sales-pricing h2{line-height:1.05;max-width:800px}
+.storydonkey-price-offer{font-size:clamp(17px,2vw,20px);line-height:1.45;max-width:56ch}
+.storydonkey-price-offer strong{font-weight:900}
+body.storydonkey-template .storydonkey-sales-pricing .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 22px;background:#151515;color:#eee8dc;border:2px solid #151515;box-shadow:5px 5px 0 #c8532c;font-size:14px}
+body.storydonkey-template .storydonkey-sales-pricing .btn:hover,body.storydonkey-template .storydonkey-sales-pricing .btn:focus-visible{background:#eee8dc;color:#151515}
+body.storydonkey-template .storydonkey-sales-pricing .btn:focus-visible{outline:3px solid #913a1f;outline-offset:5px}
+.storydonkey-sales-pricing h3{margin:30px 0 14px;font-size:15px}
+.storydonkey-price-packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px;margin:0 0 18px}
+.storydonkey-price-packs div{min-width:0;border:2px solid #151515;padding:12px 15px;background:#f8f4ec}
+.storydonkey-price-packs dt{font-size:13px;line-height:1.3;font-weight:700}
+.storydonkey-price-packs dd{font-weight:900;font-size:clamp(20px,3vw,30px);letter-spacing:-.04em;margin:3px 0 0;line-height:1.2}
+.storydonkey-price-detail{font-size:14px;line-height:1.5;color:#453c31;max-width:80ch}
+@media(max-width:600px){
+  .storydonkey-price-packs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.storydonkey-template .storydonkey-sales-pricing .btn{width:100%}
+}
+/* Preserve readable support/privacy/terms links on the landing's dark shared footer. */
+body.storydonkey-template:not(.storydonkey-guide-template) .site-footer{color:#d6cfc4}
+body.storydonkey-template:not(.storydonkey-guide-template) .site-footer a{color:#eee8dc;border-color:#eee8dc}
+body.storydonkey-template:not(.storydonkey-guide-template) .site-footer a:hover,body.storydonkey-template:not(.storydonkey-guide-template) .site-footer a:focus-visible{background:#eee8dc;color:#151515}
+body.storydonkey-template:not(.storydonkey-guide-template) .site-footer a:focus-visible{outline:3px solid #e88a52;outline-offset:4px}
